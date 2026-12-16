@@ -13,11 +13,12 @@ Never ask for a key in chat, create an account, hire anyone or spend money.
 
 ## Returning to a request
 
-**Confirmed rejection.** Only if Pact0 explicitly rejected the request
-before creating a job and no earlier attempt is unresolved, help correct
-the draft. Avoid repeating any sensitive value. Show the corrected draft
-and wait for fresh approval. Then use the new request steps with a new
-`task_ref` and idempotency key on the same account and route.
+**Confirmed rejection.** Only correct a refused post if Pact0 explicitly
+rejected **every** attempt at this request before creating any job. If any
+attempt succeeded or its outcome is unknown, follow the lookup rule below.
+Otherwise, help fix the draft without repeating sensitive values. Show
+the corrected draft and wait for fresh approval. Then use the new request
+steps with a new `task_ref` and idempotency key on the same account and route.
 
 **Already posted or uncertain.** A lost response, a missing answer or
 an empty lookup does not prove a rejection. Do not redraft, post again
