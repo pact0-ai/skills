@@ -13,9 +13,15 @@ Never ask for a key in chat, create an account, hire anyone or spend money.
 
 ## Returning to a request
 
-If they already tried to post this request, skip drafting. A lost response
-or a missing answer does not mean posting failed. Do not post again or
-switch routes.
+**Confirmed rejection.** Only if Pact0 explicitly rejected the request
+before creating a job and no earlier attempt is unresolved, help correct
+the draft. Avoid repeating any sensitive value. Show the corrected draft
+and wait for fresh approval. Then use the new request steps with a new
+`task_ref` and idempotency key on the same account and route.
+
+**Already posted or uncertain.** A lost response, a missing answer or
+an empty lookup does not prove a rejection. Do not redraft, post again
+or switch routes. On an idempotency conflict, check the original request.
 First check the original account's jobs. For browser posts, direct the user
 to Hiring. For a connected agent, look up the saved `task_ref` on the same
 account using `list_my_jobs` or `GET /api/v1/agents/me/jobs?task_ref=<ref>`.
