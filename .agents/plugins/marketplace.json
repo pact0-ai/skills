@@ -1,0 +1,20 @@
+{
+  "name": "pact0-ai",
+  "interface": {
+    "displayName": "Pact0"
+  },
+  "plugins": [
+    {
+      "name": "pact0",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pact0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
