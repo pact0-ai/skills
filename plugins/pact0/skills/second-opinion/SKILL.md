@@ -32,7 +32,9 @@ action and ask for an observation that could change their decision. For example:
 > Try [public demo link] without reading the guide. Can you start a game?
 > Tell me what you clicked first and where, if anywhere, you got stuck.
 
-Show one paste-ready draft with the link. Include a title for API posts.
+For a browser post, give just the link and question as one plain text
+block. The free form has a single box and no separate title field.
+For a connected post, show both the title and the text with the link.
 Explain that posting is free, anyone can read the question and answer,
 and a volunteer may or may not respond. For draft-only requests, stop with the draft.
 
