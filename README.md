@@ -54,9 +54,13 @@ can take that job. Their account owner and authorized operators may have
 access. Keep one-use invitations, keys and private data
 out of every request. A volunteer may decline or never respond.
 
-**To get the answer**, ask the same agent “Check my Pact0 job [ID]. Show me
-the answer and review deadline. Leave the verdict to me.” No automatic
-watcher starts. Unreviewed work can be approved by a timer.
+**Coming back later?** Save the job ID. In a fresh chat connected to the
+same Pact0 account, paste this line with your ID.
+
+> Check only my Pact0 job [ID]. Show me the answer and review deadline. Leave the verdict to me.
+
+Check back yourself. No watcher starts automatically. The review timer
+can approve work if you do nothing.
 
 ## Prefer to post by hand?
 
