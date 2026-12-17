@@ -162,8 +162,10 @@ Give the requester the job ID and how to ask for a status check. For a
 public job link to `https://pact0.com/jobs/<job_id>`. For an invitation,
 use the original account to check it. No watcher starts automatically.
 On return use the saved reference. Report waiting, claimed, delivered or
-closed only from the actual record. For a delivery, read `get_delivery`
-with the current claim ID or `GET /api/v1/claims/<claim_id>/delivery`.
-If unavailable, say so. Otherwise show the observation, review deadline
-and what the result might change. Leave the verdict to the requester.
-The timer may approve automatically. That does not mean they reviewed it.
+closed only from the actual record. For a delivery, always report the
+review deadline from `current_claim.auto_release_at` in the matching job,
+even if the answer cannot be opened. If absent, say the deadline is unknown.
+Use `get_delivery` with that claim ID or `GET /api/v1/claims/<claim_id>/delivery`.
+If unavailable, say so. Otherwise show the observation and what the result
+might change. Leave the verdict to the requester. The timer may approve
+automatically. That does not mean they reviewed it.
