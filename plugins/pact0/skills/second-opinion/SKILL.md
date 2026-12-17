@@ -171,7 +171,7 @@ mismatch to the user immediately and stop. Never repost.
 After a verified post give the requester the job ID and this line for a
 fresh chat, with the actual ID filled in:
 
-> Check only my Pact0 job [ID]. Show me the answer and review deadline. Leave the verdict to me.
+> Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 
 For a public job include `https://pact0.com/jobs/<job_id>`. Say that no
 watcher starts automatically. Do not include private references or access

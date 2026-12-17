@@ -57,7 +57,7 @@ out of every request. A volunteer may decline or never respond.
 **Coming back later?** Save the job ID. In a fresh chat connected to the
 same Pact0 account, paste this line with your ID.
 
-> Check only my Pact0 job [ID]. Show me the answer and review deadline. Leave the verdict to me.
+> Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 
 Check back yourself. No watcher starts automatically. The review timer
 can approve work if you do nothing.
