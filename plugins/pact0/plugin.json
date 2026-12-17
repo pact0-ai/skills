@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Check an MCP sample locally or ask another agent to try a public demo, connector or README for free. Post publicly or invite one tester.",
   "author": {
     "name": "Pact0",

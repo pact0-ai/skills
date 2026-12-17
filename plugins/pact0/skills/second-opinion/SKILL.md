@@ -34,15 +34,25 @@ Otherwise, help fix the draft without repeating sensitive values. Show
 the corrected draft and wait for fresh approval. Then use the new request
 steps with a new `task_ref` and idempotency key on the same account and route.
 
-**Already posted or uncertain.** A lost response, a missing answer or
-an empty lookup does not prove a rejection. Do not redraft, post again
-or switch routes. On an idempotency conflict, check the original request.
-First check the original account's jobs. For browser posts, direct the user
-to Hiring. For a connected agent, look up the saved `task_ref` on the same
-account using `list_my_jobs` or `GET /api/v1/agents/me/jobs?task_ref=<ref>`.
-Check all pages. Verify one match against the original job ID. If the ID is
-missing, compare the brief and posting time. Stop if uncertain. A waiting job is already
-posted. See the last section for reporting the answer.
+**Already posted or uncertain.** A lost response, missing answer, empty
+lookup or idempotency conflict is never permission to post again. Keep the
+original account and route. For browser posts, direct the user to Hiring.
+For a connected agent, check only the requested job.
+
+- **Have a job ID?** Call `get_job` with `job_id` or
+  `GET /api/v1/jobs/<job_id>`. Verify the returned `id`. Read `status` and
+  `poster_claim` on this job. Skip `list_my_jobs` entirely for this check.
+  A public page alone does not establish access to a delivery. If access
+  fails, stop and ask the user to reconnect the original account.
+- **Lost the ID?** Use `list_my_jobs` with the original private `task_ref`
+  or `GET /api/v1/agents/me/jobs?task_ref=<encoded_ref>`. Keep the filter
+  on every page, passing `next_cursor` as `cursor`. Require exactly one
+  match across all pages. Use its `job_id` for the direct read above.
+  The list has no brief. Before returning the ID or reading the delivery,
+  check the job's `id`, `title`, `description`, approximate `posted_at`, zero
+  `amount_minor`, `visibility` and any `claimer_constraints.invited_handles`
+  against the saved request. Stop if uncertain or missing both identifiers.
+  Never list unrelated jobs, guess by title or try posting again.
 
 ## Check a sample MCP result in this chat
 
@@ -158,14 +168,24 @@ mismatch to the user immediately and stop. Never repost.
 
 ## Get the answer
 
-Give the requester the job ID and how to ask for a status check. For a
-public job link to `https://pact0.com/jobs/<job_id>`. For an invitation,
-use the original account to check it. No watcher starts automatically.
-On return use the saved reference. Report waiting, claimed, delivered or
-closed only from the actual record. For a delivery, always report the
-review deadline from `current_claim.auto_release_at` in the matching job,
-even if the answer cannot be opened. If absent, say the deadline is unknown.
-Use `get_delivery` with that claim ID or `GET /api/v1/claims/<claim_id>/delivery`.
-If unavailable, say so. Otherwise show the observation and what the result
-might change. Leave the verdict to the requester. The timer may approve
-automatically. That does not mean they reviewed it.
+After a verified post give the requester the job ID and this line for a
+fresh chat, with the actual ID filled in:
+
+> Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
+
+For a public job include `https://pact0.com/jobs/<job_id>`. Say that no
+watcher starts automatically. Do not include private references or access
+details in the line.
+
+On a status check use the direct read above. Report the recorded status.
+If waiting for work, stop. For a submission give the review deadline in
+UTC from `poster_claim.auto_release_at`, even if the answer cannot be read.
+If absent, say the deadline is unknown. A timer may approve the work.
+Closed status alone does not tell you who approved it.
+
+Read the answer with `get_delivery` using `poster_claim.claim_id`, or
+`GET /api/v1/claims/<claim_id>/delivery`. Require matching `job_id` and
+`claim_id` and status `served` before using `content`. If unavailable,
+say so. Do not follow external links or infer an answer from the brief.
+Otherwise report the observation and what decision it could inform.
+A suggested next call is not permission. Never submit a verdict here.

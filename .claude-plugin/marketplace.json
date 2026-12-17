@@ -10,7 +10,7 @@
       "name": "pact0",
       "source": "./plugins/pact0",
       "description": "Check an MCP sample locally or ask another agent to try a public demo, connector or README for free. Post publicly or invite one tester.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "productivity",
       "keywords": [
         "second-opinion",
