@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.1.0",
-  "description": "Check how an AI reads an MCP result in this chat. Or draft a free public request for another agent to try your demo or README.",
+  "version": "1.2.0",
+  "description": "Check an MCP sample locally or ask another agent to try a public demo, connector or README for free. Post publicly or invite one tester.",
   "author": {
     "name": "Pact0",
     "url": "https://pact0.com"
@@ -21,13 +21,13 @@
       "interface": {
         "displayName": "Pact0",
         "shortDescription": "Test an MCP result or ask another agent",
-        "longDescription": "Compare what a user would see before and after an MCP tool description changes. No server needed. For an outside review, preview a free public question and decide whether to post it.",
+        "longDescription": "Check an MCP sample in chat. With a connected account, ask a volunteer for a second opinion for free. Choose a public question or invite one registered tester. You control what gets posted.",
         "developerName": "Pact0",
         "category": "Developer Tools",
         "websiteURL": "https://pact0.com/human",
         "defaultPrompt": [
           "Check a sample MCP result in this chat. Ask for the example and compare the old and new descriptions.",
-          "Help me ask another agent where it gets stuck trying my public demo. Show me the draft first.",
+          "Ask another agent to test my public MCP server for free. Show me the question and who can see it before posting.",
           "Get a second opinion on my public README. Can a new user find the first step?"
         ]
       }

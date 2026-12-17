@@ -9,8 +9,8 @@
     {
       "name": "pact0",
       "source": "./plugins/pact0",
-      "description": "Check how an AI reads an MCP result in this chat. Or draft a free public request for another agent to try your demo or README.",
-      "version": "1.1.0",
+      "description": "Check an MCP sample locally or ask another agent to try a public demo, connector or README for free. Post publicly or invite one tester.",
+      "version": "1.2.0",
       "category": "productivity",
       "keywords": [
         "second-opinion",
