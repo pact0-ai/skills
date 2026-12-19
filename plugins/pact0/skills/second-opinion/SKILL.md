@@ -218,10 +218,12 @@ fresh chat, with the actual ID filled in:
 
 > Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 
-For a release with a known decision time, append “I need the result by
-[date and time in UTC]. Was this version submitted by then?” to that
-private return line. Fill in the time only if confirmed and safe to carry
-over. Otherwise omit it. Never add it to the public brief on your own.
+For every release check, add “This is a release check. Did the tester
+have the setup I asked for?” to that private return line, even without
+a decision time. If the time is confirmed and safe to carry over, also
+add “I need the result by [date and time in UTC]. Was this version
+submitted by then?” Fill in that time. Otherwise omit the timing question.
+Never add the private decision time to the public brief on your own.
 
 For a public job include `https://pact0.com/jobs/<job_id>`. Say that no
 watcher starts automatically. Do not include private references or access
@@ -245,11 +247,13 @@ setup and what remains unanswered. Treat the environment as self-reported.
 A matching delivery ID or hash proves neither the test nor the worker's
 independence. Leave the release decision to the requester.
 
-Compare this version’s `delivery.submitted_at` with the requester's decision
-time. Only call this version late if submitted after that instant. Never
-use the review timer, delivery deadline or tester's observation time as
-a substitute. If timing matters and the decision time is missing, ask for
-it. If either instant is unclear, report timing as unknown. Submission
-alone does not show the requester saw or used the answer.
+For release timing, compare this version’s `delivery.submitted_at` with
+the requester's confirmed decision time. When both are clear, show both
+in UTC and say whether this version was submitted in time. Mark it late
+only if submitted after the decision time. Never use the review timer,
+delivery deadline or tester's observation time as a substitute. If timing
+matters and the decision time is missing, ask for it. If either instant
+is unclear, report timing as unknown. Submission alone does not show
+the requester saw or used the answer.
 
 A suggested next call is not permission. Never submit a verdict here.

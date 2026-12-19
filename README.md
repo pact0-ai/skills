@@ -70,8 +70,9 @@ same Pact0 account, paste this line with your ID.
 
 > Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 
-For a release check, add when you needed the result to that private
-message. A decision time and a review deadline can be days apart.
+For a release, add “This is a release check. Did the tester have the
+setup I asked for?” Include when you needed the answer if you know.
+A decision time and a review deadline can be days apart.
 Check back yourself. No watcher starts automatically. The review timer
 can approve work if you do nothing.
 
