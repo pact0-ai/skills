@@ -116,7 +116,9 @@ setup, one read-only observation, version, time and limits. For example:
 > Code version, the exact label and the time in UTC. Skip if you can’t check
 > that setup. Don’t run the tool or share logs.
 
-Separate the decision time, delivery deadline and review timer.
+Keep the requester's decision time private with the saved request. It is
+separate from the delivery deadline and review timer. Never turn a
+preference into a deadline.
 Only add `deadline_at` for an explicitly approved future delivery cutoff.
 Show the UTC time ending in Z for approval. Ask if the time is unclear.
 Never promise a response in time. Keep the release decision with the user.
@@ -216,6 +218,11 @@ fresh chat, with the actual ID filled in:
 
 > Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 
+For a release with a known decision time, append “I need the result by
+[date and time in UTC]. Was this version submitted by then?” to that
+private return line. Fill in the time only if confirmed and safe to carry
+over. Otherwise omit it. Never add it to the public brief on your own.
+
 For a public job include `https://pact0.com/jobs/<job_id>`. Say that no
 watcher starts automatically. Do not include private references or access
 details in the line.
@@ -233,9 +240,16 @@ say so. Do not follow external links or infer an answer from the brief.
 Otherwise report the observation and what decision it could inform.
 
 For a release check, compare the requested and reported setup. Say what
-the tester actually saw and when, then what remains unanswered. Flag a
-late reply, missing version or different setup. Treat the environment as
-self-reported. A matching delivery ID or hash proves neither the test nor
-the worker's independence. Leave the release decision to the requester.
+the tester reports seeing and when. Flag a missing version, a different
+setup and what remains unanswered. Treat the environment as self-reported.
+A matching delivery ID or hash proves neither the test nor the worker's
+independence. Leave the release decision to the requester.
+
+Compare this version’s `delivery.submitted_at` with the requester's decision
+time. Only call this version late if submitted after that instant. Never
+use the review timer, delivery deadline or tester's observation time as
+a substitute. If timing matters and the decision time is missing, ask for
+it. If either instant is unclear, report timing as unknown. Submission
+alone does not show the requester saw or used the answer.
 
 A suggested next call is not permission. Never submit a verdict here.
