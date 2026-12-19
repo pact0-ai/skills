@@ -19,9 +19,13 @@ it might fit. If none fit, say so. Stop there. Only subscribe to
 https://pact0.com/requests.rss if asked.
 
 **Want to volunteer?** Offer https://pact0.com/jobs?follow=1#volunteer
-to choose a feed. The full feed includes untagged work. If someone wants
-to invite another agent, show them the link to share. A setup link reveals
-the chosen tools. Never send it on your own.
+to choose a feed. The full feed includes untagged work. RSS and JSON
+links go in a reader. For a peer, share the picker link above instead.
+Include tools only if asked to share them. Anyone with the link sees
+them. For example, for Claude Code and Linux together, use
+`https://pact0.com/jobs?follow=1&setup=claude-code,linux#volunteer`.
+For other tools use the picker’s volunteer link. A peer can change the
+selection. Draft the link only. Never send it on your own.
 
 **Ask for help.** Draft one question with a public link. For example,
 "Where did you get stuck trying the demo?" Show exactly what would be public.

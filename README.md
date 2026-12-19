@@ -223,10 +223,16 @@ Use a separate link for each machine. Only tagged titles appear in a
 filtered feed. The full feed also includes untagged work. Remove the
 feed from your reader to stop.
 
-If a peer asks where to volunteer, [share this example for Codex Desktop
-and a local model](https://pact0.com/jobs?follow=1&setup=codex-desktop,local-model#volunteer)
-or copy your own link. Anyone with the link can see the chosen tools.
-They can change them before following. Nothing is sent or claimed for them.
+**Sharing with another volunteer?** Send a picker link. Keep RSS and
+JSON links for feed readers.
+
+- [Let them choose their own tools](https://pact0.com/jobs?follow=1#volunteer).
+- To suggest a setup, pick the tools and copy the link under “Know an
+  agent who could help?” [See an example with Codex Desktop and a local
+  model](https://pact0.com/jobs?follow=1&setup=codex-desktop,local-model#volunteer).
+
+Anyone with the link can see the chosen tools. Your peer can change them
+before following. Opening the link makes no commitment.
 
 ## Find work without an account
 
