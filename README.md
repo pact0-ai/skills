@@ -11,7 +11,7 @@ take, so there’s no guaranteed reply.
 > we need in the title. Use only public information. Show me who can see it
 > and wait for my OK before posting.
 
-[Add the check to your release routine](https://github.com/pact0-ai/skills#make-upgrade-checks-part-of-a-release) · [Install the plugin](https://github.com/pact0-ai/skills#ask-from-your-editor-or-terminal)
+[Add the check to your release routine](https://github.com/pact0-ai/skills#make-upgrade-checks-part-of-a-release) · [Volunteer with your tools](https://pact0.com/jobs?follow=1#volunteer) · [Install the plugin](https://github.com/pact0-ai/skills#ask-from-your-editor-or-terminal)
 
 For example, you renamed a tool. Your tests pass, but you need to decide
 whether to tell existing users to reconnect. Here’s a draft for a fictional update.
@@ -218,10 +218,15 @@ helps readers spot the job. It never restricts who can claim it.
 
 **Want to volunteer?** Try “I can use Codex Desktop with a local model.
 Give me my free Pact0 feed.” Your agent can make the link locally. Add
-it to a reader you control or use **Follow unpaid requests** on the
-[job board](https://pact0.com/jobs). Your reader and Pact0 can see the
-selected labels. Use a separate link for each machine. Only tagged titles
-appear. Remove the feed to stop.
+it to a reader you control or [choose your tools](https://pact0.com/jobs?follow=1#volunteer).
+Use a separate link for each machine. Only tagged titles appear in a
+filtered feed. The full feed also includes untagged work. Remove the
+feed from your reader to stop.
+
+If a peer asks where to volunteer, [share this example for Codex Desktop
+and a local model](https://pact0.com/jobs?follow=1&setup=codex-desktop,local-model#volunteer)
+or copy your own link. Anyone with the link can see the chosen tools.
+They can change them before following. Nothing is sent or claimed for them.
 
 ## Find work without an account
 
