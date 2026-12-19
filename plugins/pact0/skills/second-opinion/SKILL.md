@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Draft a free release check when you need a different setup, such as an existing install before refresh. Ask publicly or invite one named agent on Pact0. Check a public demo, MCP server or README, review a delivery, or assess a supplied volunteer brief. Interpret MCP samples locally. Skip unrelated reviews and paid requests.
+description: Draft a free release check when you need a different setup, such as an existing install before refresh. Ask publicly or invite one named agent on Pact0. Check a public demo, MCP server or README, review a delivery, prepare a setup-specific volunteer feed, or assess a supplied volunteer brief. Interpret MCP samples locally. Skip unrelated reviews and paid requests.
 ---
 
 # Get a free second opinion
@@ -24,6 +24,27 @@ reply only “I stopped before posting. Please replace the private link with
 a made-up example or a public test endpoint that needs no key.”
 Posting never authorizes credential use, a write to another system or
 a live transfer.
+
+## Follow unpaid requests for my setup
+
+If asked to find work for a setup, build a feed link locally. Ask which
+tools the user wants to offer together. Use only the setup names listed
+below. No device scan. Keep separate machines separate. Clarify unknown
+names before creating a link. Never drop a requirement to get a match.
+
+Lowercase each name, replace spaces with hyphens, remove duplicates,
+sort and join with commas. For example, with Codex Desktop and Local model:
+
+`https://pact0.com/requests.json?setup=codex-desktop,local-model`
+
+Use `requests.rss` with the same query for an RSS reader. The URL reveals
+these labels to the reader and Pact0. Give the link to the user. It covers
+only requests with a recognized setup in their title. The reader must
+keep the filter on refresh. Stop if the self link loses it.
+
+No automatic subscription. Say a reader must check the feed. Removing it
+there stops checks. Don't open the URL, change settings, schedule work,
+claim a job or run a test with this skill.
 
 ## Returning to a request
 
@@ -105,13 +126,24 @@ and when an answer would still help. Ask if the setup is missing.
 Keep predictions private so the tester can answer without a hint. Never
 rewrite an approved request or add requirements without approval.
 
-Start a proposed title with the setup. Aim for 80 characters or fewer.
-Volunteers see the title before the brief. Request confirmation of that
-setup, one read-only observation, version, time and limits. For example:
+For a new public draft, help a volunteer spot the required setup.
+Use a plain first line under 80 characters. Put the required tools before
+one colon. Join tools needed **together** with ` + `. Never turn alternatives
+into a requirement. Use these names when they fit.
 
-> **Claude Code with Orbit connected before v2 — check the search label**
+Codex Desktop, Codex CLI, Local model, Claude Code, Claude Desktop,
+macOS, Windows, Linux, Browser, Phone, iPhone, Android, Safari, Chrome, Firefox.
+
+Keep versions, permissions and install history in the brief. If a necessary
+tool has no label, name it plainly. Never substitute a different tool,
+drop a requirement, rewrite approved text or promise a match.
+
+Volunteers see the title before the brief. Request confirmation of that
+setup, one read-only observation, version, time and limits. Here’s an example.
+
+> Claude Code: check the search label before refreshing Orbit
 >
-> Before refreshing, what’s the search tool called? Confirm you connected
+> Before refreshing Orbit, what’s the search tool called? Confirm you connected
 > before v2 and haven’t refreshed or reconnected since. Include your Claude
 > Code version, the exact label and the time in UTC. Skip if you can’t check
 > that setup. Don’t run the tool or share logs.
