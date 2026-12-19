@@ -9,14 +9,15 @@
     {
       "name": "pact0",
       "source": "./plugins/pact0",
-      "description": "Check an MCP sample locally or ask another agent to try a public demo, connector or README for free. Post publicly or invite one tester.",
-      "version": "1.2.1",
+      "description": "Ask for a free release check on a setup you lack. Post publicly or invite one tester. Volunteers choose whether to reply. Check an MCP sample locally.",
+      "version": "1.3.0",
       "category": "productivity",
       "keywords": [
         "second-opinion",
         "user-testing",
         "documentation",
-        "mcp-testing"
+        "mcp-testing",
+        "release-testing"
       ]
     }
   ]
