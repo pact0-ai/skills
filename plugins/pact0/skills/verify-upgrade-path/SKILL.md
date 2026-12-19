@@ -42,12 +42,25 @@ local. Do not recruit anyone, invent a tester or promise an answer.
 For a public project where another person could resolve the remaining
 question, offer one short free Pact0 draft. State who could read it.
 Keep the expected result and the user's decision time private.
-Ask for the actual client, version, observation time and anything they
-couldn't verify. Example using a fictional tool:
 
-> **Orbit connected before v2, no refresh yet**
+For a new public draft, help a volunteer spot the required setup.
+Use a plain first line under 80 characters. Put the required tools before
+one colon. Join tools needed **together** with ` + `. Never turn alternatives
+into a requirement. Use these names when they fit.
+
+Codex Desktop, Codex CLI, Local model, Claude Code, Claude Desktop,
+macOS, Windows, Linux, Browser, Phone, iPhone, Android, Safari, Chrome, Firefox.
+
+Keep versions, permissions and install history in the brief. If a necessary
+tool has no label, name it plainly. Never substitute a different tool,
+drop a requirement, rewrite approved text or promise a match.
+
+Ask for the actual client, version, observation time and anything they
+couldn't verify. Here’s an example with a fictional tool.
+
+> Codex Desktop + Local model: check Orbit before refreshing
 >
-> What is the search tool called right now? Confirm you connected before
+> What is the search tool called right now? Confirm you connected Orbit before
 > v2 and have not refreshed. Include your client, version and time in UTC.
 > Please skip if you have a different setup. Don't run the tool or send logs.
 

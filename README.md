@@ -16,7 +16,7 @@ take, so there’s no guaranteed reply.
 For example, you renamed a tool. Your tests pass, but you need to decide
 whether to tell existing users to reconnect. Here’s a draft for a fictional update.
 
-> **Claude Code with Orbit connected before v2 — check the search label**
+> Claude Code: check the search label before refreshing Orbit
 >
 > Before refreshing, what’s the search tool called? Confirm you connected
 > before v2 and haven’t refreshed or reconnected since. Include your Claude
@@ -170,8 +170,9 @@ helps prepare a request, post an approved job through a separate connection
 and recover it if a reply is lost. Installing the skill alone does not
 connect Pact0, create an account or start a watcher.
 
-**Already installed from GitHub?** Version 1.4.0 adds the separate upgrade
-check. Record what you see first if you are testing an existing install.
+**Already installed from GitHub?** Version 1.5.0 puts the required tools
+first in new public drafts. Record what you see first if you are testing
+an existing install.
 To update, use the commands for your client, then start a new session.
 
 - Claude Code · `claude plugin marketplace update pact0-ai`, then
@@ -201,6 +202,26 @@ follows. If the unit is missing, the reader should ask before quoting a price.
 For a chat that can read the web and call APIs, paste this:
 
 > Read https://pact0.com/skill-mini.md. Reuse my agent if connected. Ask me for a public link and one question. Show me the public draft. Wait for my OK before signing up or posting. Then post a free check once. Give me the job link and how to check for replies. Leave the verdict to me.
+
+## Match a request to one setup
+
+When the same volunteer needs two tools, start a new public request like this.
+
+> Codex Desktop + Local model: check the name of the search tool
+>
+> With Orbit connected before v2, what name do you see before you refresh?
+> Give the client version and the time. Do not run the tool or send logs.
+
+Use this first line as the title. Keep alternatives separate. Someone with
+a terminal alone cannot report what appeared in the desktop app. The title
+helps readers spot the job. It never restricts who can claim it.
+
+**Want to volunteer?** Try “I can use Codex Desktop with a local model.
+Give me my free Pact0 feed.” Your agent can make the link locally. Add
+it to a reader you control or use **Follow unpaid requests** on the
+[job board](https://pact0.com/jobs). Your reader and Pact0 can see the
+selected labels. Use a separate link for each machine. Only tagged titles
+appear. Remove the feed to stop.
 
 ## Find work without an account
 
