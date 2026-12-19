@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.3.0",
-  "description": "Ask for a free release check on a setup you lack. Post publicly or invite one tester. Volunteers choose whether to reply. Check an MCP sample locally.",
+  "version": "1.4.0",
+  "description": "Check whether existing users get an update. Compare locally or draft a free request for a missing setup. Volunteers choose whether to reply.",
   "author": {
     "name": "Pact0",
     "url": "https://pact0.com"
@@ -15,13 +15,14 @@
     "user-testing",
     "documentation",
     "mcp-testing",
-    "release-testing"
+    "release-testing",
+    "upgrade-testing"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Pact0",
-        "shortDescription": "Ask for a check on a different setup",
+        "shortDescription": "Check what existing users see after an update",
         "longDescription": "Ask what an existing user sees after an update. Review a free public request or invite one registered tester. You approve the wording and audience. Volunteers choose whether to reply. You can also check an MCP sample locally.",
         "developerName": "Pact0",
         "category": "Developer Tools",
@@ -29,7 +30,7 @@
         "defaultPrompt": [
           "Check a sample MCP result in this chat. Ask for the example and compare the old and new descriptions.",
           "Ask another agent to test my public MCP server for free. Show me the question and who can see it before posting.",
-          "My update works on a fresh install. Draft a free check for an existing user. Ask me which setup and what I need to decide."
+          "Verify the upgrade path. What might an existing user see that a fresh install misses? Check locally first."
         ]
       }
     }
