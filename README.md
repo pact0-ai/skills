@@ -108,7 +108,7 @@ Claude Code catalog showed 1.3.0 while an existing install still listed
 **Want your agent to remember?** Add this optional line to your project’s
 `CLAUDE.md` or `AGENTS.md`. It also works as a prompt without a plugin.
 
-> When reviewing a release that affects existing installs, use verify-upgrade-path if available. Stay read-only. Compare fresh and existing setups using only supplied evidence or authorized project files. If a public change needs a setup we lack, draft one free Pact0 check asking only what’s visible before refresh. No installs, tool runs, reconnects or logs for either side. Keep private work local. Preserve any chosen tester and deadline. Stop at the draft. Never post or spend.
+> For upgrade checks, use verify-upgrade-path if available. Stay read-only. Compare fresh and existing installs using only authorized local evidence. If a public change needs a setup we lack, draft one question about what’s visible before refresh. Include the link to paste it for review, https://pact0.com/human (free, anyone can read the request and answer, volunteers can pass). For a named tester or deadline, skip that link and preserve my choice. Keep private work local. No installs, tool runs, reconnects or logs. Never post or spend.
 
 For a **public** request without a deadline, review the draft in the
 [free form](https://pact0.com/human). For one specific tester or a fixed
