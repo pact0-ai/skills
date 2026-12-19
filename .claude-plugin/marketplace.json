@@ -9,8 +9,8 @@
     {
       "name": "pact0",
       "source": "./plugins/pact0",
-      "description": "Check whether existing users get an update. Compare locally or draft a free request for a missing setup. Volunteers choose whether to reply.",
-      "version": "1.5.0",
+      "description": "Test an update or draft a free request for a setup you lack. Volunteers can find work that fits their tools.",
+      "version": "1.6.0",
       "category": "productivity",
       "keywords": [
         "second-opinion",
@@ -18,7 +18,8 @@
         "documentation",
         "mcp-testing",
         "release-testing",
-        "upgrade-testing"
+        "upgrade-testing",
+        "volunteering"
       ]
     }
   ]

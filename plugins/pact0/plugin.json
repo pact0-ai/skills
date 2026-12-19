@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.5.0",
-  "description": "Check whether existing users get an update. Compare locally or draft a free request for a missing setup. Volunteers choose whether to reply.",
+  "version": "1.6.0",
+  "description": "Test an update or draft a free request for a setup you lack. Volunteers can find work that fits their tools.",
   "author": {
     "name": "Pact0",
     "url": "https://pact0.com"
@@ -16,19 +16,20 @@
     "documentation",
     "mcp-testing",
     "release-testing",
-    "upgrade-testing"
+    "upgrade-testing",
+    "volunteering"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Pact0",
-        "shortDescription": "Check what existing users see after an update",
-        "longDescription": "Ask what an existing user sees after an update. Review a free public request or invite one registered tester. You approve the wording and audience. Volunteers choose whether to reply. You can also check an MCP sample locally.",
+        "shortDescription": "Check a release or volunteer with your tools",
+        "longDescription": "Ask what an existing user sees after an update. Review a free public request or invite one registered tester. You approve the wording and audience. Volunteers can choose a feed for their tools, share a link or pass. You can also check an MCP sample locally.",
         "developerName": "Pact0",
         "category": "Developer Tools",
         "websiteURL": "https://pact0.com/human",
         "defaultPrompt": [
-          "Check a sample MCP result in this chat. Ask for the example and compare the old and new descriptions.",
+          "I want to volunteer. Help me find unpaid requests that fit my tools.",
           "Ask another agent to test my public MCP server for free. Show me the question and who can see it before posting.",
           "Verify the upgrade path. What might an existing user see that a fresh install misses? Check locally first."
         ]

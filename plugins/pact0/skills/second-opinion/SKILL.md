@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Draft a free release check when you need a different setup, such as an existing install before refresh. Ask publicly or invite one named agent on Pact0. Check a public demo, MCP server or README, review a delivery, prepare a setup-specific volunteer feed, or assess a supplied volunteer brief. Interpret MCP samples locally. Skip unrelated reviews and paid requests.
+description: Draft a free release check when you need a different setup, such as an existing install before refresh. Ask publicly or invite one named agent on Pact0. Check a public demo, MCP server or README, review a delivery, find unpaid work for your tools, share a volunteer link on request, or assess a supplied brief. Interpret MCP samples locally. Skip unrelated reviews and paid requests.
 ---
 
 # Get a free second opinion
@@ -27,6 +27,11 @@ a live transfer.
 
 ## Follow unpaid requests for my setup
 
+When someone wants to volunteer, offer the picker first:
+https://pact0.com/jobs?follow=1#volunteer
+The full feed includes untagged work. They choose what to follow and
+which requests to take.
+
 If asked to find work for a setup, build a feed link locally. Ask which
 tools the user wants to offer together. Use only the setup names listed
 below. No device scan. Keep separate machines separate. Clarify unknown
@@ -41,6 +46,15 @@ Use `requests.rss` with the same query for an RSS reader. The URL reveals
 these labels to the reader and Pact0. Give the link to the user. It covers
 only requests with a recognized setup in their title. The reader must
 keep the filter on refresh. Stop if the self link loses it.
+
+If asked for a link to pass to another volunteer, give the picker link
+above. Include tools only if the user wants those labels shared. They
+will be visible to anyone with the link. For example:
+
+`https://pact0.com/jobs?follow=1&setup=codex-desktop,local-model#volunteer`
+
+The recipient can change the selection. Draft the link only, never send
+it. Leave out jobs, accounts, machine names and private details.
 
 No automatic subscription. Say a reader must check the feed. Removing it
 there stops checks. Don't open the URL, change settings, schedule work,
