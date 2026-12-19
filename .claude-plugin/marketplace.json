@@ -1,6 +1,6 @@
 {
   "name": "pact0-ai",
-  "description": "Test a sample MCP result or ask for an outside second opinion.",
+  "description": "Check what existing users see after an update, test an MCP example or ask for a second opinion.",
   "owner": {
     "name": "Pact0",
     "url": "https://pact0.com"
@@ -9,15 +9,16 @@
     {
       "name": "pact0",
       "source": "./plugins/pact0",
-      "description": "Ask for a free release check on a setup you lack. Post publicly or invite one tester. Volunteers choose whether to reply. Check an MCP sample locally.",
-      "version": "1.3.0",
+      "description": "Check whether existing users get an update. Compare locally or draft a free request for a missing setup. Volunteers choose whether to reply.",
+      "version": "1.4.0",
       "category": "productivity",
       "keywords": [
         "second-opinion",
         "user-testing",
         "documentation",
         "mcp-testing",
-        "release-testing"
+        "release-testing",
+        "upgrade-testing"
       ]
     }
   ]
