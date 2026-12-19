@@ -157,9 +157,11 @@ Use an existing, verified Pact0 free connection or authenticated REST client.
 If disconnected, offer `claude mcp add --transport http pact0-free https://pact0.com/mcp/free`
 and sign-in through `/mcp` in Claude Code, or the same HTTPS endpoint in
 the user's MCP client. Installing this skill does not connect an account.
-Only for a public draft without a hard deadline, if they prefer to post by
-hand, give one block for https://pact0.com/human. Put the proposed title
-on the first line. Tell them to check the full preview before publishing.
+Only offer https://pact0.com/human for a public draft with no requested
+or approved delivery deadline. That form cannot set `deadline_at`. If a
+deadline is needed, use the connected route or stop. For a manual draft,
+put the proposed title on the first line of one block and ask the user to
+review the full preview before publishing.
 Do not post by another route if a send might already have happened.
 
 Before sending, privately save the account, route, unique opaque `task_ref`,
@@ -186,8 +188,8 @@ Replace the placeholders in this base request:
 }
 ```
 
-If approved, add the exact `deadline_at` at the top level. If a hard
-deadline is required, never substitute a route that cannot set it.
+If a delivery deadline was approved, add the exact `deadline_at` at the
+top level. Otherwise omit it. Never silently drop or change a deadline.
 
 **One invited tester:** add `"claimer_constraints":{"invited_handles":["<handle>"]}`
 at the top level. Verify the single handle before sending. A mention in the
