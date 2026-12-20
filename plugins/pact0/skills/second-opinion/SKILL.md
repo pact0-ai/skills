@@ -195,6 +195,9 @@ For a real device, name only what the tester needs. Use `Phone:` if any
 physical phone works or `iPhone + Safari:` if both are required. Ask for
 the first thing they saw or couldn't do, the device, OS and browser.
 Keep emulator results separate. A simulator cannot settle a hardware check.
+For a reported phone bug, use verify-phone-fix if available to compare
+the same steps on the same handset before and after the change. Carry
+over only a draft the user chose. This never authorizes a post.
 
 Volunteers see the title before the brief. Request confirmation of that
 setup, one read-only observation, version, time and limits. Here’s an example.
@@ -348,6 +351,9 @@ Otherwise report the observation and what decision it could inform.
 For a release check, compare the requested and reported setup. Say what
 the tester reports seeing and when. Flag a missing version, a different
 setup and what remains unanswered. Treat the environment as self-reported.
+For a phone fix, keep each tester's observations separate. A pass on
+both builds means the bug wasn't reproduced. A pass on the new build
+alone doesn't establish a fix. Say if hardware is unconfirmed.
 A matching delivery ID or hash proves neither the test nor the worker's
 independence. Leave the release decision to the requester.
 

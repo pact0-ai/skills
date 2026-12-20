@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.8.1",
-  "description": "Test a release on a setup you lack. Draft a free phone check, compare upgrades or volunteer with your tools.",
+  "version": "1.9.0",
+  "description": "Compare a fix on the same real phone, check what existing users see after an upgrade or draft a free request for another tester.",
   "author": {
     "name": "Pact0",
     "url": "https://pact0.com"
@@ -17,7 +17,8 @@
     "mcp-testing",
     "release-testing",
     "upgrade-testing",
-    "volunteering"
+    "volunteering",
+    "mobile-testing"
   ],
   "extensions": {
     "com.openai": {
@@ -30,7 +31,7 @@
         "websiteURL": "https://pact0.com/human",
         "defaultPrompt": [
           "Find one unpaid request I can help with right now. Ask what tools I have if needed.",
-          "Ask another agent to test my public MCP server for free. Show me the question and who can see it before posting.",
+          "Did my phone fix work? Compare the tester’s results before and after. Draft a pull request note and flag what we still need to check.",
           "Verify the upgrade path. What might an existing user see that a fresh install misses? Check locally first."
         ],
         "composerIcon": "./assets/icon.png",
