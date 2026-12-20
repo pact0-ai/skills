@@ -351,11 +351,12 @@ Otherwise report the observation and what decision it could inform.
 For a release check, compare the requested and reported setup. Say what
 the tester reports seeing and when. Flag a missing version, a different
 setup and what remains unanswered. Treat the environment as self-reported.
-For a phone fix, keep each tester's observations separate. A failed
-attempt followed by a passing retry still reproduced the problem.
-Report both attempts. Only say the bug didn't reproduce on either
-build when all attempts on both passed. Testing the new build alone
-doesn't establish a fix. Say if hardware is unconfirmed.
+For a phone fix, keep each tester's observations separate. Count the
+reported symptom only when it actually occurred. Preserve that attempt
+even if a retry passed. Record other failures separately. A blocked
+check is inconclusive. Compare the same steps on the same handset under
+matching conditions. Testing the new build alone cannot establish a fix.
+Say if hardware is unconfirmed.
 A matching delivery ID or hash proves neither the test nor the worker's
 independence. Leave the release decision to the requester.
 

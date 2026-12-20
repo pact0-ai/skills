@@ -34,15 +34,20 @@ Check which builds actually ran. A moving preview URL alone does not
 identify a revision. Preserve observed limits, retries and conflicting
 reports. Never combine separate testers into a before-and-after pair.
 
-- Any failure on the new build means the problem still occurred. Report
-  each failure and any passing retry separately. A retry never erases it.
-- When the old build failed and all new attempts passed under matching
-  conditions, report the observed improvement on that setup only.
-- Only if there were attempts on both builds and every attempt passed,
-  say the bug wasn't reproduced in those tests. If only the new build
-  was tested, report that observation alone. Neither establishes a fix.
-- If a material detail is missing or different, state what remains
-  uncertain and the smallest check that would settle it.
+For each attempt, did the tester reach the step and see the reported
+symptom? A different failure is a separate finding. If the keyboard
+never opened, the tester couldn't check whether it covered Save.
+Mark that attempt blocked. Never count it as a pass or as a recurrence.
+
+- If the original symptom appeared on the new build, report that attempt
+  and any passing retries separately. A retry never erases it.
+- If the old build reproduced the symptom and every new attempt passed
+  under matching conditions, report the observed improvement on that
+  setup only. Include the number of attempts when known.
+- If every attempt passed on both builds, the bug didn't reproduce in
+  those tests. A pass on the new build alone also cannot establish a fix.
+- If evidence is missing, blocked or mismatched, report what was
+  observed, what remains uncertain and one check that would settle it.
 
 Give the user a short note they can choose to paste into a pull request.
 Include the setup, build IDs, steps, what happened on each build and any
@@ -82,12 +87,13 @@ Example with fictional public previews
 iPhone + Safari: Does one tap open the keyboard?
 On the same real iPhone in Safari, start with an empty message box.
 Tap it once with your finger. Does the keyboard open?
-Try the same steps on both builds without sending a message.
+Keep the iOS and Safari versions and starting state the same.
+Try both builds without sending a message.
 Before a31d925 https://example.org/a31d925
 After b825e16 https://example.org/b825e16
 Confirm you used a finger on the same real phone for both.
 Include the model, iOS and Safari versions, build IDs, UTC time and
-what happened on each. Say if you couldn't check one.
+each result, including retries or steps you couldn't reach.
 ```
 
 Outside the block, explain that a public Pact0 request is free, anyone

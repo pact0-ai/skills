@@ -21,8 +21,9 @@ Did the old build fail the same test? Use the [phone skill](plugins/pact0/skills
 or paste this into your agent. Replace the brackets with public examples.
 
 > Draft a free public Pact0 request to try [action] on [old build] and
-> [new build] on the same real phone. Ask what happened on each and
-> which phone and browser they used. Start the title with “Phone:”.
+> [new build] on the same real phone. Keep the software, input,
+> starting state and steps the same. Ask for the setup and each result.
+> Start the title with “Phone:”.
 > Keep it read-only. Don’t open links, submit forms or post anything.
 > When I bring back the results, draft a short pull request note.
 
@@ -32,13 +33,17 @@ needs no account. To ask a volunteer, [paste the draft](https://pact0.com/human)
 sign in, review and choose **Post free job**. Check **Your jobs** in Hiring.
 [See a complete example](plugins/pact0/skills/verify-phone-fix/SKILL.md#prepare-a-check-when-the-user-needs-another-tester).
 
-**Example results on the same phone**
+**Example** · Does one tap open the keyboard?
 
-| One tap opens the keyboard | What you can say |
+Use the same phone, OS, browser version, input method, starting state and
+steps. If those changed, describe what you saw and what’s still uncertain.
+
+| What the tester saw | What you can say |
 | --- | --- |
-| Old build failed, every new attempt worked | It improved on this phone. |
-| Every attempt worked on both builds | We couldn’t reproduce the bug. |
-| New build failed once, then worked | The bug still occurred. Report both attempts. |
+| No keyboard on the old build, opened every time on the new one | It improved in these tests. |
+| Opened every time on both builds | We couldn’t reproduce the bug. |
+| Failed to open once on the new build, then opened | The bug still occurred. Report both attempts. |
+| The new page wouldn’t load | The keyboard test was blocked. Report the loading failure separately. |
 
 For a recurring check, add one optional line to your existing pull request
 template. It works without a bot or an account.
