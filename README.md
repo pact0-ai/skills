@@ -1,16 +1,17 @@
 # Test a release on a setup you don’t have
 
-Your fix works in the simulator. Can someone on a real phone still tap
-Save with the keyboard open? Ask your coding agent to draft one free
+Your fix works in the simulator. Can you still reach Save on a real
+phone with the keyboard open? Ask your coding agent to draft one free
 Pact0 request. Anyone can read the question and answer. Volunteers
 choose whether to help.
 
 **Try it in Claude Code or Codex.** No install needed to draft.
 
-> My public demo is [link]. Draft a free Pact0 request starting with
-> “Phone:”. Ask if Save stays visible with the keyboard open. Ask for the
-> phone, browser and what happened. Show me the draft and the review link
-> https://pact0.com/human. Don’t post anything.
+> My public demo is [link]. Draft a free Pact0 request titled
+> “Phone: Can you reach Save with the keyboard open?” Ask the tester
+> to leave Save untouched and report the phone, browser and what
+> they saw. Show me the draft and https://pact0.com/human so I can
+> review it. Don’t post anything.
 
 [Add this check to release reviews](#test-a-release-on-a-real-phone) · [Check an upgrade](#make-upgrade-checks-part-of-a-release) · [Volunteer](#find-work-without-an-account) · [Install both skills](#ask-from-your-editor-or-terminal)
 
