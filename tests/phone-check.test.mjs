@@ -51,9 +51,23 @@ test("the price example opens a free, editable draft with no real page or recipi
   assert.equal(params.get("category"), "analysis");
   const title = params.get("title");
   assert.match(title, /^Phone: \S.{0,72}$/);
-  const prompt = readme.match(/^> Draft a free public Pact0 request for \[link\] titled\r?\n> “([^”\n]+)”\r?$/m);
-  assert.equal(prompt?.[1], title);
-  assert.match(params.get("details"), /real phone/i);
-  assert.match(params.get("done"), /text only/i);
+  const prompt = readme.match(/^> Draft a free public Pact0 request for \[link\] titled\r?\n> “([^”\n]+)”\r?\n((?:> [^\r\n]+\r?\n)+)/m);
+  assert.ok(prompt, "Missing draft-only agent prompt");
+  assert.equal(prompt[1], title);
+  const instructions = prompt[2].replace(/^> /gm, "").replace(/\s+/g, " ");
+  assert.match(instructions, /Don’t open links or post\./);
+  const details = params.get("details");
+  const done = params.get("done");
+  for (const steps of [details, instructions]) {
+    assert.match(steps, /real phone in portrait/i);
+    assert.match(steps, /first price and (the words beside it|nearby words)/i);
+    assert.match(steps, /No login, forms or purchases\./);
+  }
+  for (const report of [done, instructions]) {
+    assert.match(report, /cut[- ]off/i);
+    assert.match(report, /line breaks|wraps/i);
+    assert.match(report, /\b(phone|device), OS, browser and text size\b/);
+    assert.match(report, /text only/i);
+  }
   for (const value of params.values()) assert.doesNotMatch(value, /https?:|@/i);
 });
