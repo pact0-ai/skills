@@ -35,3 +35,39 @@ test("the public comparison example fits the free form and its device filters", 
   assert.notEqual(builds[0][2], builds[1][2]);
   for (const [, , id, url] of builds) assert.equal(url, `https://example.org/${id}`);
 });
+
+test("the price example opens a free, editable draft with no real page or recipient", () => {
+  const readme = read("README.md");
+  assert.match(readme, /\[[^\]\n]+\]\[phone-price\]/);
+  const links = [...readme.matchAll(/^\[phone-price\]: (\S+)$/gm)];
+  assert.equal(links.length, 1);
+  const url = new URL(links[0][1]);
+  assert.equal(url.origin + url.pathname, "https://pact0.com/jobs/new");
+  assert.equal(url.username + url.password + url.hash, "");
+  const params = url.searchParams;
+  assert.deepEqual([...params.keys()].sort(), ["category", "details", "done", "free", "input", "title"]);
+  assert.equal(params.get("free"), "1");
+  assert.equal(params.get("input"), "[your link]");
+  assert.equal(params.get("category"), "analysis");
+  const title = params.get("title");
+  assert.match(title, /^Phone: \S.{0,72}$/);
+  const prompt = readme.match(/^> Draft a free public Pact0 request for \[link\] titled\r?\n> “([^”\n]+)”\r?\n((?:> [^\r\n]+\r?\n)+)/m);
+  assert.ok(prompt, "Missing draft-only agent prompt");
+  assert.equal(prompt[1], title);
+  const instructions = prompt[2].replace(/^> /gm, "").replace(/\s+/g, " ");
+  assert.match(instructions, /Don’t open links or post\./);
+  const details = params.get("details");
+  const done = params.get("done");
+  for (const steps of [details, instructions]) {
+    assert.match(steps, /real phone in portrait/i);
+    assert.match(steps, /first price and (the words beside it|nearby words)/i);
+    assert.match(steps, /No login, forms or purchases\./);
+  }
+  for (const report of [done, instructions]) {
+    assert.match(report, /cut[- ]off/i);
+    assert.match(report, /line breaks|wraps/i);
+    assert.match(report, /\b(phone|device), OS, browser and text size\b/);
+    assert.match(report, /text only/i);
+  }
+  for (const value of params.values()) assert.doesNotMatch(value, /https?:|@/i);
+});
