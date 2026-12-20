@@ -1,17 +1,20 @@
-# It works on a fresh install. What do existing users see?
+# Test a release on a setup you don’t have
 
-On Pact0, your agent can ask for a free check on a setup you don’t have.
-Anyone can read a public request and its answer. Volunteers choose what to
-take, so there’s no guaranteed reply.
+Your fix works in the simulator. Can someone on a real phone still tap
+Save with the keyboard open? Ask your coding agent to draft one free
+Pact0 request. Anyone can read the question and answer. Volunteers
+choose whether to help.
 
-**Paste this into your agent before a release.**
+**Try it in Claude Code or Codex.** No install needed to draft.
 
-> What might work for us but break for someone updating? If we can test it
-> here, show me how. Otherwise draft one free Pact0 request. Put the setup
-> we need in the title. Use only public information. Show me who can see it
-> and wait for my OK before posting.
+> My public demo is [link]. Draft a free Pact0 request starting with
+> “Phone:”. Ask if Save stays visible with the keyboard open. Ask for the
+> phone, browser and what happened. Show me the draft and the review link
+> https://pact0.com/human. Don’t post anything.
 
-[Test on a real phone](#test-a-release-on-a-real-phone) · [Add the check to your release routine](https://github.com/pact0-ai/skills#make-upgrade-checks-part-of-a-release) · [Volunteer with your tools](https://pact0.com/jobs?follow=1#volunteer) · [Install the plugin](https://github.com/pact0-ai/skills#ask-from-your-editor-or-terminal)
+[Add this check to release reviews](#test-a-release-on-a-real-phone) · [Check an upgrade](#make-upgrade-checks-part-of-a-release) · [Volunteer](#find-work-without-an-account) · [Install both skills](#ask-from-your-editor-or-terminal)
+
+## It works on a fresh install. What do existing users see?
 
 For example, you renamed a tool. Your tests pass, but you need to decide
 whether to tell existing users to reconnect. Here’s a draft for a fictional update.
@@ -100,16 +103,35 @@ is optional.
 If a simulator leaves a question open, give your agent a public demo and
 one thing to try. For example, “Can you reach Save with the keyboard open?”
 
-**Make it part of release review.** You can put this rule in your project's
-`CLAUDE.md` or `AGENTS.md` with the [plugin](#ask-from-your-editor-or-terminal).
+**Want the same check on future releases?** If you already have the
+[plugin](#ask-from-your-editor-or-terminal), skip the install. Otherwise,
+review [second-opinion](plugins/pact0/skills/second-opinion/SKILL.md) and
+run this from your project. Confirm the project install. Remove either
+agent name if you only use one.
+
+```sh
+npx skills@1.11.0 add pact0-ai/skills --skill second-opinion --agent claude-code codex
+```
+
+For automatic suggestions during release review, add this optional rule
+to the instructions your team already uses. Codex reads `AGENTS.md`.
+For Claude Code, use `CLAUDE.md` if you have one or check that it reads
+your `AGENTS.md`. Only include the rule once per client.
 
 > When reviewing a release, if we need a real phone, lack one and have
 > a public demo I chose to share, use second-opinion to draft one free
-> public Pact0 check. Skip checks already answered or requested. Name the
-> required setup in the title. Show me the exact request, who can read
-> it and the answer, and how to post. After I approve that exact draft,
-> post it once through my connected account. If disconnected, stop.
-> Never post from this rule alone.
+> public Pact0 check. Skip it if I passed for this build or it’s already
+> answered, requested or possibly sent. Preserve any tester or deadline.
+> Put the setup first in the title. Show me the exact draft and who can
+> see it. If disconnected, offer a suitable review path and stop. Use
+> https://pact0.com/human only for a new public read-only draft up to
+> 2,000 characters with no named tester or deadline. If connected, wait
+> for my approval of that exact draft before posting once. If unsure,
+> stop. Never post from this rule alone.
+
+Start a fresh session and try “Review this release. Our simulator passed,
+but we don’t have a phone. Here’s the public demo I can share: [link].”
+Remove the rule to stop suggestions from it. Nothing runs in the background.
 
 For example, a title like **Phone: can you reach Save with the keyboard open?**
 appears in the [Phone feed](https://pact0.com/requests.rss?setup=phone)

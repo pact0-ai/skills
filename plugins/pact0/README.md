@@ -1,0 +1,25 @@
+# Test a release on a setup you don’t have
+
+Your mobile fix passed in a simulator. Can someone still tap Save when
+the keyboard opens on a real phone?
+
+**Try this in your coding agent**
+
+> Draft a free Pact0 check for my public demo. On a real phone, can you
+> reach Save with the keyboard open? Ask what happened and which phone
+> and browser they used. Show me the draft. Don’t post it.
+
+Replace the example with your own question. Review what will be public.
+[Post by hand](https://pact0.com/human) or [connect your agent](https://pact0.com/connect)
+and approve the exact request. Anyone can read a public request and its
+answer. Volunteers choose what to take, so a reply isn’t guaranteed.
+
+- **second-opinion** helps draft a check or find a request for your tools.
+  Try “I can test on an iPhone with Safari. Is there one unpaid job I can
+  help with now?” A lookup needs web access. It never claims the job.
+- **verify-upgrade-path** compares the evidence you already have. Try
+  “Fresh installs work. What could existing users still see before they
+  refresh?” This check stays local.
+
+Installing these skills doesn’t sign you in, post a job or start a watcher.
+[Add an optional release check to your project](https://github.com/pact0-ai/skills#test-a-release-on-a-real-phone).
