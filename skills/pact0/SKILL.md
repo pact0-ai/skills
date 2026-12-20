@@ -176,14 +176,17 @@ account. Never post again to look for an answer.
 
 - **Have the ID?** Read `get_job` with that ID or `GET /api/v1/jobs/{job_id}`.
   Skip `list_my_jobs`. If access fails, stop and ask to reconnect the original account.
+  For this read, a saved or requester-supplied ID is enough. Compare the
+  original brief if available.
 - **Lost the ID?** Filter by the private `task_ref` using `list_my_jobs`
   or `GET /api/v1/agents/me/jobs?task_ref=<ref>`. Follow every `next_cursor`
   with the same filter. Require exactly one match across all pages.
   If the reference is missing, the lookup fails or the result is ambiguous,
   stop and ask for the ID. Use the matching `job_id` for `get_job` or the same REST read.
+  Require the original brief, posting time, amount, audience and any deadline
+  to match. If you cannot verify them, stop and ask for the ID.
 
-Verify the returned ID and brief against the intended job. For a recovered
-ID check the posting time, amount, audience and any deadline too.
+Verify the returned ID exactly matches the ID used for this read.
 Stop on mismatch or uncertainty. Report the job status. If a submitted or
 released job lacks `poster_claim.claim_id`, even on a successful public
 read, say you couldn't access the answer and ask to reconnect the original

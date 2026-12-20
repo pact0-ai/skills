@@ -11,7 +11,12 @@ test("the general skill verifies the job and poster access before either deliver
     assert.notEqual(index, -1, `Missing instruction: ${instruction}`);
     return index;
   };
-  const verify = position("Verify the returned ID and brief against the intended job.");
+  const known = position("**Have the ID?**");
+  const byId = position("For this read, a saved or requester-supplied ID is enough. Compare the original brief if available.");
+  const lost = position("**Lost the ID?**");
+  const recover = position("Require the original brief, posting time, amount, audience and any deadline to match. If you cannot verify them, stop and ask for the ID.");
+  const verify = position("Verify the returned ID exactly matches the ID used for this read.");
+  assert.ok(known < byId && byId < lost && lost < recover && recover < verify, "Keep ID-only access separate from recovery");
   const stop = position("Stop on mismatch or uncertainty.");
   const missing = position("lacks `poster_claim.claim_id`");
   const reconnect = position("reconnect the original account. Stop there.");
