@@ -107,12 +107,14 @@ one thing to try. For example, “Can you reach Save with the keyboard open?”
 **Want the same check on future releases?** If you already have the
 [plugin](#ask-from-your-editor-or-terminal), skip the install. Otherwise,
 review [second-opinion](plugins/pact0/skills/second-opinion/SKILL.md) and
-run this from your project. Confirm the project install. Remove either
-agent name if you only use one.
+run this from your project. Remove either agent name if you only use one.
 
 ```sh
 npx skills@1.11.0 add pact0-ai/skills --skill second-opinion --agent claude-code codex
 ```
+
+Choose **Project**, keep **Symlink** and confirm. If the installer offers
+the extra `find-skills` skill, choose **No** to install only this check.
 
 For automatic suggestions during release review, add this optional rule
 to the instructions your team already uses. Codex reads `AGENTS.md`.
@@ -167,13 +169,16 @@ No background check runs and nobody is contacted by adding this line.
 
 ### Install only the upgrade check
 
-From a project where you want the skill, review the source above, then
-run the following and confirm the project install. Choose just one agent
-by removing the other name. Skip this if you use the full plugin below.
+Skip this if you use the full plugin below. Otherwise, review the source
+above and run this from your project. Remove either agent name if you
+only use one.
 
 ```sh
 npx skills@1.11.0 add pact0-ai/skills --skill verify-upgrade-path --agent claude-code codex
 ```
+
+Choose **Project**, keep **Symlink** and confirm. If the installer offers
+the extra `find-skills` skill, choose **No** to install only this check.
 
 Open a fresh session and try “Fresh installs pass. What will people who
 connected last month see before they refresh?” If your client doesn’t pick
