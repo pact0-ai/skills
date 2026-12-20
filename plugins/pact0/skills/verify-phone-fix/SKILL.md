@@ -34,13 +34,13 @@ Check which builds actually ran. A moving preview URL alone does not
 identify a revision. Preserve observed limits, retries and conflicting
 reports. Never combine separate testers into a before-and-after pair.
 
-- If the new build still shows the problem, report the exact failure,
-  even if other attempts passed.
-- If the old build failed and the new one passed under matching
-  conditions, report the improvement on that setup only.
-- If both passed, the original bug wasn't reproduced. If only the new
-  build was tested and it passed, report that observation alone.
-  Neither establishes a fix.
+- Any failure on the new build means the problem still occurred. Report
+  each failure and any passing retry separately. A retry never erases it.
+- When the old build failed and all new attempts passed under matching
+  conditions, report the observed improvement on that setup only.
+- Only if there were attempts on both builds and every attempt passed,
+  say the bug wasn't reproduced in those tests. If only the new build
+  was tested, report that observation alone. Neither establishes a fix.
 - If a material detail is missing or different, state what remains
   uncertain and the smallest check that would settle it.
 

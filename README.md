@@ -36,9 +36,9 @@ sign in, review and choose **Post free job**. Check **Your jobs** in Hiring.
 
 | One tap opens the keyboard | What you can say |
 | --- | --- |
-| Old build fails, new build works | It improved on this phone. |
-| Both work | We couldn’t reproduce the bug. |
-| New build still fails | Include the failing steps in the pull request. |
+| Old build failed, every new attempt worked | It improved on this phone. |
+| Every attempt worked on both builds | We couldn’t reproduce the bug. |
+| New build failed once, then worked | The bug still occurred. Report both attempts. |
 
 For a recurring check, add one optional line to your existing pull request
 template. It works without a bot or an account.

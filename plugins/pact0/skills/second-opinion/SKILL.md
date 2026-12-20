@@ -351,9 +351,11 @@ Otherwise report the observation and what decision it could inform.
 For a release check, compare the requested and reported setup. Say what
 the tester reports seeing and when. Flag a missing version, a different
 setup and what remains unanswered. Treat the environment as self-reported.
-For a phone fix, keep each tester's observations separate. A pass on
-both builds means the bug wasn't reproduced. A pass on the new build
-alone doesn't establish a fix. Say if hardware is unconfirmed.
+For a phone fix, keep each tester's observations separate. A failed
+attempt followed by a passing retry still reproduced the problem.
+Report both attempts. Only say the bug didn't reproduce on either
+build when all attempts on both passed. Testing the new build alone
+doesn't establish a fix. Say if hardware is unconfirmed.
 A matching delivery ID or hash proves neither the test nor the worker's
 independence. Leave the release decision to the requester.
 
