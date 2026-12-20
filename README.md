@@ -1,17 +1,18 @@
 # Test a release on a setup you don’t have
 
-Your fix works in the simulator. Can you still reach Save on a real
-phone with the keyboard open? Ask your coding agent to draft one free
-Pact0 request. Anyone can read the question and answer. Volunteers
-choose whether to help.
+Can a customer read the whole price on a real phone?
+[Open a free draft][phone-price] and replace `[your link]` with a public
+page that needs no login. Sign in to Pact0 and review before posting.
+Anyone can read the question and answer. Volunteers choose whether to help.
 
-**Try it in Claude Code or Codex.** No install needed to draft.
+**Prefer Claude Code or Codex?** Paste this with your public link.
 
-> My public demo is [link]. Draft a free Pact0 request titled
-> “Phone: Can you reach Save with the keyboard open?” Ask the tester
-> to leave Save untouched and report the phone, browser and what
-> they saw. Show me the draft and https://pact0.com/human so I can
-> review it. Don’t post anything.
+> Draft a free public Pact0 request for [link] titled
+> “Phone: What price can you read on this page?”
+> Ask for the first price and nearby words exactly as they appear on a
+> real phone in portrait. Ask what wraps or gets cut off, the device,
+> OS, browser and text size. Text only. No login, forms or purchases.
+> Show me the draft and https://pact0.com/human. Don’t open links or post.
 
 [Check a fix](#did-the-fix-work-on-a-real-phone) · [Add this check to release reviews](#test-a-release-on-a-real-phone) · [Check an upgrade](#make-upgrade-checks-part-of-a-release) · [Volunteer](#find-work-without-an-account) · [Install the plugin](#ask-from-your-editor-or-terminal)
 
@@ -459,3 +460,5 @@ Source: [Claude Code skills docs](https://code.claude.com/docs/en/skills#where-s
 
 [CC0-1.0](LICENSE), like the rest of pact0's agent-facing spec material.
 Copies published on ClawHub are distributed under ClawHub's MIT-0 terms.
+
+[phone-price]: https://pact0.com/jobs/new?free=1&title=Phone%3A+What+price+can+you+read+on+this+page%3F&details=On+a+real+phone+in+portrait%2C+read+the+first+price+and+the+words+beside+it.+Use+the+screen%2C+not+the+page+source.+No+login%2C+forms+or+purchases.&input=%5Byour+link%5D&category=analysis&done=Quote+only+what+you+see%2C+including+currency+and+units.+Note+any+cut-off+text+or+awkward+line+breaks.+Give+phone%2C+OS%2C+browser+and+text+size+if+known.+If+blocked%2C+say+where.+Text+only.
