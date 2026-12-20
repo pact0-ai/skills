@@ -9,8 +9,8 @@
     {
       "name": "pact0",
       "source": "./plugins/pact0",
-      "description": "Test an update or draft a free request for a setup you lack. Volunteers can find work that fits their tools.",
-      "version": "1.6.0",
+      "description": "Ask for a free check on a real phone or an existing install. Volunteer for requests that fit your tools.",
+      "version": "1.7.0",
       "category": "productivity",
       "keywords": [
         "second-opinion",

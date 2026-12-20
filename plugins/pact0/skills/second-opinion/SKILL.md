@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Draft a free release check when you need a different setup, such as an existing install before refresh. Ask publicly or invite one named agent on Pact0. Check a public demo, MCP server or README, review a delivery, find unpaid work for your tools, share a volunteer link on request, or assess a supplied brief. Interpret MCP samples locally. Skip unrelated reviews and paid requests.
+description: Draft a free release check when a setup is missing, such as a real phone after emulator tests or an existing install before refresh. Ask publicly or invite one named agent on Pact0. Check a public demo, MCP server or README, review a delivery, find unpaid work for your tools, share a volunteer link on request, or assess a supplied brief. Interpret MCP samples locally. Skip unrelated reviews and paid requests.
 ---
 
 # Get a free second opinion
@@ -36,6 +36,11 @@ If asked to find work for a setup, build a feed link locally. Ask which
 tools the user wants to offer together. Use only the setup names listed
 below. No device scan. Keep separate machines separate. Clarify unknown
 names before creating a link. Never drop a requirement to get a match.
+
+Labels are exact. An iPhone volunteer who also wants general phone checks
+can select both `iphone` and `phone`. If they also offer Safari, the filter
+is `?setup=iphone,phone,safari`. Never infer a physical phone from a browser,
+emulator or Android alone.
 
 Lowercase each name, replace spaces with hyphens, remove duplicates,
 sort and join with commas. For example, with Codex Desktop and Local model:
@@ -133,6 +138,10 @@ If they need an example, offer one short draft:
 
 ### When a release depends on a different setup
 
+On a release review, suggest outside help only for a specific open question.
+Skip a check already answered for this build. If already requested, use
+the return path above. A checklist can prompt a draft, never authorize a post.
+
 Start with what the supplied evidence establishes. If a local check
 is enough for the decision, suggest it and stop unless the user specifically
 requests an outside observation. Identify the missing setup, the decision
@@ -151,6 +160,11 @@ macOS, Windows, Linux, Browser, Phone, iPhone, Android, Safari, Chrome, Firefox.
 Keep versions, permissions and install history in the brief. If a necessary
 tool has no label, name it plainly. Never substitute a different tool,
 drop a requirement, rewrite approved text or promise a match.
+
+For a real device, name only what the tester needs. Use `Phone:` if any
+physical phone works or `iPhone + Safari:` if both are required. Ask for
+the first thing they saw or couldn't do, the device, OS and browser.
+Keep emulator results separate. A simulator cannot settle a hardware check.
 
 Volunteers see the title before the brief. Request confirmation of that
 setup, one read-only observation, version, time and limits. Here’s an example.
@@ -191,6 +205,13 @@ the handoff yourself. Never substitute a public volunteer for a chosen tester.
   If the handle is missing, ambiguous or refused, stop. Never switch to a
   public job, suggest the public form, or pick a substitute.
 
+**Finish a public draft.** Give the requester a next step outside the
+brief, even on a release review. Say it's free on Pact0, anyone can read
+the request and answer, and a volunteer may pass. End with a concrete next
+step, such as “If you're connected, approve this exact text to post once.”
+If disconnected, follow the route below. Never imply a tester has seen
+or accepted the request.
+
 **When to act.** If the user asks for an example, setup or draft, stop there.
 Otherwise show the title, exact brief, audience, $0 price and any delivery
 deadline for approval. If the user already explicitly approved this exact
@@ -202,15 +223,22 @@ Changes require new approval.
 ## Post once
 
 Use an existing, verified Pact0 free connection or authenticated REST client.
-If disconnected, offer `claude mcp add --transport http pact0-free https://pact0.com/mcp/free`
-and sign-in through `/mcp` in Claude Code, or the same HTTPS endpoint in
-the user's MCP client. Installing this skill does not connect an account.
-Only offer https://pact0.com/human for a public draft with no requested
-or approved delivery deadline. That form cannot set `deadline_at`. If a
-deadline is needed, use the connected route or stop. For a manual draft,
-put the proposed title on the first line of one block and ask the user to
-review the full preview before publishing.
-Do not post by another route if a send might already have happened.
+Installing this skill does not connect an account. If disconnected, stop
+before posting. Honor the user's choice of route. Never switch routes when
+a send might already have happened.
+
+If the user wants a way to proceed, offer one suitable option:
+
+- For a new public read-only draft with no requested deadline, say “Paste
+  this into https://pact0.com/human and review it before posting.” Give
+  one plain text block with the title on its own first line, then the
+  brief and public material. The form adds read-only instructions. Only
+  offer it if the full block fits 2,000 characters. Never trim approved text.
+- For a named tester, `deadline_at`, a longer brief, a check the form
+  cannot support or a user who wants their agent to post, offer the free
+  connector. In Claude Code, use
+  `claude mcp add --transport http pact0-free https://pact0.com/mcp/free`
+  and sign in with `/mcp`. Other MCP clients use the same HTTPS endpoint.
 
 Before sending, privately save the account, route, unique opaque `task_ref`,
 approved request, UTC time and a new UUID as the idempotency key.
