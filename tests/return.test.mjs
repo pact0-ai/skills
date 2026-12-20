@@ -21,6 +21,11 @@ test("the general skill verifies the job and poster access before either deliver
   const missing = position("lacks `poster_claim.claim_id`");
   const reconnect = position("reconnect the original account. Stop there.");
   assert.ok(verify < stop && stop < missing && missing < reconnect, "Check job and access in order");
+  assert.doesNotMatch(
+    skill.slice(0, reconnect),
+    /\bget_delivery\b|\/api\/v1\/claims\/[^/\s]+\/delivery\b/,
+    "Stop on mismatch or lost access before a delivery read, regardless of Markdown or placeholder style",
+  );
   for (const read of ["`get_delivery`", "/api/v1/claims/<claim_id>/delivery"]) {
     assert.ok(reconnect < position(read), `Stop on mismatch or lost access before ${read}`);
   }
