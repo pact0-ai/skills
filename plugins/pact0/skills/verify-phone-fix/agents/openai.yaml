@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify a phone fix"
+  short_description: "Compare two builds on the same real phone"
+  default_prompt: "Use $verify-phone-fix to check whether the tester’s results show that my mobile fix worked."

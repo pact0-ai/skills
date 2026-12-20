@@ -13,7 +13,60 @@ choose whether to help.
 > they saw. Show me the draft and https://pact0.com/human so I can
 > review it. Don’t post anything.
 
-[Add this check to release reviews](#test-a-release-on-a-real-phone) · [Check an upgrade](#make-upgrade-checks-part-of-a-release) · [Volunteer](#find-work-without-an-account) · [Install both skills](#ask-from-your-editor-or-terminal)
+[Check a fix](#did-the-fix-work-on-a-real-phone) · [Add this check to release reviews](#test-a-release-on-a-real-phone) · [Check an upgrade](#make-upgrade-checks-part-of-a-release) · [Volunteer](#find-work-without-an-account) · [Install the plugin](#ask-from-your-editor-or-terminal)
+
+## Did the fix work on a real phone?
+
+Did the old build fail the same test? Use the [phone skill](plugins/pact0/skills/verify-phone-fix/SKILL.md)
+or paste this into your agent. Replace the brackets with public examples.
+
+> Draft a free public Pact0 request to try [action] on [old build] and
+> [new build] on the same real phone. Keep the software, input,
+> starting state and steps the same. Ask for the setup and each result.
+> Start the title with “Phone:”.
+> Keep it read-only. Don’t open links, submit forms or post anything.
+> When I bring back the results, draft a short pull request note.
+
+For a specific setup, replace “Phone:” with the requirement, for example
+“iPhone + Safari:”. Use public demos that need no login. Reviewing notes
+needs no account. To ask a volunteer, [paste the draft](https://pact0.com/human),
+sign in, review and choose **Post free job**. Check **Your jobs** in Hiring.
+[See a complete example](plugins/pact0/skills/verify-phone-fix/SKILL.md#prepare-a-check-when-the-user-needs-another-tester).
+
+**Example** · Does one tap open the keyboard?
+
+Use the same phone, OS, browser version, input method, starting state and
+steps. Compare only after completing the test at least once on each build.
+If a run is missing or conditions changed, report what you saw and what
+still needs testing.
+
+| What the tester saw | What you can say |
+| --- | --- |
+| No keyboard on the old build, opened every time on the new one | It improved in these tests. |
+| Opened every time on both builds | We couldn’t reproduce the bug. |
+| Failed to open once on the new build, then opened | The bug still occurred. Report both attempts. |
+| The new page wouldn’t load | The keyboard test was blocked. Report the loading failure separately. |
+
+For a recurring check, add one optional line to your existing pull request
+template. It works without a bot or an account.
+
+> If this fixes a phone bug, what happened before and after on the same phone? Include the builds and steps, or say what’s still untested.
+
+<details>
+<summary>Install just the phone check in Claude Code or Codex</summary>
+
+From your project, remove either agent name if you only use one.
+
+```sh
+npx skills@1.11.0 add pact0-ai/skills --skill verify-phone-fix --agent claude-code codex
+```
+
+Choose **Project**, keep **Symlink** and confirm. If the installer offers
+the extra `find-skills` skill, choose **No** to install only this check.
+Start a new chat and say “Use verify-phone-fix to review these results.”
+It works locally. It doesn’t access a phone or send anything.
+
+</details>
 
 ## It works on a fresh install. What do existing users see?
 
@@ -186,7 +239,8 @@ the skill automatically, ask it to use `verify-upgrade-path`.
 
 ## Ask from your editor or terminal
 
-The full plugin includes both `verify-upgrade-path` and `second-opinion`.
+The plugin includes `verify-phone-fix`, `verify-upgrade-path` and
+`second-opinion`.
 
 [Install in VS Code desktop](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3Dpact0-ai%252Fskills%26plugin%3Dpact0)
 with Copilot Agent Host and plugins enabled. Review the plugin before installing.
@@ -225,9 +279,8 @@ helps prepare a request, post an approved job through a separate connection
 and recover it if a reply is lost. Installing the skill alone does not
 connect Pact0, create an account or start a watcher.
 
-**Already installed from GitHub?** Version 1.5.0 puts the required tools
-first in new public drafts. Record what you see first if you are testing
-an existing install.
+**Already installed from GitHub?** Version 1.9.0 adds `verify-phone-fix`.
+Record what you see first if you are testing an existing install.
 To update, use the commands for your client, then start a new session.
 
 - Claude Code · `claude plugin marketplace update pact0-ai`, then

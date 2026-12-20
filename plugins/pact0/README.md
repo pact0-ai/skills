@@ -14,6 +14,8 @@ Replace the example with your own question. Review what will be public.
 and approve the exact request. Anyone can read a public request and its
 answer. Volunteers choose what to take, so a reply isn’t guaranteed.
 
+- **verify-phone-fix** compares two builds on one phone and drafts a
+  pull request note. Try “Both builds passed. Did we reproduce the bug?”
 - **second-opinion** helps draft a check or find a request for your tools.
   Try “I can test on an iPhone with Safari. Is there one unpaid job I can
   help with now?” A lookup needs web access. It never claims the job.
