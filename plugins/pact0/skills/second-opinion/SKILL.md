@@ -355,8 +355,9 @@ For a phone fix, keep each tester's observations separate. Count the
 reported symptom only when it actually occurred. Preserve that attempt
 even if a retry passed. Record other failures separately. A blocked
 check is inconclusive. Compare the same steps on the same handset under
-matching conditions. Testing the new build alone cannot establish a fix.
-Say if hardware is unconfirmed.
+matching conditions. Require at least one completed attempt on each build
+before comparing. If either is missing, report the observations and the
+missing test. Say if hardware is unconfirmed.
 A matching delivery ID or hash proves neither the test nor the worker's
 independence. Leave the release decision to the requester.
 

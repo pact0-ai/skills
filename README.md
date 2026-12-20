@@ -36,7 +36,9 @@ sign in, review and choose **Post free job**. Check **Your jobs** in Hiring.
 **Example** · Does one tap open the keyboard?
 
 Use the same phone, OS, browser version, input method, starting state and
-steps. If those changed, describe what you saw and what’s still uncertain.
+steps. Compare only after completing the test at least once on each build.
+If a run is missing or conditions changed, report what you saw and what
+still needs testing.
 
 | What the tester saw | What you can say |
 | --- | --- |

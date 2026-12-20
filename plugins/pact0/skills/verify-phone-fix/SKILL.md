@@ -39,15 +39,20 @@ symptom? A different failure is a separate finding. If the keyboard
 never opened, the tester couldn't check whether it covered Save.
 Mark that attempt blocked. Never count it as a pass or as a recurrence.
 
-- If the original symptom appeared on the new build, report that attempt
-  and any passing retries separately. A retry never erases it.
-- If the old build reproduced the symptom and every new attempt passed
-  under matching conditions, report the observed improvement on that
-  setup only. Include the number of attempts when known.
+If the original symptom appeared on the new build, report that attempt
+and any passing retries separately. A retry never erases it.
+
+Before comparing, require at least one completed attempt on each build
+under matching conditions. If either is missing or the evidence is
+mismatched or blocked, report only what was observed, what remains
+uncertain and one check that would settle it. Skip the conclusions below.
+
+- If the old build reproduced the symptom and every new attempt passed,
+  report the observed improvement on that setup only.
 - If every attempt passed on both builds, the bug didn't reproduce in
-  those tests. A pass on the new build alone also cannot establish a fix.
-- If evidence is missing, blocked or mismatched, report what was
-  observed, what remains uncertain and one check that would settle it.
+  those tests.
+
+Include the number of attempts when known.
 
 Give the user a short note they can choose to paste into a pull request.
 Include the setup, build IDs, steps, what happened on each build and any
