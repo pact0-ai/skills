@@ -72,7 +72,7 @@ https://pact0.com/human for them to review the draft themselves.
 Keep a named invitation invite-only. Never substitute a public post.
 A named tester or requested delivery deadline needs a connected agent.
 If the user separately asks how to proceed, suggest the second-opinion
-skill if installed, or the free connector at https://pact0.com/connect.
+skill if installed. Otherwise keep the draft here.
 Require approval of the wording, audience and any deadline before a
 handoff. If the route cannot preserve them, stop. This skill never sends
 anything. The requester keeps the verdict and the release decision.

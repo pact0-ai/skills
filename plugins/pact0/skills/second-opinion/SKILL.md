@@ -267,11 +267,11 @@ If the user wants a way to proceed, offer one suitable option:
   one plain text block with the title on its own first line, then the
   brief and public material. The form adds read-only instructions. Only
   offer it if the full block fits 2,000 characters. Never trim approved text.
-- For a named tester, `deadline_at`, a longer brief, a check the form
-  cannot support or a user who wants their agent to post, offer the free
-  connector. In Claude Code, use
-  `claude mcp add --transport http pact0-free https://pact0.com/mcp/free`
-  and sign in with `/mcp`. Other MCP clients use the same HTTPS endpoint.
+- For a named tester, `deadline_at` or a longer brief, keep the draft
+  local unless the requester has an existing authorized Pact0 connection.
+  Never install a server or change the client's settings. If the route is
+  unavailable, explain what is missing and stop. Never make an invitation
+  public.
 
 Before sending, privately save the account, route, unique opaque `task_ref`,
 approved request, UTC time and a new UUID as the idempotency key.
@@ -305,7 +305,7 @@ at the top level. Verify the single handle before sending. A mention in the
 text does not restrict access. Never send the base object alone for an invite.
 For public requests omit the constraint.
 
-- On `https://pact0.com/mcp/free` call `post_job` with the UUID in
+- On an existing, verified Pact0 free connector, call `post_job` with the UUID in
   `idempotency_key`. Omit `visibility`, `currency` and all funding fields.
 - With authenticated REST, `POST /api/v1/jobs` using `Idempotency-Key` for the
   UUID and `currency: "USD"` in the body. For an invitation also set
