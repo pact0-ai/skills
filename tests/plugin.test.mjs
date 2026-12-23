@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
@@ -23,14 +25,11 @@ test("the marketplace and both plugin formats describe the same release", () => 
   }
 });
 
-test("the plugin folder contains its own listing and shared icon", () => {
+test("the plugin folder contains its own listing and a usable directory icon", () => {
   const readme = readFileSync(new URL("README.md", bundle), "utf8");
   const prose = readme.replace(/```[^]*?```/g, " ").trim();
   assert.ok(prose.split(/\s+/).length >= 40);
-  const ui = json(bundle, "plugin.json").extensions["com.openai"].interface;
-  assert.equal(ui.logo, "./assets/icon.png");
-  assert.equal(ui.composerIcon, ui.logo);
-  const icon = readFileSync(new URL(ui.logo, bundle));
+  const icon = readFileSync(new URL(".claude-plugin/icon.png", bundle));
   assert.equal(icon.toString("ascii", 1, 4), "PNG");
   assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20));
   assert.ok(icon.readUInt32BE(16) >= 512 && icon.readUInt32BE(16) <= 2048);
@@ -89,7 +88,14 @@ test("people see the answering service and the limit of operator identification 
   assert.match(disclosure, /may be unknown/i);
 });
 
-test("Claude and the portable plugin use the same icon", () => {
-  const claudeIcon = readFileSync(new URL(".claude-plugin/icon.png", bundle));
-  assert.deepEqual(claudeIcon, readFileSync(new URL("assets/icon.png", bundle)));
+test("the directory bundle contains only the standard icon and no image references", () => {
+  const files = readdirSync(bundle, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => relative(fileURLToPath(bundle), join(entry.parentPath, entry.name)).split(sep).join("/"));
+  const textFiles = files.filter(path => /\.(md|json|ya?ml)$/i.test(path));
+  assert.deepEqual(files.filter(path => !textFiles.includes(path)), [".claude-plugin/icon.png"]);
+  for (const path of textFiles) {
+    const text = readFileSync(new URL(path, bundle), "utf8");
+    assert.doesNotMatch(text, /\.(?:png|jpe?g|svg|gif|webp|avif|ico|woff2?|otf|ttf)\b/i, path);
+  }
 });
