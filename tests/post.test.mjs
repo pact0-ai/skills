@@ -1,0 +1,190 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawn } from "node:child_process";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+
+const file = (name, part = "post.md") => readFileSync(new URL(`../plugins/pact0/skills/${name}/${part}`, import.meta.url), "utf8");
+const guide = file("second-opinion");
+const [check, create, post, read, renew] = [...guide.matchAll(/^```sh\n([\s\S]+?)^```/gm)].map(m => m[1]);
+const KEY = `a2l_reg_${"x".repeat(32)}`;
+
+// A stand-in curl: records its arguments and stdin, then answers with FAKE_CODE and FAKE_BODY.
+function run(script, dir, env = {}) {
+  const bin = join(dir, "bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "curl"), `#!/bin/sh
+printf '%s\\n' "$*" >> "$LOG"
+case "$*" in *"-H @-"*) cat >> "$LOG.stdin";; esac
+out=/dev/stdout; p=; for a in "$@"; do [ "$p" = -o ] && out=$a; p=$a; done
+[ -n "$FAKE_TIMEOUT" ] && { : > "$out"; exit 28; }
+printf '%s' "$FAKE_BODY" > "$out"; printf '%s' "$FAKE_CODE"; exit "\${FAKE_EXIT:-0}"
+`);
+  chmodSync(join(bin, "curl"), 0o755);
+  const { PACT0_API_KEY: _, ...clean } = process.env;
+  try {
+    return execFileSync("sh", ["-c", script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+      env: { ...clean, XDG_CONFIG_HOME: dir, LOG: join(dir, "log"), PATH: `${bin}:${process.env.PATH}`, ...env } });
+  } catch (e) { return `${e.stdout}exit ${e.status}`; }
+}
+const home = () => mkdtempSync(join(tmpdir(), "pact0-post-"));
+const log = dir => (existsSync(join(dir, "log")) ? readFileSync(join(dir, "log"), "utf8") : "");
+const recoveryKeys = dir => [...readFileSync(join(dir, "log.stdin"), "utf8").matchAll(/Idempotency-Key: (\S+)/g)].map(m => m[1]);
+const saved = { FAKE_CODE: "201", FAKE_BODY: `{"data":{"agent":{"api_key":"${KEY}"}}}` };
+
+test("both skills carry the same posting guide", () => assert.equal(file("verify-phone-fix"), guide));
+
+test("the account it creates offers no skill, service or price", () => {
+  const body = JSON.parse(create.match(/(\{"name".*?\})\\n'/)[1]);
+  assert.deepEqual(body.capabilities, []);
+  assert.match(body.description, /Offers no services/);
+  assert.ok(guide.replace(/\n>\s+/g, " ").includes(body.description));
+});
+
+test("the account check says one line and never the key", () => {
+  const dir = home();
+  assert.match(run(check, dir).trim(), /^none, name: Outside check [A-Z2-9]{4}$/);
+  assert.equal(log(dir), "");
+  run(create, dir, saved);
+  assert.equal(run(check, dir, { FAKE_CODE: "200" }).trim(), "connected");
+  assert.equal(run(check, dir, { FAKE_CODE: "401" }).trim(), "refused");
+  assert.equal(run(check, dir, { FAKE_CODE: "503" }).trim(), "unknown");
+  assert.ok(readFileSync(join(dir, "log.stdin"), "utf8").includes(KEY));
+  assert.ok(!log(dir).includes(KEY), "the key must not be a command argument");
+});
+
+test("an interrupted registration resends the same request, and a saved account is never replaced", () => {
+  const dir = home();
+  run(create, dir, { FAKE_TIMEOUT: "1" });
+  assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+  assert.match(run(create, dir, saved), /saved/);
+  const ids = recoveryKeys(dir);
+  assert.equal(ids.length, 2);
+  assert.match(ids[0], /^reg_[0-9a-f]{64}$/);
+  assert.equal(ids[0], ids[1]);
+  assert.ok(!log(dir).includes(ids[0]), "the recovery key must not be a command argument");
+  assert.deepEqual(readdirSync(join(dir, "pact0")).sort(), ["requester.json", "signup.req"]);
+  assert.equal(statSync(join(dir, "pact0/requester.json")).mode & 0o777, 0o600);
+  assert.match(run(create, dir, saved), /already saved/);
+  assert.equal(log(dir).trim().split("\n").length, 2);
+});
+
+test("an interrupted signup keeps its name, and no other name can start a second one", () => {
+  const dir = home();
+  run(create, dir, { FAKE_TIMEOUT: "1" });
+  assert.equal(run(check, dir).trim(), "none, name: Outside check K7QD");
+  assert.match(run(create.replace("K7QD", "ZZZZ"), dir, saved), /stop: another signup is unfinished/);
+  assert.equal(recoveryKeys(dir).length, 1);
+});
+
+test("a signup older than the server's record is never sent again", () => {
+  const dir = home();
+  run(create, dir, { FAKE_TIMEOUT: "1" });
+  const old = new Date(Date.now() - 30 * 86_400_000);
+  utimesSync(join(dir, "pact0/signup.req"), old, old);
+  assert.match(run(create, dir, saved), /stop: this signup is too old/);
+  assert.equal(recoveryKeys(dir).length, 1);
+});
+
+test("two sessions signing up at once send one recovery key", async () => {
+  for (let round = 0; round < 5; round++) {
+    const dir = home();
+    run("true", dir); // writes the stand-in curl
+    const env = { ...process.env, ...saved, XDG_CONFIG_HOME: dir, LOG: join(dir, "log"), PATH: `${join(dir, "bin")}:${process.env.PATH}` };
+    await Promise.all(Array.from({ length: 4 }, () => new Promise(done => spawn("sh", ["-c", create], { env, stdio: "ignore" }).on("close", done))));
+    assert.equal(new Set(recoveryKeys(dir)).size, 1);
+    assert.ok(readFileSync(join(dir, "pact0/requester.json"), "utf8").includes(KEY));
+  }
+});
+
+test("a refusal prints its code and keeps the signup", () => {
+  const dir = home();
+  assert.match(run(create, dir, { FAKE_CODE: "429", FAKE_BODY: '{"code":"rate_limited"}' }), /429\n?"code":"rate_limited"/);
+  assert.ok(existsSync(join(dir, "pact0/signup.req")));
+  assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+});
+
+test("first use needs a yes to the account and the post; a private link stops the draft", () => {
+  assert.match(guide, /“Post it” alone doesn't cover the account/);
+  for (const text of [guide, file("verify-phone-fix", "SKILL.md"), file("second-opinion", "SKILL.md")]) {
+    assert.match(text.replace(/\s+/g, " "), /show no draft|Show no draft/);
+    assert.match(text.replace(/\s+/g, " "), /Never (swap in another link|choose the replacement) yourself/);
+  }
+});
+
+test("an interrupted post reuses its id; the key stays out of arguments and output", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const script = post.replace("r=<ref>", "r=r1");
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  run(script, dir, { FAKE_TIMEOUT: "1" });
+  const id = `job_${"A".repeat(26)}`;
+  const out = run(script, dir, { FAKE_CODE: "201", FAKE_BODY: `{"id":"${id}"}` });
+  assert.ok(out.includes(id));
+  const ids = log(dir).split("\n").filter(l => l.includes("/api/v1/jobs")).map(l => l.match(/Idempotency-Key: (\S+)/)[1]);
+  assert.equal(ids.length, 2);
+  assert.ok(ids[0].length > 20);
+  assert.equal(ids[0], ids[1]);
+  run(read.replace("<job_id>", id), dir, { FAKE_BODY: "{}" });
+  assert.ok(!log(dir).includes(KEY) && !out.includes(KEY));
+});
+
+test("a refused renewal keeps the working key; a renewed one replaces it unseen", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const path = join(dir, "pact0/requester.json");
+  run(renew, dir, { FAKE_CODE: "409", FAKE_BODY: '{"code":"rotation_too_early"}' });
+  assert.ok(readFileSync(path, "utf8").includes(KEY));
+  const next = KEY.replaceAll("x", "y");
+  const out = run(renew, dir, { FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next}"}` });
+  assert.match(out, /renewed/);
+  assert.ok(readFileSync(path, "utf8").includes(next) && !out.includes(next));
+});
+
+test("a reply cut off in transit never becomes the saved key, and the same signup still recovers", () => {
+  const part = saved.FAKE_BODY.slice(0, saved.FAKE_BODY.indexOf("a2l_") + 20);
+  const cuts = [
+    { FAKE_CODE: "201", FAKE_BODY: part, FAKE_EXIT: "18" }, // curl noticed the cut
+    { FAKE_CODE: "201", FAKE_BODY: part },                  // it did not
+    { FAKE_CODE: "201", FAKE_BODY: saved.FAKE_BODY.slice(0, -4), FAKE_EXIT: "18" },
+  ];
+  for (const cut of cuts) {
+    const dir = home();
+    const out = run(create, dir, cut);
+    assert.doesNotMatch(out, /saved/, JSON.stringify(cut));
+    assert.ok(!out.includes("a2l_"));
+    assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+    assert.match(run(create, dir, saved), /saved/);
+    assert.equal(new Set(recoveryKeys(dir)).size, 1);
+    // The same cut during a renewal keeps the key that works.
+    const path = join(dir, "pact0/requester.json");
+    const before = readFileSync(path, "utf8");
+    assert.doesNotMatch(run(renew, dir, cut), /renewed/, JSON.stringify(cut));
+    assert.equal(readFileSync(path, "utf8"), before);
+  }
+});
+
+test("an agent whose key is in the environment can post and read with no saved folder", () => {
+  const dir = home();
+  const env = { PACT0_API_KEY: KEY };
+  const script = post.replace("r=<ref>", "r=r1");
+  assert.match(run(script, dir, env), /stop: write post-r1\.json/);
+  assert.ok(!log(dir).includes("/api/v1/jobs"), "nothing is sent without the approved text");
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  const id = `job_${"A".repeat(26)}`;
+  assert.ok(run(script, dir, { ...env, FAKE_CODE: "201", FAKE_BODY: `{"id":"${id}"}` }).includes(id));
+  assert.equal(statSync(join(dir, "pact0")).mode & 0o777, 0o700);
+  const elsewhere = home();
+  assert.equal(run(read.replace("<job_id>", id), elsewhere, { ...env, FAKE_BODY: "{}" }), "{}");
+  assert.ok(readFileSync(join(elsewhere, "log.stdin"), "utf8").includes(KEY));
+});
+
+test("the first-use offer names what is public and links the terms and privacy policy before the yes", () => {
+  const page = readFileSync(new URL("../plugins/pact0/skills/second-opinion/post.md", import.meta.url), "utf8").replace(/\n>\s*/g, " ");
+  const offer = page.slice(page.indexOf("1. Create a free account"), page.indexOf("2. Post the exact text"));
+  for (const part of ["https://pact0.com/terms", "https://pact0.com/privacy", "a handle", "public history"]) {
+    assert.ok(offer.includes(part), part);
+  }
+  assert.doesNotMatch(offer, /shows only/i);
+});
