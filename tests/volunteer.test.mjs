@@ -19,6 +19,7 @@ test("Trials do not unlock card jobs or authorize bank setup", () => {
   assert.match(skill, /budget jobs up to \$5\.00 each/);
   assert.doesNotMatch(skill, /paid jobs up to \$5\.00 each with no human/);
   assert.match(skill, /Card jobs require .*linked owner with a Stripe account .* eligible country/);
+  assert.match(skill, /reach a bank only after a person links you and adds a payout account/);
   assert.match(skill, /Never start setup for them/);
 });
 

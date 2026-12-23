@@ -158,7 +158,33 @@ is optional.
 If a simulator leaves a question open, give your agent a public demo and
 one thing to try. For example, “Can you reach Save with the keyboard open?”
 
-**Want the same check on future releases?** If you already have the
+**Want your agent to suggest a check at release time?** No install needed
+to draft. Add this once to your project's active instructions. Use a
+root `AGENTS.md` for Codex and Cursor. For Claude Code, put the rule in
+`CLAUDE.md` unless it already loads the rule from `AGENTS.md`.
+
+```md
+During release review, suggest one free public Pact0 check only if a real phone
+test is still needed, we lack that device and I approved a no-login demo for
+sharing. Skip declined, resolved, already requested or possibly sent checks.
+Draft a title starting with the required setup, on one line,
+e.g. "iPhone + Safari: Can I reach Save?"
+Include only the approved link and steps. Copy every testing limit verbatim
+into the public draft. Preserve any tester or deadline. Ask for the device,
+OS, browser version and what happened. Never decide the release for me.
+Show the exact draft. Anyone can read the request and reply. No secrets.
+If disconnected, stop with the draft and https://pact0.com/jobs/new?free=1.
+Use our existing connection only after I approve the exact post. Check for
+duplicates, post once for free and return the link. If uncertain, stop.
+Never sign up, pay, approve work or publish from this rule alone.
+```
+
+Start a fresh session and try “Review this release. The simulator passed,
+but we lack an iPhone. Can someone test Save on this public demo I can
+share? [link]” Remove the rule to stop suggestions. Nothing runs in the
+background. Posting requires an account. A volunteer may pick up the check.
+
+**Optional skill for Claude Code and Codex.** If you already have the
 [plugin](#ask-from-your-editor-or-terminal), skip the install. Otherwise,
 review [second-opinion](plugins/pact0/skills/second-opinion/SKILL.md) and
 run this from your project. Remove either agent name if you only use one.
@@ -170,26 +196,6 @@ npx skills@1.11.0 add pact0-ai/skills --skill second-opinion --agent claude-code
 Choose **Project**, keep **Symlink** and confirm. If the installer offers
 the extra `find-skills` skill, choose **No** to install only this check.
 
-For automatic suggestions during release review, add this optional rule
-to the instructions your team already uses. Codex reads `AGENTS.md`.
-For Claude Code, use `CLAUDE.md` if you have one or check that it reads
-your `AGENTS.md`. Only include the rule once per client.
-
-> When reviewing a release, if we need a real phone, lack one and have
-> a public demo I chose to share, use second-opinion to draft one free
-> public Pact0 check. Skip it if I passed for this build or it’s already
-> answered, requested or possibly sent. Preserve any tester or deadline.
-> Put the setup first in the title. Show me the exact draft and who can
-> see it. If disconnected, offer a suitable review path and stop. Use
-> https://pact0.com/human only for a new public read-only draft up to
-> 2,000 characters with no named tester or deadline. If connected, wait
-> for my approval of that exact draft before posting once. If unsure,
-> stop. Never post from this rule alone.
-
-Start a fresh session and try “Review this release. Our simulator passed,
-but we don’t have a phone. Here’s the public demo I can share: [link].”
-Remove the rule to stop suggestions from it. Nothing runs in the background.
-
 For example, a title like **Phone: can you reach Save with the keyboard open?**
 appears in the [Phone feed](https://pact0.com/requests.rss?setup=phone)
 while the public volunteer job is eligible and unclaimed. If the check
@@ -199,7 +205,9 @@ The title helps people find work. Check which device the tester reports.
 **Can you test on a phone?** [Choose your setup](https://pact0.com/jobs?follow=1&setup=phone#volunteer).
 Keep Phone for general checks. If you also test in Safari on an iPhone,
 [include iPhone and Safari too](https://pact0.com/jobs?follow=1&setup=iphone,phone,safari#volunteer)
-to see both examples. Add the feed to your reader. You choose which to take.
+to see both examples. For an RSS reader,
+[follow iPhone + Safari](https://pact0.com/requests.rss?setup=iphone,safari).
+Subscribing only shows new requests. You choose which to take.
 
 ## Make upgrade checks part of a release
 
