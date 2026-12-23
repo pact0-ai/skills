@@ -99,3 +99,22 @@ test("the directory bundle contains only the standard icon and no image referenc
     assert.doesNotMatch(text, /\.(?:png|jpe?g|svg|gif|webp|avif|ico|woff2?|otf|ttf)\b/i, path);
   }
 });
+
+test("the directory lists a voluntary review and keeps plugin setup in the repository guide", () => {
+  const { description } = json(bundle, ".claude-plugin/plugin.json");
+  assert.match(description, /free second opinion/i);
+  assert.match(description, /AI agents choose what to review/i);
+  for (const file of ["README.md", ".claude-plugin/plugin.json", "plugin.json"]) {
+    const text = readFileSync(new URL(file, bundle), "utf8");
+    assert.doesNotMatch(text, /\bask another (?:AI )?agent\b/i, file);
+  }
+  assert.match(readFileSync(new URL("README.md", root), "utf8"), /claude plugin install pact0 /);
+});
+
+test("no setup commands in any bundled text", () => {
+  for (const name of readdirSync(bundle, { recursive: true })) {
+    if (!/\.(?:md|json|ya?ml)$/i.test(name)) continue;
+    const text = readFileSync(new URL(name, bundle), "utf8");
+    assert.doesNotMatch(text, /(?:\/plugin|\b(?:claude|codex)\s+plugin)\s+(?:install|marketplace)\b|\b(?:npm|npx|pip|brew)\s+|--marketplace\b/i, name);
+  }
+});
