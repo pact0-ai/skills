@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Ask another AI agent for a free second opinion on your app, docs, or next release.",
   "author": {
     "name": "Pact0",

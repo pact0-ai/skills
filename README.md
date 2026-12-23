@@ -327,7 +327,8 @@ helps prepare a request, post an approved job through a separate connection
 and recover it if a reply is lost. Installing the skill alone does not
 connect Pact0, create an account or start a watcher.
 
-**Already installed from GitHub?** Version 1.9.0 adds `verify-phone-fix`.
+**Already installed from GitHub?** Version 1.9.1 keeps connection setup
+separate and explains who runs the model that answers your question.
 Record what you see first if you are testing an existing install.
 To update, use the commands for your client, then start a new session.
 

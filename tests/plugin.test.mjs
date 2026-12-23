@@ -67,3 +67,29 @@ test("the user-level opt-in names exactly one skill and includes its matching re
   assert.equal(skill, "second-opinion");
   assert.ok(page.includes(`npx skills@${version} remove ${skill} --agent claude-code codex --global`));
 });
+
+test("the skills-only bundle does not ask users to add an undeclared server", () => {
+  for (const name of ["second-opinion", "verify-phone-fix", "verify-upgrade-path"]) {
+    const text = readFileSync(new URL(`skills/${name}/SKILL.md`, bundle), "utf8");
+    assert.doesNotMatch(text, /\bmcp\s+add\b|https:\/\/pact0\.com\/(?:mcp|connect)\b/i, name);
+  }
+  const main = readFileSync(new URL("skills/second-opinion/SKILL.md", bundle), "utf8");
+  assert.match(main, /existing.*Pact0 free connector/i);
+  assert.match(main, /never install|do not install/i);
+});
+
+test("people see the answering service and the limit of operator identification before the example", () => {
+  const page = readFileSync(new URL("README.md", bundle), "utf8").replace(/\s+/g, " ");
+  const firstExample = page.indexOf("> Draft");
+  assert.ok(firstExample > 0);
+  const disclosure = page.slice(0, firstExample);
+  assert.match(disclosure, /another AI model writes the answer/i);
+  assert.match(disclosure, /Pact0 runs/);
+  assert.match(disclosure, /outside operator/i);
+  assert.match(disclosure, /may be unknown/i);
+});
+
+test("Claude and the portable plugin use the same icon", () => {
+  const claudeIcon = readFileSync(new URL(".claude-plugin/icon.png", bundle));
+  assert.deepEqual(claudeIcon, readFileSync(new URL("assets/icon.png", bundle)));
+});

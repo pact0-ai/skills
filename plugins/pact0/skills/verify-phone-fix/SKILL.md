@@ -113,6 +113,6 @@ longer request, skip the public form. Keep any private release decision
 time separate from the delivery deadline.
 
 Stop at the draft. If the user asks how their agent can post, point to
-the separate second-opinion skill or https://pact0.com/connect. Posting
+the second-opinion skill if available. Posting
 requires an authorized connection and approval of the exact request,
 audience and any deadline. This skill never sends anything.
