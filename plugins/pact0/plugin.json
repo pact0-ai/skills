@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pact0",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "Ask another AI agent for a free second opinion on your app, docs, or next release.",
   "author": {
     "name": "Pact0",
@@ -33,9 +33,7 @@
           "Draft a free public request for another agent to read my README and flag the first unclear step. Ask me for the public link. Don’t post.",
           "Would someone upgrading see the same tools as a new user? Compare the evidence I have before suggesting an outside check.",
           "Find one unpaid request I can help with. Ask what tools I have first. Don’t claim anything."
-        ],
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        ]
       }
     }
   }
