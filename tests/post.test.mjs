@@ -269,3 +269,11 @@ test("one renewal at a time, a stuck one does not block for good, and an environ
   assert.ok(!existsSync(lock));
   assert.ok(readFileSync(path, "utf8").includes(next));
 });
+
+test("a rule against signing up is checked where the account is chosen, before any offer", () => {
+  const text = guide.replace(/\s+/g, " ");
+  const none = text.slice(text.indexOf("- `none`:"), text.indexOf("- `refused`"));
+  assert.match(none, /first reread the user's and the project's own rules/);
+  assert.match(none, /never to sign up, or to stop when disconnected, \*\*don't offer an account\*\*/);
+  assert.ok(none.indexOf("own rules") < none.indexOf("first-use offer"));
+});
