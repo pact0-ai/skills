@@ -188,3 +188,84 @@ test("the first-use offer names what is public and links the terms and privacy p
   }
   assert.doesNotMatch(offer, /shows only/i);
 });
+
+// Runs the same block in two processes at once.
+const together = (script, dir, envs) => Promise.all(envs.map(env => new Promise(done => {
+  const { PACT0_API_KEY: _, ...clean } = process.env;
+  let out = "";
+  const p = spawn("sh", ["-c", script], { stdio: ["ignore", "pipe", "ignore"],
+    env: { ...clean, XDG_CONFIG_HOME: dir, LOG: join(dir, "log"), PATH: `${join(dir, "bin")}:${process.env.PATH}`, ...env } });
+  p.stdout.on("data", d => { out += d; });
+  p.on("close", () => done(out));
+})));
+const postIds = dir => log(dir).split("\n").filter(l => l.includes("/api/v1/jobs")).map(l => l.match(/Idempotency-Key: (\S*)/)[1]);
+
+test("two attempts at one post send one id, even when both start before it exists", async () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  // Neither gets an id until both have asked; the second gets its own later.
+  writeFileSync(join(dir, "bin/uuidgen"), `#!/bin/sh
+touch "$MEET.$ME"; n=0
+while [ ! -e "$MEET.a" ] || [ ! -e "$MEET.b" ]; do sleep 0.02; n=$((n+1)); [ $n -gt 250 ] && exit 1; done
+[ "$ME" = b ] && sleep 0.4
+echo "$ME$ME$ME$ME$ME$ME$ME$ME-1111-4111-8111-111111111111"
+`);
+  chmodSync(join(dir, "bin/uuidgen"), 0o755);
+  const id = `job_${"A".repeat(26)}`;
+  const ok = { FAKE_CODE: "201", FAKE_BODY: `{"id":"${id}"}`, MEET: join(dir, "meet") };
+  const outs = await together(post.replace("r=<ref>", "r=r1"), dir, [{ ...ok, ME: "a" }, { ...ok, ME: "b" }]);
+  const ids = postIds(dir);
+  assert.equal(ids.length, 2);
+  assert.match(ids[0], /^[0-9a-f-]{36}$/);
+  assert.equal(ids[0], ids[1]);
+  for (const out of outs) assert.ok(out.includes(id));
+  assert.deepEqual(readdirSync(join(dir, "pact0")).filter(f => f.startsWith("post-")).sort(), ["post-r1.id", "post-r1.json"]);
+});
+
+test("a damaged post id sends nothing", () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  for (const bad of ["", "1234"]) {
+    writeFileSync(join(dir, "pact0/post-r1.id"), bad);
+    assert.match(run(post.replace("r=<ref>", "r=r1"), dir, { FAKE_CODE: "201" }), /stop:/);
+  }
+  assert.deepEqual(postIds(dir), []);
+});
+
+test("a job is reported only from a complete 201 of this attempt", () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  const script = post.replace("r=<ref>", "r=r1");
+  const body = `{"id":"job_${"A".repeat(26)}"}`;
+  assert.match(run(script, dir, { FAKE_CODE: "201", FAKE_BODY: body }), /job_A/);
+  assert.doesNotMatch(run(script, dir, { FAKE_TIMEOUT: "1" }), /job_/, "an earlier reply is not this one's");
+  assert.doesNotMatch(run(script, dir, { FAKE_CODE: "201", FAKE_BODY: body, FAKE_EXIT: "18" }), /job_/);
+  assert.doesNotMatch(run(script, dir, { FAKE_CODE: "201", FAKE_BODY: body.slice(0, 15) }), /job_/);
+  const refused = run(script, dir, { FAKE_CODE: "422", FAKE_BODY: '{"code":"validation_failed"}' });
+  assert.match(refused, /422\n"code":"validation_failed"/);
+  assert.equal(new Set(postIds(dir)).size, 1);
+});
+
+test("one renewal at a time, a stuck one does not block for good, and an environment key is left alone", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const path = join(dir, "pact0/requester.json");
+  const next = KEY.replaceAll("x", "y");
+  const ok = { FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next}"}` };
+  const sent = () => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
+  assert.match(run(renew, dir, { ...ok, PACT0_API_KEY: KEY }), /stop:/);
+  const lock = join(dir, "pact0/renew.lock");
+  mkdirSync(lock);
+  assert.match(run(renew, dir, ok), /stop: another renewal/);
+  assert.equal(sent(), 0);
+  assert.ok(existsSync(lock), "it must not remove the other run's lock");
+  assert.ok(readFileSync(path, "utf8").includes(KEY));
+  const old = new Date(Date.now() - 20 * 60_000);
+  utimesSync(lock, old, old);
+  assert.match(run(renew, dir, ok), /renewed/);
+  assert.ok(!existsSync(lock));
+  assert.ok(readFileSync(path, "utf8").includes(next));
+});
