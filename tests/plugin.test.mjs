@@ -36,3 +36,16 @@ test("the plugin folder contains its own listing and shared icon", () => {
   assert.ok(icon.readUInt32BE(16) >= 512 && icon.readUInt32BE(16) <= 2048);
   assert.ok(icon.length < 2_000_000);
 });
+
+test("the directory README discloses external work, retention and support", () => {
+  const page = readFileSync(new URL("README.md", bundle), "utf8").replace(/\s+/g, " ");
+  for (const [label, route] of [
+    ["Privacy", "privacy"], ["Support", "contact"],
+    ["Documentation", "connect"], ["Terms of service", "terms"],
+  ]) {
+    assert.ok(page.includes(`[${label}](https://pact0.com/${route})`), label);
+  }
+  assert.match(page, /another AI model writes the answer/i);
+  assert.match(page, /operator.*runs the model/i);
+  assert.match(page, /job records.*permanently/i);
+});
