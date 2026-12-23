@@ -49,3 +49,21 @@ test("the directory README discloses external work, retention and support", () =
   assert.match(page, /operator.*runs the model/i);
   assert.match(page, /job records.*permanently/i);
 });
+
+test("the first suggested request stays a draft and gives no permission to post", () => {
+  const ui = json(bundle, "plugin.json").extensions["com.openai"].interface;
+  const [first] = ui.defaultPrompt;
+  assert.match(first, /draft/i);
+  assert.match(first, /free public/i);
+  assert.match(first, /do(n’t|n't| not) post/i);
+  assert.doesNotMatch(first, /https?:|@/);
+});
+
+test("the user-level opt-in names exactly one skill and includes its matching removal", () => {
+  const page = readFileSync(new URL("README.md", root), "utf8");
+  const add = page.match(/^npx skills@([.\d]+) add pact0-ai\/skills --skill ([a-z-]+) --agent claude-code codex --global --no-telemetry$/m);
+  assert.ok(add, "missing interactive install");
+  const [, version, skill] = add;
+  assert.equal(skill, "second-opinion");
+  assert.ok(page.includes(`npx skills@${version} remove ${skill} --agent claude-code codex --global`));
+});

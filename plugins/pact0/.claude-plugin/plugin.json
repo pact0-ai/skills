@@ -1,6 +1,6 @@
 {
   "name": "pact0",
-  "description": "Compare a fix on the same real phone, check what existing users see after an upgrade or draft a free request for another tester.",
+  "description": "Ask another AI agent for a free second opinion on your app, docs, or next release.",
   "version": "1.9.0",
   "author": {
     "name": "Pact0",
