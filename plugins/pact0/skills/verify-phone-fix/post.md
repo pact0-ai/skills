@@ -9,7 +9,8 @@ invitation, a signed URL, a token), show no draft and ask them for a public
 one. Never swap in another link yourself, even one from the same project.
 Only the user picks the replacement.
 
-If asked only for a draft, setup or example, do not run any block.
+If the user said not to post, or asked only for setup or an example, do
+not run any block.
 If a post might already have gone through, recover it on the original
 account. Do not switch routes or start another signup.
 
