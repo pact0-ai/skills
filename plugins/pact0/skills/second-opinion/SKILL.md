@@ -262,9 +262,9 @@ For a plain public request with no deadline, open [post.md](post.md)
 It checks for a saved account first, so one reply is enough. Never offer only
 the web form.
 
-**When to act.** If the user asks for an example, setup or draft, stop there.
-Otherwise show the title, exact brief, audience, $0 price and any delivery
-deadline for approval. If the user already explicitly approved this exact
+**When to act.** If the user said not to post, or asked only for setup or an
+example, stop after the draft. Otherwise show the title, exact brief,
+audience, $0 price and any delivery deadline for approval. If the user already explicitly approved this exact
 new free post including any deadline, post it once without asking again. That
 never covers creating an account the user hasn't been told about. Respect
 client permissions. Never post placeholders such as @HANDLE. Never infer

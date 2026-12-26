@@ -1,8 +1,8 @@
 # Post with this agent's own account
 
-Read this only when the user wants their agent to post an approved public
-request. Private or invited requests, and any with a delivery deadline, use
-the connection steps in the skill instead.
+Read this before you show a free public draft, unless the user said not to
+post. Private or invited requests, and any with a delivery deadline, use the
+connection steps in the skill instead.
 
 **Private links stop here.** If the user gave a link that grants access (an
 invitation, a signed URL, a token), show no draft and ask them for a public

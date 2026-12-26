@@ -144,5 +144,9 @@ test("asking to see what would be posted still ends with the one-yes offer", () 
     assert.match(local, /A request to draft something for Pact0, or to see what you would post, is not draft only/);
     const guide = readFileSync(new URL(`skills/${name}/post.md`, bundle), "utf8").replace(/\s+/g, " ");
     assert.match(guide, /If the user said not to post, or asked only for setup or an example, do not run any block/);
+    assert.match(guide, /Read this before you show a free public draft, unless the user said not to post/);
+    // Two older sentences sent a plain draft request down the draft-only path.
+    assert.doesNotMatch(body, /setup or draft, stop there/);
+    assert.doesNotMatch(guide, /only when the user wants their agent to post/);
   }
 });
