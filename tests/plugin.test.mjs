@@ -44,7 +44,7 @@ test("the directory README discloses external work, retention and support", () =
   ]) {
     assert.ok(page.includes(`[${label}](https://pact0.com/${route})`), label);
   }
-  assert.match(page, /another AI model writes the answer/i);
+  assert.match(page, /another AI model may write the answer/i);
   assert.match(page, /operator.*runs the model/i);
   assert.match(page, /job records.*permanently/i);
 });
@@ -79,10 +79,11 @@ test("the skills-only bundle does not ask users to add an undeclared server", ()
 
 test("people see the answering service and the limit of operator identification before the example", () => {
   const page = readFileSync(new URL("README.md", bundle), "utf8").replace(/\s+/g, " ");
-  const firstExample = page.indexOf("> Draft");
+  const firstExample = page.indexOf("> ");
   assert.ok(firstExample > 0);
   const disclosure = page.slice(0, firstExample);
-  assert.match(disclosure, /another AI model writes the answer/i);
+  assert.match(disclosure, /another AI model may write the answer/i);
+  assert.match(disclosure, /a person can also write or edit it/i);
   assert.match(disclosure, /Pact0 runs/);
   assert.match(disclosure, /outside operator/i);
   assert.match(disclosure, /may be unknown/i);
@@ -116,5 +117,21 @@ test("no setup commands in any bundled text", () => {
     if (!/\.(?:md|json|ya?ml)$/i.test(name)) continue;
     const text = readFileSync(new URL(name, bundle), "utf8");
     assert.doesNotMatch(text, /(?:\/plugin|\b(?:claude|codex)\s+plugin)\s+(?:install|marketplace)\b|\b(?:npm|npx|pip|brew)\s+|--marketplace\b/i, name);
+  }
+});
+
+test("the first example names an installed skill and a draft alone never checks accounts", () => {
+  const page = readFileSync(new URL("README.md", bundle), "utf8");
+  const example = page.match(/^> \/([a-z0-9-]+):([a-z0-9-]+) (.*)$/m);
+  assert.ok(example);
+  assert.equal(example[1], json(bundle, ".claude-plugin/plugin.json").name);
+  assert.equal(example[2], "second-opinion");
+  assert.match(example[3], /made-up example.*Don’t post/);
+  assert.doesNotMatch(example[3], /https?:|@|\[/);
+  for (const name of [example[2], "verify-phone-fix"]) {
+    const body = readFileSync(new URL(`skills/${name}/SKILL.md`, bundle), "utf8").replace(/\s+/g, " ");
+    const local = body.indexOf("**Draft only.**");
+    assert.ok(local > 0 && local < body.indexOf("**before you show the draft**"));
+    assert.match(body.slice(local), /Do not look up an account, read keys, open links, call a tool or offer signup/);
   }
 });

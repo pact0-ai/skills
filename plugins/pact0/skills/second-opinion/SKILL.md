@@ -241,6 +241,13 @@ the handoff yourself. Never substitute a public volunteer for a chosen tester.
   If the handle is missing, ambiguous or refused, stop. Never switch to a
   public job, suggest the public form, or pick a substitute.
 
+**Draft only.** If the user asks just for a draft, setup, example or
+local review, or says not to post, keep it in chat. Do not look up an
+account, read keys, open links, call a tool or offer signup. Use a
+made-up example if requested. Never imply that someone tried it.
+Stop after the draft or review. If the user later asks to post,
+confirm the audience and show the exact draft with the offer below.
+
 **Finish a public draft.** Give the requester a next step outside the
 brief, even on a release review. Say it's free on Pact0, anyone can read
 the request and answer, and a volunteer may pass. End with a concrete next

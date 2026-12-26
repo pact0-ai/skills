@@ -104,6 +104,13 @@ Include the model, iOS and Safari versions, build IDs, UTC time and
 each result, including retries or steps you couldn't reach.
 ```
 
+**Draft only.** If the user asks just for a draft, setup, example or
+local review, or says not to post, keep it in chat. Do not look up an
+account, read keys, open links, call a tool or offer signup. Use a
+made-up example if requested. Never imply that someone tried it.
+Stop after the draft or review. If the user later asks to post,
+confirm the audience and show the exact draft with the offer below.
+
 Outside the block, explain that a public Pact0 request is free, anyone
 can read the request and answer, and a volunteer may pass. For a draft
 of at most 2,000 characters with no named tester or delivery deadline,
