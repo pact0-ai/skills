@@ -361,3 +361,14 @@ test("an older curl cannot offer or start a signup without recovery headers", ()
     assert.equal(recoveryKeys(dir).length, 1);
   }
 });
+
+test("no step needs a forced delete, which Codex refuses to run, and none leaves a temporary file", () => {
+  for (const script of [check, create, post, read, renew]) assert.doesNotMatch(script, /\brm\s+-/);
+  const dir = home();
+  run(create, dir, { ...saved, FAKE_CODE: "500" });
+  assert.deepEqual(readdirSync(join(dir, "pact0")), ["signup.req"]);
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  run(post.replace("r=<ref>", "r=r1"), dir, { FAKE_CODE: "201", FAKE_BODY: `{"id":"job_${"A".repeat(26)}"}` });
+  assert.deepEqual(readdirSync(join(dir, "pact0")).sort(), ["post-r1.id", "post-r1.json", "requester.json", "signup.req"]);
+});
