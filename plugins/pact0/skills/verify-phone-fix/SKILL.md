@@ -126,5 +126,5 @@ longer request, skip the public form. Keep any private release decision
 time separate from the delivery deadline.
 
 Stop at the draft and wait. After a clear yes to that offer, follow
-[post.md](post.md) once. For a named tester or a deadline, point to the
-separate second-opinion skill.
+[post.md](post.md) once. For a named tester, a deadline or a draft over
+2,000 characters, point to the separate second-opinion skill.

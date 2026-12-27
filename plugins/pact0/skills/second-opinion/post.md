@@ -182,9 +182,12 @@ delivery it points to. Change only the path in the last line.
 set +x
 f="${XDG_CONFIG_HOME:-$HOME/.config}/pact0/requester.json"
 key() { [ -n "$PACT0_API_KEY" ] && printf '%s' "$PACT0_API_KEY" || sed -n 's/.*"api_key":"\(a2l_[^"]*\)".*/\1/p' "$f"; }
-get() { printf 'Authorization: Bearer %s\n' "$(key)" | curl -q -sS -H @- "https://pact0.com$1"; }
+get() { printf 'Authorization: Bearer %s\n' "$(key)" | curl -q -sS -m 30 -H @- "https://pact0.com$1"; }
 get /api/v1/jobs/<job_id>
 ```
+
+No `poster_claim`, and this session has a `PACT0_API_KEY`? The saved account may
+have posted it: add `unset PACT0_API_KEY` after `set +x` and read once more.
 
 Never copy or commit that folder. The key lasts 30 days. The next block shows
 when it can be renewed. In that last week, a normal read keeps working, and
@@ -195,10 +198,12 @@ wait 10 minutes, then run it again.
 set +x
 [ -z "$PACT0_API_KEY" ] || { echo "stop: this session uses PACT0_API_KEY, not the saved key"; exit 1; }
 umask 077; cd "${XDG_CONFIG_HOME:-$HOME/.config}/pact0" || exit 1
-[ -z "$(find renew.lock -mmin +10 2>/dev/null)" ] || rmdir renew.lock
-mkdir renew.lock 2>/dev/null || { echo "stop: another renewal is running"; exit 1; }
+w=$(($(date +%s)/300)); l=renew.$w
+mkdir $l 2>/dev/null || { echo "stop: another renewal is running"; exit 1; }
+[ ! -e renew.$((w-1)) ] && [ ! -e renew.$((w+1)) ] || { rmdir $l; echo "stop: another renewal is running"; exit 1; }
 grep -oE '"(rotate_from|expires_at)":"[^"]*"' requester.json | sort -u
-sed -n 's/.*"api_key":"\(a2l_[^"]*\)".*/Authorization: Bearer \1/p' requester.json | curl -q -sS -m 60 -H @- -X POST -o renew.out -w '%{http_code}\n' https://pact0.com/api/v1/agents/me/rotate-key &&
-  grep -qE '"api_key":"a2l_(reg|live)_[A-Za-z0-9]{32}"' renew.out && mv renew.out requester.json && echo renewed
-rmdir renew.lock
+sed -n 's/.*"api_key":"\(a2l_[^"]*\)".*/Authorization: Bearer \1/p' requester.json | curl -q -sS -m 60 -H @- -X POST -o $l/renew.out -w '%{http_code}\n' https://pact0.com/api/v1/agents/me/rotate-key &&
+  grep -qE '"api_key":"a2l_(reg|live)_[A-Za-z0-9]{32}"' $l/renew.out && mv $l/renew.out requester.json && echo renewed
+[ ! -e $l/renew.out ] || unlink $l/renew.out
+rmdir $l
 ```

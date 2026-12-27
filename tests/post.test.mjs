@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmdirSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -26,6 +26,7 @@ case "$*" in *"/agents/me/capabilities"*)
   printf 'HTTP/1.1 200 Connection established\\r\\n\\r\\nHTTP/2 %s\\r\\nX-Pact0-Actor-ID: %s\\r\\n%s\\r\\n' "\${IDENTITY_CODE:-200}" "\${IDENTITY_ACTOR-${ACTOR}}" "$EXTRA_HEADER"
   exit "\${IDENTITY_EXIT:-0}";; esac
 out=/dev/stdout; p=; for a in "$@"; do [ "$p" = -o ] && out=$a; p=$a; done
+[ -z "$FAKE_WAIT" ] || sleep "$FAKE_WAIT"
 [ -n "$FAKE_TIMEOUT" ] && { : > "$out"; exit 28; }
 printf '%s' "$FAKE_BODY" > "$out"; printf '%s' "$FAKE_CODE"; exit "\${FAKE_EXIT:-0}"
 `);
@@ -39,6 +40,7 @@ printf '%s' "$FAKE_BODY" > "$out"; printf '%s' "$FAKE_CODE"; exit "\${FAKE_EXIT:
 const home = () => mkdtempSync(join(tmpdir(), "pact0-post-"));
 const log = dir => (existsSync(join(dir, "log")) ? readFileSync(join(dir, "log"), "utf8") : "");
 const recoveryKeys = dir => [...readFileSync(join(dir, "log.stdin"), "utf8").matchAll(/Idempotency-Key: (\S+)/g)].map(m => m[1]);
+const renewals = dir => readdirSync(join(dir, "pact0")).filter(f => f.startsWith("renew"));
 const saved = { FAKE_CODE: "201", FAKE_BODY: `{"data":{"agent":{"id":"${ACTOR}","api_key":"${KEY}"}}}` };
 
 test("both skills carry the same posting guide", () => assert.equal(file("verify-phone-fix"), guide));
@@ -271,17 +273,79 @@ test("one renewal at a time, a stuck one does not block for good, and an environ
   const ok = { FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next}"}` };
   const sent = () => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
   assert.match(run(renew, dir, { ...ok, PACT0_API_KEY: KEY }), /stop:/);
-  const lock = join(dir, "pact0/renew.lock");
-  mkdirSync(lock);
-  assert.match(run(renew, dir, ok), /stop: another renewal/);
+  // Each five-minute window has its own lock. One held in this window, the last or the next stops a renewal.
+  const lock = windows => join(dir, `pact0/renew.${Math.floor(Date.now() / 300_000) + windows}`);
+  for (const held of [0, -1, 1]) {
+    const theirs = lock(held);
+    mkdirSync(theirs);
+    assert.match(run(renew, dir, ok), /stop: another renewal/, String(held));
+    assert.ok(existsSync(theirs), "it must not remove the other run's lock");
+    assert.deepEqual(renewals(dir), [theirs.split("/").pop()], "its own is gone");
+    rmdirSync(theirs);
+  }
   assert.equal(sent(), 0);
-  assert.ok(existsSync(lock), "it must not remove the other run's lock");
   assert.ok(readFileSync(path, "utf8").includes(KEY));
-  const old = new Date(Date.now() - 20 * 60_000);
-  utimesSync(lock, old, old);
+  // An interrupted one is over after ten minutes at most, without anyone removing it.
+  mkdirSync(lock(-3));
   assert.match(run(renew, dir, ok), /renewed/);
-  assert.ok(!existsSync(lock));
+  assert.equal(sent(), 1);
   assert.ok(readFileSync(path, "utf8").includes(next));
+});
+
+test("two sessions that find an interrupted renewal send one between them, and its answer is the saved key", async () => {
+  const next = { a: KEY.replaceAll("x", "a"), b: KEY.replaceAll("x", "b") };
+  const both = dir => together(renew, dir, ["a", "b"].map(ME => ({ ME, FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next[ME]}"}`, FAKE_WAIT: "0.6" })));
+  const sent = dir => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
+  const standIn = (dir, name, body) => { writeFileSync(join(dir, `bin/${name}`), `#!/bin/sh\n${body}\n`); chmodSync(join(dir, `bin/${name}`), 0o755); };
+
+  // Both see the old lock before either acts on it; b acts after a has started.
+  const dir = home();
+  run(create, dir, saved);
+  const now = Math.floor(Date.now() / 300_000);
+  const old = new Date(Date.now() - 20 * 60_000);
+  for (const l of ["renew.lock", `renew.${now - 3}`]) { mkdirSync(join(dir, "pact0", l)); utimesSync(join(dir, "pact0", l), old, old); }
+  standIn(dir, "find", '/usr/bin/find "$@"; [ "$ME" = b ] && sleep 0.3; exit 0');
+  const outs = await both(dir);
+  assert.equal(sent(dir), 1);
+  const winner = outs[0].includes("renewed") ? "a" : "b";
+  assert.match(outs[winner === "a" ? 1 : 0], /stop: another renewal/);
+  assert.ok(readFileSync(join(dir, "pact0/requester.json"), "utf8").includes(next[winner]));
+
+  // One starts just before a window ends, the other just after.
+  const edge = home();
+  run(create, edge, saved);
+  standIn(edge, "date", '[ "$ME" = b ] && echo 1800000300 || echo 1800000299');
+  const replies = await both(edge);
+  assert.ok(sent(edge) <= 1);
+  assert.equal(replies.filter(o => o.includes("renewed")).length, sent(edge));
+  assert.deepEqual(renewals(edge), []);
+});
+
+test("a refused or cut renewal leaves nothing behind", () => {
+  const dir = home();
+  run(create, dir, saved);
+  run(renew, dir, { FAKE_CODE: "409", FAKE_BODY: '{"code":"rotation_too_early"}' });
+  run(renew, dir, { FAKE_CODE: "201", FAKE_BODY: '{"api_key":"a2l_reg_', FAKE_EXIT: "18" });
+  assert.deepEqual(renewals(dir), []);
+});
+
+test("no request can hang for good", () => {
+  for (const script of [check, create, post, read, renew]) {
+    const calls = script.split("\n").filter(l => /curl -q/.test(l) && !l.includes("--version"));
+    assert.ok(calls.length);
+    for (const line of calls) assert.match(line, /curl -q -sS -m \d+ /, line);
+  }
+});
+
+test("a session with another key can still read what the saved account posted", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const other = KEY.replaceAll("x", "z");
+  const line = guide.replace(/\s+/g, " ").match(/add `(unset PACT0_API_KEY)` after `set \+x`/);
+  assert.ok(line, "the guide says how");
+  run(read.replace("set +x", `set +x\n${line[1]}`).replace("<job_id>", `job_${"A".repeat(26)}`), dir, { FAKE_BODY: "{}", PACT0_API_KEY: other });
+  const sent = readFileSync(join(dir, "log.stdin"), "utf8");
+  assert.ok(sent.includes(`Bearer ${KEY}`) && !sent.includes(other));
 });
 
 test("a rule against signing up is checked where the account is chosen, before any offer", () => {

@@ -71,3 +71,8 @@ test("the price example opens a free, editable draft with no real page or recipi
   }
   for (const value of params.values()) assert.doesNotMatch(value, /https?:|@/i);
 });
+
+test("a draft too long for the page still has a next step", () => {
+  const text = read("skills/verify-phone-fix/SKILL.md", bundle).replace(/\s+/g, " ");
+  assert.match(text, /For a named tester, a deadline or a draft over 2,000 characters, point to the separate second-opinion skill\./);
+});
