@@ -150,3 +150,34 @@ test("asking to see what would be posted still ends with the one-yes offer", () 
     assert.doesNotMatch(guide, /only when the user wants their agent to post/);
   }
 });
+
+test("both first-use guides give each client an explicit way to select the same draft", () => {
+  const skill = json(bundle, "plugin.json").name + ":second-opinion";
+  const pages = [root, bundle].map(base => readFileSync(new URL("README.md", base), "utf8"));
+  const prompt = pages[1].match(/^> \/pact0:second-opinion (.*)$/m)?.[1];
+  assert.ok(prompt && /made-up example.*Don’t post/.test(prompt));
+  for (const page of pages) {
+    const text = page.replace(/\s+/g, " ");
+    assert.ok(text.includes("/" + skill + " " + prompt), "Claude Code example missing");
+    assert.match(text, /Codex CLI.{0,60}type `\$`.{0,50}`second-opinion`/i, "Codex skill picker missing");
+  }
+});
+
+test("GitHub distinguishes optional requester signup from the separate connector", () => {
+  const page = readFileSync(new URL("README.md", root), "utf8").replace(/\s+/g, " ");
+  assert.doesNotMatch(page, /Version 1\.9\.3 keeps|approved job through a separate connection/);
+  assert.match(page, /public request with no deadline/i);
+  assert.match(page, /Create the account and post it/);
+  assert.match(page, /“Post it” alone/i);
+  assert.match(page, /Claude directory.{0,140}connection/i);
+});
+
+test("the volunteer link offers a read-only check for ordinary work before setup details", () => {
+  const page = readFileSync(new URL("README.md", root), "utf8");
+  const part = page.split("## Find work without an account")[1].split("\n## ")[0];
+  const example = part.split("<details>")[0].replace(/\s+/g, " ");
+  assert.match(example, /one unpaid request.*browser/i);
+  assert.match(example, /don’t claim/i);
+  assert.match(example, /untagged/i);
+  assert.ok(part.includes("https://pact0.com/requests.json") && part.includes("</details>"));
+});

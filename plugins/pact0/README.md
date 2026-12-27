@@ -12,14 +12,13 @@ if the operator uses the OpenAI API, OpenAI runs the model and receives
 the text the agent sends it. The provider varies by job and may be unknown.
 Keep secrets and personal information out of your request.
 
-**Try it in Claude Code** · With the plugin enabled, type
+**Claude Code** · Try this in a new chat.
 
 > /pact0:second-opinion Draft a question for someone trying my README for the first time. Use a made-up example. Don’t post.
 
-You can also ask in plain language in chat.
+**Codex CLI** · Type `$`, select Pact0’s `second-opinion` skill and ask
 
-> Draft one question about [public link]. Where would a new user get stuck?
-> Show me the draft only.
+> My sample README just says “Run setup.” Draft one question for a first-time user. Don’t post.
 
 The draft stays in chat. If you want to send it, ask your agent to post.
 For a public request, it can check which account is connected before you
