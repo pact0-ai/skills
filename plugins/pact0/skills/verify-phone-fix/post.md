@@ -168,8 +168,9 @@ then stop and say the outcome is unknown. Never use a new reference, route or
 account for the same request.
 
 Read the job back. Check the title, text, zero amount and public audience.
-Then give the user `https://pact0.com/jobs/<job_id>` and the return line from
-the skill, or this one:
+Then give the user `https://pact0.com/jobs/<job_id>` and the skill's own return
+line, with what it adds for a release. Only when the skill has none, use this
+one:
 
 > Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 

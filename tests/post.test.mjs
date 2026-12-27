@@ -332,6 +332,12 @@ test("a refused or cut renewal leaves nothing behind", () => {
   assert.deepEqual(renewals(dir), []);
 });
 
+test("a skill's own return line comes first, so a release question keeps its setup and time checks", () => {
+  const text = guide.replace(/\s+/g, " ");
+  assert.match(text, /the skill's own return line, with what it adds for a release\. Only when the skill has none, use this one: > Check Pact0 job \[ID\]/);
+  assert.match(file("second-opinion", "SKILL.md"), /to that private return line, even without/);
+});
+
 test("no request can hang for good", () => {
   for (const script of [check, create, post, read, renew]) {
     const calls = script.split("\n").filter(l => /curl -q/.test(l) && !l.includes("--version"));
