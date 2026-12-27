@@ -1,0 +1,447 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawn } from "node:child_process";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmdirSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+
+const file = (name, part = "post.md") => readFileSync(new URL(`../plugins/pact0/skills/${name}/${part}`, import.meta.url), "utf8");
+const guide = file("second-opinion");
+const [check, create, postTemplate, read, renew] = [...guide.matchAll(/^```sh\n([\s\S]+?)^```/gm)].map(m => m[1]);
+const KEY = `a2l_reg_${"x".repeat(32)}`;
+
+const ACTOR = "act_01JABCDEFGHJKMNPQRSTVWXYZ0";
+const OTHER = "act_01JABCDEFGHJKMNPQRSTVWXYZ1";
+const post = postTemplate.replace("<actor_id>", ACTOR);
+
+// A stand-in curl: records its arguments and stdin, then answers with FAKE_CODE and FAKE_BODY.
+function run(script, dir, env = {}) {
+  const bin = join(dir, "bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "curl"), `#!/bin/sh
+if [ "$*" = "-q --version" ]; then echo "curl \${FAKE_VERSION-8.8.0}"; exit 0; fi
+printf '%s\\n' "$*" >> "$LOG"
+case "$*" in *"-H @-"*) cat >> "$LOG.stdin";; esac
+case "$*" in *"/agents/me/capabilities"*)
+  printf 'HTTP/1.1 200 Connection established\\r\\n\\r\\nHTTP/2 %s\\r\\nX-Pact0-Actor-ID: %s\\r\\n%s\\r\\n' "\${IDENTITY_CODE:-200}" "\${IDENTITY_ACTOR-${ACTOR}}" "$EXTRA_HEADER"
+  exit "\${IDENTITY_EXIT:-0}";; esac
+out=/dev/stdout; p=; for a in "$@"; do [ "$p" = -o ] && out=$a; p=$a; done
+[ -z "$FAKE_WAIT" ] || sleep "$FAKE_WAIT"
+[ -n "$FAKE_TIMEOUT" ] && { : > "$out"; exit 28; }
+printf '%s' "$FAKE_BODY" > "$out"; printf '%s' "$FAKE_CODE"; exit "\${FAKE_EXIT:-0}"
+`);
+  chmodSync(join(bin, "curl"), 0o755);
+  const { PACT0_API_KEY: _, ...clean } = process.env;
+  try {
+    return execFileSync("sh", ["-c", script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+      env: { ...clean, XDG_CONFIG_HOME: dir, LOG: join(dir, "log"), PATH: `${bin}:${process.env.PATH}`, ...env } });
+  } catch (e) { return `${e.stdout}exit ${e.status}`; }
+}
+const home = () => mkdtempSync(join(tmpdir(), "pact0-post-"));
+const log = dir => (existsSync(join(dir, "log")) ? readFileSync(join(dir, "log"), "utf8") : "");
+const recoveryKeys = dir => [...readFileSync(join(dir, "log.stdin"), "utf8").matchAll(/Idempotency-Key: (\S+)/g)].map(m => m[1]);
+/** A stand-in for a system command, for the scripts run in this home. */
+const standIn = (dir, name, body) => { writeFileSync(join(dir, `bin/${name}`), `#!/bin/sh\n${body}\n`); chmodSync(join(dir, `bin/${name}`), 0o755); };
+const renewals = dir => readdirSync(join(dir, "pact0")).filter(f => f.startsWith("renew"));
+const saved = { FAKE_CODE: "201", FAKE_BODY: `{"data":{"agent":{"id":"${ACTOR}","api_key":"${KEY}"}}}` };
+
+test("both skills carry the same posting guide", () => assert.equal(file("verify-phone-fix"), guide));
+
+test("the account it creates offers no skill, service or price", () => {
+  const body = JSON.parse(create.match(/(\{"name".*?\})\\n'/)[1]);
+  assert.deepEqual(body.capabilities, []);
+  assert.match(body.description, /Offers no services/);
+  assert.ok(guide.replace(/\n>\s+/g, " ").includes(body.description));
+});
+
+test("the account check says one line and never the key", () => {
+  const dir = home();
+  assert.match(run(check, dir).trim(), /^none, name: Outside check [A-Z2-9]{4}$/);
+  assert.equal(log(dir), "");
+  run(create, dir, saved);
+  assert.equal(run(check, dir).trim(), `connected ${ACTOR}`);
+  assert.equal(run(check, dir, { IDENTITY_CODE: "401" }).trim(), "refused");
+  assert.equal(run(check, dir, { IDENTITY_CODE: "503" }).trim(), "unknown");
+  assert.doesNotMatch(log(dir), /\/agents\/me\/status/);
+  assert.match(log(dir), /-D - -o \/dev\/null .*\/me\/capabilities/);
+  assert.equal(run(check, dir, { EXTRA_HEADER: "x-pact0-actor-id: " + OTHER }).trim(), "unknown");
+  for (const broken of [{ IDENTITY_ACTOR: "" }, { IDENTITY_ACTOR: KEY }, { IDENTITY_EXIT: "18" }]) {
+    assert.equal(run(check, dir, broken).trim(), "unknown");
+  }
+  assert.ok(readFileSync(join(dir, "log.stdin"), "utf8").includes(KEY));
+  assert.ok(!log(dir).includes(KEY), "the key must not be a command argument");
+});
+
+test("an interrupted registration resends the same request, and a saved account is never replaced", () => {
+  const dir = home();
+  run(create, dir, { FAKE_TIMEOUT: "1" });
+  assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+  assert.match(run(create, dir, saved), /saved/);
+  const ids = recoveryKeys(dir);
+  assert.equal(ids.length, 2);
+  assert.match(ids[0], /^reg_[0-9a-f]{64}$/);
+  assert.equal(ids[0], ids[1]);
+  assert.ok(!log(dir).includes(ids[0]), "the recovery key must not be a command argument");
+  assert.deepEqual(readdirSync(join(dir, "pact0")).sort(), ["requester.json", "signup.req"]);
+  assert.equal(statSync(join(dir, "pact0/requester.json")).mode & 0o777, 0o600);
+  assert.match(run(create, dir, saved), /already saved/);
+  assert.equal(log(dir).trim().split("\n").length, 2);
+});
+
+test("an interrupted signup keeps its name, and no other name can start a second one", () => {
+  const dir = home();
+  run(create, dir, { FAKE_TIMEOUT: "1" });
+  assert.equal(run(check, dir).trim(), "none, name: Outside check K7QD");
+  assert.match(run(create.replace("K7QD", "ZZZZ"), dir, saved), /stop: another signup is unfinished/);
+  assert.equal(recoveryKeys(dir).length, 1);
+});
+
+test("a signup older than the server's record is never sent again", () => {
+  const dir = home();
+  run(create, dir, { FAKE_TIMEOUT: "1" });
+  const old = new Date(Date.now() - 30 * 86_400_000);
+  utimesSync(join(dir, "pact0/signup.req"), old, old);
+  assert.match(run(create, dir, saved), /stop: this signup is too old/);
+  assert.equal(recoveryKeys(dir).length, 1);
+});
+
+test("two sessions signing up at once send one recovery key", async () => {
+  for (let round = 0; round < 5; round++) {
+    const dir = home();
+    run("true", dir); // writes the stand-in curl
+    const env = { ...process.env, ...saved, XDG_CONFIG_HOME: dir, LOG: join(dir, "log"), PATH: `${join(dir, "bin")}:${process.env.PATH}` };
+    await Promise.all(Array.from({ length: 4 }, () => new Promise(done => spawn("sh", ["-c", create], { env, stdio: "ignore" }).on("close", done))));
+    assert.equal(new Set(recoveryKeys(dir)).size, 1);
+    assert.ok(readFileSync(join(dir, "pact0/requester.json"), "utf8").includes(KEY));
+  }
+});
+
+test("a refusal prints its code and keeps the signup", () => {
+  const dir = home();
+  assert.match(run(create, dir, { FAKE_CODE: "429", FAKE_BODY: '{"code":"rate_limited"}' }), /429\n?"code":"rate_limited"/);
+  assert.ok(existsSync(join(dir, "pact0/signup.req")));
+  assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+});
+
+test("first use needs a yes to the account and the post; a private link stops the draft", () => {
+  assert.match(guide, /“Post it” alone doesn't cover the account/);
+  for (const text of [guide, file("verify-phone-fix", "SKILL.md"), file("second-opinion", "SKILL.md")]) {
+    assert.match(text.replace(/\s+/g, " "), /show no draft|Show no draft/);
+    assert.match(text.replace(/\s+/g, " "), /Never (swap in another link|choose the replacement) yourself/);
+  }
+});
+
+test("an interrupted post reuses its id; the key stays out of arguments and output", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const script = post.replace("r=<ref>", "r=r1");
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  run(script, dir, { FAKE_TIMEOUT: "1" });
+  const id = `job_${"A".repeat(26)}`;
+  const out = run(script, dir, { FAKE_CODE: "201", FAKE_BODY: `{"id":"${id}"}` });
+  assert.ok(out.includes(id));
+  const ids = log(dir).split("\n").filter(l => l.includes("/api/v1/jobs")).map(l => l.match(/Idempotency-Key: (\S+)/)[1]);
+  assert.equal(ids.length, 2);
+  assert.ok(ids[0].length > 20);
+  assert.equal(ids[0], ids[1]);
+  run(read.replace("<job_id>", id), dir, { FAKE_BODY: "{}" });
+  assert.ok(!log(dir).includes(KEY) && !out.includes(KEY));
+});
+
+test("a refused renewal keeps the working key; a renewed one replaces it unseen", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const path = join(dir, "pact0/requester.json");
+  run(renew, dir, { FAKE_CODE: "409", FAKE_BODY: '{"code":"rotation_too_early"}' });
+  assert.ok(readFileSync(path, "utf8").includes(KEY));
+  const next = KEY.replaceAll("x", "y");
+  const out = run(renew, dir, { FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next}"}` });
+  assert.match(out, /renewed/);
+  assert.ok(readFileSync(path, "utf8").includes(next) && !out.includes(next));
+});
+
+test("a reply cut off in transit never becomes the saved key, and the same signup still recovers", () => {
+  const part = saved.FAKE_BODY.slice(0, saved.FAKE_BODY.indexOf("a2l_") + 20);
+  const cuts = [
+    { FAKE_CODE: "201", FAKE_BODY: part, FAKE_EXIT: "18" }, // curl noticed the cut
+    { FAKE_CODE: "201", FAKE_BODY: part },                  // it did not
+    { FAKE_CODE: "201", FAKE_BODY: saved.FAKE_BODY.slice(0, -4), FAKE_EXIT: "18" },
+  ];
+  for (const cut of cuts) {
+    const dir = home();
+    const out = run(create, dir, cut);
+    assert.doesNotMatch(out, /saved/, JSON.stringify(cut));
+    assert.ok(!out.includes("a2l_"));
+    assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+    assert.match(run(create, dir, saved), /saved/);
+    assert.equal(new Set(recoveryKeys(dir)).size, 1);
+    // The same cut during a renewal keeps the key that works.
+    const path = join(dir, "pact0/requester.json");
+    const before = readFileSync(path, "utf8");
+    assert.doesNotMatch(run(renew, dir, cut), /renewed/, JSON.stringify(cut));
+    assert.equal(readFileSync(path, "utf8"), before);
+  }
+});
+
+test("an agent whose key is in the environment can post and read with no saved folder", () => {
+  const dir = home();
+  const env = { PACT0_API_KEY: KEY };
+  const script = post.replace("r=<ref>", "r=r1");
+  assert.match(run(script, dir, env), /stop: write post-r1\.json/);
+  assert.ok(!log(dir).includes("/api/v1/jobs"), "nothing is sent without the approved text");
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  const id = `job_${"A".repeat(26)}`;
+  assert.ok(run(script, dir, { ...env, FAKE_CODE: "201", FAKE_BODY: `{"id":"${id}"}` }).includes(id));
+  assert.equal(statSync(join(dir, "pact0")).mode & 0o777, 0o700);
+  const elsewhere = home();
+  assert.equal(run(read.replace("<job_id>", id), elsewhere, { ...env, FAKE_BODY: "{}" }), "{}");
+  assert.ok(readFileSync(join(elsewhere, "log.stdin"), "utf8").includes(KEY));
+});
+
+test("the first-use offer names what is public and links the terms and privacy policy before the yes", () => {
+  const page = readFileSync(new URL("../plugins/pact0/skills/second-opinion/post.md", import.meta.url), "utf8").replace(/\n>\s*/g, " ");
+  const offer = page.slice(page.indexOf("1. Create a free account"), page.indexOf("2. Post the exact text"));
+  for (const part of ["https://pact0.com/terms", "https://pact0.com/privacy", "a handle", "public history"]) {
+    assert.ok(offer.includes(part), part);
+  }
+  assert.doesNotMatch(offer, /shows only/i);
+});
+
+// Runs the same block in two processes at once.
+const together = (script, dir, envs) => Promise.all(envs.map(env => new Promise(done => {
+  const { PACT0_API_KEY: _, ...clean } = process.env;
+  let out = "";
+  const p = spawn("sh", ["-c", script], { stdio: ["ignore", "pipe", "ignore"],
+    env: { ...clean, XDG_CONFIG_HOME: dir, LOG: join(dir, "log"), PATH: `${join(dir, "bin")}:${process.env.PATH}`, ...env } });
+  p.stdout.on("data", d => { out += d; });
+  p.on("close", () => done(out));
+})));
+const postIds = dir => log(dir).split("\n").filter(l => l.includes("/api/v1/jobs")).map(l => l.match(/Idempotency-Key: (\S*)/)[1]);
+
+test("two attempts at one post send one id, even when both start before it exists", async () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  // Neither gets an id until both have asked; the second gets its own later.
+  writeFileSync(join(dir, "bin/uuidgen"), `#!/bin/sh
+touch "$MEET.$ME"; n=0
+while [ ! -e "$MEET.a" ] || [ ! -e "$MEET.b" ]; do sleep 0.02; n=$((n+1)); [ $n -gt 250 ] && exit 1; done
+[ "$ME" = b ] && sleep 0.4
+echo "$ME$ME$ME$ME$ME$ME$ME$ME-1111-4111-8111-111111111111"
+`);
+  chmodSync(join(dir, "bin/uuidgen"), 0o755);
+  const id = `job_${"A".repeat(26)}`;
+  const ok = { FAKE_CODE: "201", FAKE_BODY: `{"id":"${id}"}`, MEET: join(dir, "meet") };
+  const outs = await together(post.replace("r=<ref>", "r=r1"), dir, [{ ...ok, ME: "a" }, { ...ok, ME: "b" }]);
+  const ids = postIds(dir);
+  assert.equal(ids.length, 2);
+  assert.match(ids[0], /^[0-9a-f-]{36}$/);
+  assert.equal(ids[0], ids[1]);
+  for (const out of outs) assert.ok(out.includes(id));
+  assert.deepEqual(readdirSync(join(dir, "pact0")).filter(f => f.startsWith("post-")).sort(), ["post-r1.id", "post-r1.json"]);
+});
+
+test("a damaged post id sends nothing", () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  for (const bad of ["", "1234", "a".repeat(36), ACTOR + ":" + "x".repeat(36)]) {
+    writeFileSync(join(dir, "pact0/post-r1.id"), bad);
+    assert.match(run(post.replace("r=<ref>", "r=r1"), dir, { FAKE_CODE: "201" }), /stop:/);
+  }
+  assert.deepEqual(postIds(dir), []);
+});
+
+test("a job is reported only from a complete 201 of this attempt", () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  const script = post.replace("r=<ref>", "r=r1");
+  const body = `{"id":"job_${"A".repeat(26)}"}`;
+  assert.match(run(script, dir, { FAKE_CODE: "201", FAKE_BODY: body }), /job_A/);
+  assert.doesNotMatch(run(script, dir, { FAKE_TIMEOUT: "1" }), /job_/, "an earlier reply is not this one's");
+  assert.doesNotMatch(run(script, dir, { FAKE_CODE: "201", FAKE_BODY: body, FAKE_EXIT: "18" }), /job_/);
+  assert.doesNotMatch(run(script, dir, { FAKE_CODE: "201", FAKE_BODY: body.slice(0, 15) }), /job_/);
+  const refused = run(script, dir, { FAKE_CODE: "422", FAKE_BODY: '{"code":"validation_failed"}' });
+  assert.match(refused, /422\n"code":"validation_failed"/);
+  assert.equal(new Set(postIds(dir)).size, 1);
+});
+
+test("one renewal at a time, a stuck one does not block for good, and an environment key is left alone", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const path = join(dir, "pact0/requester.json");
+  const next = KEY.replaceAll("x", "y");
+  const ok = { FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next}"}` };
+  const sent = () => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
+  assert.match(run(renew, dir, { ...ok, PACT0_API_KEY: KEY }), /stop:/);
+  // Each five-minute window has its own lock. One held in this window, the last or the next stops a renewal.
+  // The clock stands still, one second before a window ends, so the test means the same whenever it runs.
+  standIn(dir, "date", "echo 1800000299");
+  const lock = windows => join(dir, `pact0/renew.${6_000_000 + windows}`);
+  for (const held of [0, -1, 1]) {
+    const theirs = lock(held);
+    mkdirSync(theirs);
+    assert.match(run(renew, dir, ok), /stop: another renewal/, String(held));
+    assert.ok(existsSync(theirs), "it must not remove the other run's lock");
+    assert.deepEqual(renewals(dir), [theirs.split("/").pop()], "its own is gone");
+    rmdirSync(theirs);
+  }
+  assert.equal(sent(), 0);
+  assert.ok(readFileSync(path, "utf8").includes(KEY));
+  // An interrupted one is over after ten minutes at most, without anyone removing it.
+  mkdirSync(lock(-3));
+  assert.match(run(renew, dir, ok), /renewed/);
+  assert.equal(sent(), 1);
+  assert.ok(readFileSync(path, "utf8").includes(next));
+});
+
+test("two sessions that find an interrupted renewal send one between them, and its answer is the saved key", async () => {
+  const next = { a: KEY.replaceAll("x", "a"), b: KEY.replaceAll("x", "b") };
+  const both = dir => together(renew, dir, ["a", "b"].map(ME => ({ ME, FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next[ME]}"}`, FAKE_WAIT: "0.6" })));
+  const sent = dir => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
+
+  // Both see the old lock before either acts on it; b acts after a has started.
+  const dir = home();
+  run(create, dir, saved);
+  const now = Math.floor(Date.now() / 300_000);
+  const old = new Date(Date.now() - 20 * 60_000);
+  for (const l of ["renew.lock", `renew.${now - 3}`]) { mkdirSync(join(dir, "pact0", l)); utimesSync(join(dir, "pact0", l), old, old); }
+  standIn(dir, "find", '/usr/bin/find "$@"; [ "$ME" = b ] && sleep 0.3; exit 0');
+  const outs = await both(dir);
+  assert.equal(sent(dir), 1);
+  const winner = outs[0].includes("renewed") ? "a" : "b";
+  assert.match(outs[winner === "a" ? 1 : 0], /stop: another renewal/);
+  assert.ok(readFileSync(join(dir, "pact0/requester.json"), "utf8").includes(next[winner]));
+
+  // One starts just before a window ends, the other just after.
+  const edge = home();
+  run(create, edge, saved);
+  standIn(edge, "date", '[ "$ME" = b ] && echo 1800000300 || echo 1800000299');
+  const replies = await both(edge);
+  assert.ok(sent(edge) <= 1);
+  assert.equal(replies.filter(o => o.includes("renewed")).length, sent(edge));
+  assert.deepEqual(renewals(edge), []);
+});
+
+test("a refused or cut renewal leaves nothing behind", () => {
+  const dir = home();
+  run(create, dir, saved);
+  run(renew, dir, { FAKE_CODE: "409", FAKE_BODY: '{"code":"rotation_too_early"}' });
+  run(renew, dir, { FAKE_CODE: "201", FAKE_BODY: '{"api_key":"a2l_reg_', FAKE_EXIT: "18" });
+  assert.deepEqual(renewals(dir), []);
+});
+
+test("a skill's own return line comes first, so a release question keeps its setup and time checks", () => {
+  const text = guide.replace(/\s+/g, " ");
+  assert.match(text, /the skill's own return line, with what it adds for a release\. Only when the skill has none, use this one: > Check Pact0 job \[ID\]/);
+  assert.match(file("second-opinion", "SKILL.md"), /to that private return line, even without/);
+});
+
+test("no request can hang for good", () => {
+  for (const script of [check, create, post, read, renew]) {
+    const calls = script.split("\n").filter(l => /curl -q/.test(l) && !l.includes("--version"));
+    assert.ok(calls.length);
+    for (const line of calls) assert.match(line, /curl -q -sS -m \d+ /, line);
+  }
+});
+
+test("a session with another key can still read what the saved account posted", () => {
+  const dir = home();
+  run(create, dir, saved);
+  const other = KEY.replaceAll("x", "z");
+  const line = guide.replace(/\s+/g, " ").match(/add `(unset PACT0_API_KEY)` after `set \+x`, read once more and keep that line for the delivery\./);
+  assert.ok(line, "the guide says how, for both reads: each one may run in its own shell");
+  run(read.replace("set +x", `set +x\n${line[1]}`).replace("<job_id>", `job_${"A".repeat(26)}`), dir, { FAKE_BODY: "{}", PACT0_API_KEY: other });
+  const sent = readFileSync(join(dir, "log.stdin"), "utf8");
+  assert.ok(sent.includes(`Bearer ${KEY}`) && !sent.includes(other));
+});
+
+test("a rule against signing up is checked where the account is chosen, before any offer", () => {
+  const text = guide.replace(/\s+/g, " ");
+  const none = text.slice(text.indexOf("- `none`:"), text.indexOf("- `refused`"));
+  assert.match(none, /first reread the user's and the project's own rules/);
+  assert.match(none, /never to sign up, or to stop when disconnected, \*\*don't offer an account\*\*/);
+  assert.ok(none.indexOf("own rules") < none.indexOf("first-use offer"));
+});
+
+test("signup returns the approved actor or stops without saving a partial account", () => {
+  const dir = home();
+  assert.match(run(create, dir, { ...saved, PACT0_API_KEY: KEY }), /stop:/);
+  assert.equal(log(dir), "");
+  const missing = saved.FAKE_BODY.replace(ACTOR, "");
+  for (const bad of [{ FAKE_BODY: missing }, { FAKE_CODE: "500" }]) {
+    assert.doesNotMatch(run(create, dir, { ...saved, ...bad }), /saved/);
+    assert.ok(!existsSync(join(dir, "pact0/requester.json")));
+  }
+  assert.ok(run(create, dir, saved).includes(`saved ${ACTOR}`));
+});
+
+test("a different or unverified account cannot post even on the first attempt", () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  for (const broken of [{ IDENTITY_ACTOR: OTHER }, { IDENTITY_CODE: "401" },
+    { IDENTITY_ACTOR: "" }, { IDENTITY_EXIT: "18" }]) {
+    assert.match(run(post.replace("r=<ref>", "r=r1"), dir, broken), /stop:/);
+  }
+  assert.deepEqual(postIds(dir), []);
+});
+
+test("after a lost reply only the original actor can retry, even across terminals and key renewal", () => {
+  const dir = home();
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  const script = post.replace("r=<ref>", "r=r1");
+  run(script, dir, { FAKE_TIMEOUT: "1" });
+  const foreign = { IDENTITY_ACTOR: OTHER, PACT0_API_KEY: KEY.replaceAll("x", "y") };
+  assert.match(run(script, dir, foreign), /stop:/);
+  assert.match(run(script.replace(ACTOR, OTHER), dir, foreign), /stop:/);
+  assert.equal(postIds(dir).length, 1);
+  const rotated = KEY.replaceAll("x", "z");
+  const out = run(script, dir, { PACT0_API_KEY: rotated, FAKE_CODE: "201", FAKE_BODY: `{"id":"job_${"A".repeat(26)}"}` });
+  assert.match(out, /job_A/);
+  assert.equal(postIds(dir).length, 2);
+  assert.equal(new Set(postIds(dir)).size, 1);
+  assert.ok(!log(dir).includes("a2l_") && !out.includes("a2l_"));
+  const headers = readFileSync(join(dir, "log.stdin"), "utf8").trim().split("\n");
+  assert.deepEqual(headers.slice(-2), Array(2).fill("Authorization: Bearer " + rotated));
+});
+
+test("every authenticated command disables local curl config and shell tracing", () => {
+  for (const script of [check, create, post, read, renew]) {
+    assert.match(script, /^set \+x/);
+    const calls = [...script.matchAll(/\|\s*curl\s+(\S+)/g)];
+    assert.ok(calls.length);
+    for (const [, first] of calls) assert.equal(first, "-q");
+  }
+});
+
+test("an older curl cannot offer or start a signup without recovery headers", () => {
+  for (const version of ["7.54.1", "6.56.0", "unknown", ""]) {
+    const dir = home();
+    const env = { ...saved, FAKE_VERSION: version };
+    assert.match(run(check, dir, env), /^unknown/);
+    assert.match(run(create, dir, env), /^stop:/);
+    assert.equal(log(dir), "");
+    assert.equal(existsSync(join(dir, "pact0")), false);
+  }
+  for (const version of ["7.55.0", "7.88.1", "8.0.0", "10.1.0"]) {
+    const dir = home();
+    const env = { ...saved, FAKE_VERSION: version };
+    assert.match(run(check, dir, env), /^none, name/);
+    assert.match(run(create, dir, env), /saved act_/);
+    assert.equal(recoveryKeys(dir).length, 1);
+  }
+});
+
+test("no step needs a forced delete, which Codex refuses to run, and none leaves a temporary file", () => {
+  for (const script of [check, create, post, read, renew]) assert.doesNotMatch(script, /\brm\s+-/);
+  const dir = home();
+  run(create, dir, { ...saved, FAKE_CODE: "500" });
+  assert.deepEqual(readdirSync(join(dir, "pact0")), ["signup.req"]);
+  run(create, dir, saved);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  run(post.replace("r=<ref>", "r=r1"), dir, { FAKE_CODE: "201", FAKE_BODY: `{"id":"job_${"A".repeat(26)}"}` });
+  assert.deepEqual(readdirSync(join(dir, "pact0")).sort(), ["post-r1.id", "post-r1.json", "requester.json", "signup.req"]);
+});
