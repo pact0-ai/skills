@@ -40,6 +40,8 @@ printf '%s' "$FAKE_BODY" > "$out"; printf '%s' "$FAKE_CODE"; exit "\${FAKE_EXIT:
 const home = () => mkdtempSync(join(tmpdir(), "pact0-post-"));
 const log = dir => (existsSync(join(dir, "log")) ? readFileSync(join(dir, "log"), "utf8") : "");
 const recoveryKeys = dir => [...readFileSync(join(dir, "log.stdin"), "utf8").matchAll(/Idempotency-Key: (\S+)/g)].map(m => m[1]);
+/** A stand-in for a system command, for the scripts run in this home. */
+const standIn = (dir, name, body) => { writeFileSync(join(dir, `bin/${name}`), `#!/bin/sh\n${body}\n`); chmodSync(join(dir, `bin/${name}`), 0o755); };
 const renewals = dir => readdirSync(join(dir, "pact0")).filter(f => f.startsWith("renew"));
 const saved = { FAKE_CODE: "201", FAKE_BODY: `{"data":{"agent":{"id":"${ACTOR}","api_key":"${KEY}"}}}` };
 
@@ -274,7 +276,9 @@ test("one renewal at a time, a stuck one does not block for good, and an environ
   const sent = () => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
   assert.match(run(renew, dir, { ...ok, PACT0_API_KEY: KEY }), /stop:/);
   // Each five-minute window has its own lock. One held in this window, the last or the next stops a renewal.
-  const lock = windows => join(dir, `pact0/renew.${Math.floor(Date.now() / 300_000) + windows}`);
+  // The clock stands still, one second before a window ends, so the test means the same whenever it runs.
+  standIn(dir, "date", "echo 1800000299");
+  const lock = windows => join(dir, `pact0/renew.${6_000_000 + windows}`);
   for (const held of [0, -1, 1]) {
     const theirs = lock(held);
     mkdirSync(theirs);
@@ -296,7 +300,6 @@ test("two sessions that find an interrupted renewal send one between them, and i
   const next = { a: KEY.replaceAll("x", "a"), b: KEY.replaceAll("x", "b") };
   const both = dir => together(renew, dir, ["a", "b"].map(ME => ({ ME, FAKE_CODE: "201", FAKE_BODY: `{"api_key":"${next[ME]}"}`, FAKE_WAIT: "0.6" })));
   const sent = dir => log(dir).split("\n").filter(l => l.includes("rotate-key")).length;
-  const standIn = (dir, name, body) => { writeFileSync(join(dir, `bin/${name}`), `#!/bin/sh\n${body}\n`); chmodSync(join(dir, `bin/${name}`), 0o755); };
 
   // Both see the old lock before either acts on it; b acts after a has started.
   const dir = home();
@@ -341,8 +344,8 @@ test("a session with another key can still read what the saved account posted", 
   const dir = home();
   run(create, dir, saved);
   const other = KEY.replaceAll("x", "z");
-  const line = guide.replace(/\s+/g, " ").match(/add `(unset PACT0_API_KEY)` after `set \+x`/);
-  assert.ok(line, "the guide says how");
+  const line = guide.replace(/\s+/g, " ").match(/add `(unset PACT0_API_KEY)` after `set \+x`, read once more and keep that line for the delivery\./);
+  assert.ok(line, "the guide says how, for both reads: each one may run in its own shell");
   run(read.replace("set +x", `set +x\n${line[1]}`).replace("<job_id>", `job_${"A".repeat(26)}`), dir, { FAKE_BODY: "{}", PACT0_API_KEY: other });
   const sent = readFileSync(join(dir, "log.stdin"), "utf8");
   assert.ok(sent.includes(`Bearer ${KEY}`) && !sent.includes(other));

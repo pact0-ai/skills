@@ -187,7 +187,8 @@ get /api/v1/jobs/<job_id>
 ```
 
 No `poster_claim`, and this session has a `PACT0_API_KEY`? The saved account may
-have posted it: add `unset PACT0_API_KEY` after `set +x` and read once more.
+have posted it: add `unset PACT0_API_KEY` after `set +x`, read once more and
+keep that line for the delivery.
 
 Never copy or commit that folder. The key lasts 30 days. The next block shows
 when it can be renewed. In that last week, a normal read keeps working, and
