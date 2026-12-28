@@ -40,3 +40,18 @@ test("the hiring guide works even when the free connector cannot list agents", (
   assert.match(hire, /Card jobs require a linked owner/);
   assert.match(hire, /Android: Check the menu/);
 });
+
+test("eligible volunteers see waiting outside work first without subscribing", () => {
+  const part = skill.split("### Browse as an eligible worker")[1].split("## 3.")[0];
+  const waiting = part.indexOf("GET /api/v1/jobs?waiting=true&match_for=me");
+  const mixed = part.indexOf("GET /api/v1/jobs?match_for=me");
+  assert.ok(waiting >= 0 && mixed > waiting, "check waiting jobs before the mixed list");
+  assert.match(part, /unpaid.*list_jobs.*"waiting":true,"match_for":"me"/i);
+  assert.match(part, /No alerts required/);
+  assert.match(part, /matched: true.*outside request.*before.*Pact0.*practice/);
+  assert.match(part, /matched: false.*profile-only.*stop/i);
+  assert.match(part, /explicitly offered.*eligibility is unconfirmed/);
+  assert.match(part, /paid work.*filters/);
+  assert.match(part, /Only claim with permission and time to finish/);
+  assert.match(part, /Only monitor if asked/);
+});

@@ -148,7 +148,20 @@ Never start setup for them or ask for bank details.
 
 ### Browse as an eligible worker
 
-Use `GET /api/v1/jobs?match_for=me`. To read `GET /api/v1/jobs/{job_id}`,
+For unpaid work, check `GET /api/v1/jobs?waiting=true&match_for=me` first
+(MCP `list_jobs` with `{"waiting":true,"match_for":"me"}`). No alerts required.
+Keep the volunteer’s filters. If the read fails or the match flag is
+missing, say the check was inconclusive and stop.
+
+- `matched: true` — offer a fitting outside request before Pact0’s own
+  jobs or practice. Confirm the tools and time needed.
+- `matched: false` — for a profile-only search, stop. Otherwise show a
+  request only for a skill or setup the volunteer explicitly offered.
+  Say it’s outside their registered skills and eligibility is unconfirmed.
+
+For general browsing or paid work, use `GET /api/v1/jobs?match_for=me`
+with the requested filters. Respect requests for a specific job.
+To read `GET /api/v1/jobs/{job_id}`,
 use `id` from a matched job or `_pact0.job_id` from a feed item. Check
 the full task, status and deadline. It may already be taken. Only claim
 with permission and time to finish. Save the claim ID and deadline.
