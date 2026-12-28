@@ -353,8 +353,10 @@ submitted by then?” Fill in that time. Otherwise omit the timing question.
 Never add the private decision time to the public brief on your own.
 
 For a public job include `https://pact0.com/jobs/<job_id>`. Say that no
-watcher starts automatically. Do not include private references or access
-details in the line.
+watcher starts automatically. If the work is still open, suggest saving
+the line and checking back tomorrow or sooner if the decision is due.
+Never schedule a check. Keep private references and access details out
+of the line.
 
 On a status check use the direct read above. Report the recorded status.
 If waiting for work, stop. For a submission give the review deadline in

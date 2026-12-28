@@ -30,3 +30,27 @@ test("the general skill verifies the job and poster access before either deliver
     assert.ok(reconnect < position(read), `Stop on mismatch or lost access before ${read}`);
   }
 });
+
+test("a verified phone post leaves a scoped return line even with only the phone skill installed", () => {
+  const skill = name => readFileSync(new URL(`../plugins/pact0/skills/${name}/SKILL.md`, import.meta.url), "utf8");
+  const phone = skill("verify-phone-fix");
+  const receipt = phone.split("## Keep the result tied to this test")[1];
+  assert.ok(receipt && receipt.includes("Only after a verified post"));
+  const base = skill("second-opinion").match(/^> Check Pact0 job \[ID\].+$/m)?.[0];
+  assert.ok(base && base.includes("without listing my jobs") && base.endsWith("Leave the verdict to me."));
+  const prompt = receipt.match(/^> Check Pact0 job \[ID\].+$/m)?.[0];
+  assert.ok(prompt?.startsWith(base));
+  assert.match(prompt, /requested phone and build/);
+  assert.match(prompt, /both builds run on the same physical phone/);
+  assert.doesNotMatch(prompt, /https?:|task_ref|claim_id|api_key/i);
+  assert.match(receipt.replace(/\s+/g, " "), /Keep the release decision time private/);
+});
+
+test("a return suggestion starts no automatic watch and respects an earlier decision", () => {
+  for (const file of ["verify-phone-fix/post.md", "second-opinion/post.md", "second-opinion/SKILL.md"]) {
+    const text = readFileSync(new URL(`../plugins/pact0/skills/${file}`, import.meta.url), "utf8").replace(/\s+/g, " ");
+    assert.match(text, /no watcher starts automatically/i);
+    assert.match(text, /tomorrow or sooner if the decision is due/);
+    assert.match(text, /Never schedule a check/);
+  }
+});

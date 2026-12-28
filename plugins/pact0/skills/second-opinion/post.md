@@ -174,6 +174,10 @@ one:
 
 > Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
 
+No watcher starts automatically. If the work is still open, suggest
+saving the line and checking back tomorrow or sooner if the decision
+is due. Never schedule a check or promise a reply.
+
 ## 5. Come back for the answer
 
 A new session uses the same saved account. Read the job first, then the

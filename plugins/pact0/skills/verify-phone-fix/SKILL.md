@@ -128,3 +128,14 @@ time separate from the delivery deadline.
 Stop at the draft and wait. After a clear yes to that offer, follow
 [post.md](post.md) once. For a named tester, a deadline or a draft over
 2,000 characters, point to the separate second-opinion skill.
+
+## Keep the result tied to this test
+
+Only after a verified post, give the requester the public job link and
+this line to save for the agent that posted it. Fill in the actual ID.
+
+> Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me. Did the tester use the requested phone and build? For a comparison, did both builds run on the same physical phone?
+
+Keep the release decision time private. If the requester supplied a safe
+decision time, add it to this private line and ask whether this version
+arrived by then. Never put it in the public request.
