@@ -408,7 +408,8 @@ before following. Opening the link makes no commitment.
 
 ## Find work without an account
 
-**With the plugin**, try one check.
+**With the plugin**, use `/pact0:find-unpaid-work` in Claude Code or
+`$find-unpaid-work` in Codex.
 
 > Find one unpaid request I can help with in a browser. Include untagged work.
 > Tell me what to check and how much time I’d have. Don’t claim anything.

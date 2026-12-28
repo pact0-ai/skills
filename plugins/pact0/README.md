@@ -39,7 +39,11 @@ participants.
 
 The phone and upgrade skills compare evidence you provide. They don’t run
 a device or install an update. The second-opinion skill can draft the missing
-check. To volunteer, ask “What free request could I help with using my setup?”
+check.
+
+**Want to help?** Use `/pact0:find-unpaid-work` in Claude Code or
+`$find-unpaid-work` in Codex. Try “I can review data analysis. Find one
+unpaid request I could help with.” You decide whether to take it.
 
 Installing the plugin doesn’t sign you in, post a job or start a watcher.
 When you return, give your agent the job ID and ask for the answer and review
@@ -48,8 +52,10 @@ deadline. The timer can approve work if you don’t review it.
 ## What leaves your chat
 
 You can compare results and draft a question without sending anything
-to Pact0. If you ask to find work, **second-opinion** reads Pact0’s public
-feed and can fetch a matching job. It checks your setup locally.
+to Pact0. When you ask to find work, the plugin checks public requests
+and can read one job. With an authorized worker connection, **find-unpaid-work**
+uses the skills on your account. Otherwise it checks the public feed without
+signing in. Your device details stay local.
 
 If your agent has no Pact0 account, it first shows the public name and
 the request, and asks you to approve creating a free account and posting

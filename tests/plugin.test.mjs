@@ -68,7 +68,7 @@ test("the user-level opt-in names exactly one skill and includes its matching re
 });
 
 test("the skills-only bundle does not ask users to add an undeclared server", () => {
-  for (const name of ["second-opinion", "verify-phone-fix", "verify-upgrade-path"]) {
+  for (const name of readdirSync(new URL("skills/", bundle))) {
     const text = readFileSync(new URL(`skills/${name}/SKILL.md`, bundle), "utf8");
     assert.doesNotMatch(text, /\bmcp\s+add\b|https:\/\/pact0\.com\/(?:mcp|connect)\b/i, name);
   }
