@@ -25,6 +25,8 @@ test("one explicit volunteer offer can fit a waiting job outside the profile", (
   const skill = file("skills/find-unpaid-work/SKILL.md").replace(/\s+/g, " ");
   assert.match(skill, /"waiting":true,"match_for":"me"/);
   assert.match(skill, /matched: false.*only if the volunteer explicitly offered/);
+  // Another request may match the profile and hide the one the offer fits.
+  assert.match(skill, /matched: true`.*none fits and the volunteer offered a skill their profile lacks.*once with `\{"waiting":true\}`/);
   assert.match(skill, /profile.only.*stop/i);
   assert.match(skill, /outside .*registered skills.*eligibility is unconfirmed/i);
   assert.match(skill, /missing .*flag.*failed .*inconclusive/i);

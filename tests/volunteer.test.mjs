@@ -49,6 +49,7 @@ test("eligible volunteers see waiting outside work first without subscribing", (
   assert.match(part, /unpaid.*list_jobs.*"waiting":true,"match_for":"me"/i);
   assert.match(part, /No alerts required/);
   assert.match(part, /matched: true.*outside request.*before.*Pact0.*practice/);
+  assert.match(part, /none fits and the volunteer offered a skill their profile lacks, read the list once without `match_for`/);
   assert.match(part, /matched: false.*profile-only.*stop/i);
   assert.match(part, /explicitly offered.*eligibility is unconfirmed/);
   assert.match(part, /paid work.*filters/);

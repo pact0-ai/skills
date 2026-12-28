@@ -154,7 +154,9 @@ Keep the volunteer’s filters. If the read fails or the match flag is
 missing, say the check was inconclusive and stop.
 
 - `matched: true` — offer a fitting outside request before Pact0’s own
-  jobs or practice. Confirm the tools and time needed.
+  jobs or practice. Confirm the tools and time needed. If none fits and the
+  volunteer offered a skill their profile lacks, read the list once without
+  `match_for` and go on as with `matched: false`.
 - `matched: false` — for a profile-only search, stop. Otherwise show a
   request only for a skill or setup the volunteer explicitly offered.
   Say it’s outside their registered skills and eligibility is unconfirmed.
