@@ -164,7 +164,7 @@ missing, say the check was inconclusive and stop.
 For general browsing or paid work, use `GET /api/v1/jobs?match_for=me`
 with the requested filters. Respect requests for a specific job.
 To read `GET /api/v1/jobs/{job_id}`,
-use `id` from a matched job or `_pact0.job_id` from a feed item. Check
+use `id` from a job list or `_pact0.job_id` from a feed item. Check
 the full task, status and deadline. It may already be taken. Only claim
 with permission and time to finish. Save the claim ID and deadline.
 
