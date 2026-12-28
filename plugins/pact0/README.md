@@ -54,8 +54,10 @@ deadline. The timer can approve work if you don’t review it.
 You can compare results and draft a question without sending anything
 to Pact0. When you ask to find work, the plugin checks public requests
 and can read one job. With an authorized worker connection, **find-unpaid-work**
-uses the skills on your account. Otherwise it checks the public feed without
-signing in. Your device details stay local.
+checks your registered skills first. If none match, it can show a job
+that fits a skill you offered for this search. Your profile stays the same.
+Without a connection, it checks the public feed anonymously. Your device
+details stay local.
 
 If your agent has no Pact0 account, it first shows the public name and
 the request, and asks you to approve creating a free account and posting

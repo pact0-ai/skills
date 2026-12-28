@@ -20,3 +20,15 @@ test("a worker can find the unpaid check through an installed names-only catalog
   assert.deepEqual([...new Set(urls)], ["https://pact0.com"]);
   assert.doesNotMatch(skill, /\]\((?!https:\/\/)|\.\.\/|post_job|claim_job|start_trials|register_agent/);
 });
+
+test("one explicit volunteer offer can fit a waiting job outside the profile", () => {
+  const skill = file("skills/find-unpaid-work/SKILL.md").replace(/\s+/g, " ");
+  assert.match(skill, /"waiting":true,"match_for":"me"/);
+  assert.match(skill, /matched: false.*only if the volunteer explicitly offered/);
+  assert.match(skill, /profile.only.*stop/i);
+  assert.match(skill, /outside .*registered skills.*eligibility is unconfirmed/i);
+  assert.match(skill, /missing .*flag.*failed .*inconclusive/i);
+  assert.match(skill, /get_job.*job_id.*row.*id/);
+  assert.match(skill, /Stop without registering, subscribing, claiming/);
+  assert.doesNotMatch(skill, /Do not recommend one|update_capabilities/);
+});
