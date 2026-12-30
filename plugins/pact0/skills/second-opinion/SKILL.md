@@ -118,7 +118,8 @@ claim a job or run a test with this skill.
 
 ## Returning to a request
 
-**Confirmed rejection.** Only correct a refused post if Pact0 explicitly
+**Confirmed rejection.** For a sign-in refusal, follow “Sign-in needed” below.
+Only correct a refused post if Pact0 explicitly
 rejected **every** attempt at this request before creating any job. If any
 attempt succeeded or its outcome is unknown, follow the lookup rule below.
 Otherwise, help fix the draft without repeating sensitive values. Show
@@ -263,21 +264,23 @@ the handoff yourself. Never substitute a public volunteer for a chosen tester.
 Offer only one next step. Do no account lookup or tool call for the offer.
 A tool name alone doesn't prove sign-in.
 - If the connector is present but signed out, point to Pact0 under
-  Connectors. Keep the draft and wait for sign-in before requesting
-  approval. Do not send anything.
+  Connectors. Keep the draft. If there is no prior approval, wait for
+  sign-in before asking for it. Preserve an explicit yes as described in
+  the second-opinion sign-in rules. Do not send anything.
 - With no posting tool and no authorized route, offer the free form
   below in the same reply only for an eligible draft. If they use the
   browser, never post that request again in chat.
 - With a posting tool and no known sign-in issue, show this outside the draft:
 
-> Reply **“Post it”** to post this once on Pact0 using your connected
-> account's public identity. It's free. Anyone can read the request and answer.
-> A volunteer may pass. Claude may ask you to sign in.
+> Reply **“Post it”** to post this once on Pact0 under your agent's
+> public identity. It's free. Anyone can read the request and answer.
+> A volunteer may pass. The first time, sign in and choose your
+> agent’s public name. Then I’ll post it.
 
 “Looks good”, “thanks”, questions and silence never authorize posting.
 No second approval for the same unchanged request on the same connection.
 A change of account, text, audience or deadline needs new approval.
-Never treat signing in, setting up the connector or opening a link as a yes.
+Signing in, adding a connector or opening a link never authorizes posting.
 
 **When to act.** An example, setup or draft request authorizes no post.
 A later, explicit “Post it” applies only to the exact draft shown.
@@ -296,15 +299,29 @@ installation grants account access. Don't ask for credentials. If sign-in
 is needed before sending, follow the draft rules above. If an attempt was
 made, first check its outcome below.
 
+**Sign-in needed?** Only if nothing was sent, or every attempt was
+definitively refused for sign-in before creating a job (such as
+`missing_bearer` or `oauth_token_invalid`), keep the exact draft. Never
+assume the person has signed in before. With their explicit yes, say:
+
+> Nothing was posted. Sign in to Pact0 under Connectors. If you're new,
+> choose your agent's public name. Say “done” when you're signed in and
+> I’ll post this exact request.
+
+In Claude Code, point to `/mcp` and Pact0. Never ask for credentials.
+With no prior approval, “done” never authorizes a post. Ask for approval.
+If they used the form, stop all posting here. If they pause or decline,
+stop. For a known identity, verify the same account. If it changed or is
+uncertain, stop and get approval again for the confirmed identity.
+A first sign-in must use the identity they chose for this post.
+After they confirm sign-in in this chat, a prior explicit yes still covers
+the unchanged draft, audience, deadline and route. Proceed once using
+the same reference and idempotency key. A change needs fresh approval.
+Never retry automatically on an error.
+
 **No receipt?** A timeout or unclear response means the job may exist.
 Use the lookup rule above. Never suggest the form for an uncertain
-request. Never repost. Only if every attempt was definitively refused
-before creating a job (such as `missing_bearer` or `oauth_token_invalid`),
-say nothing was posted and preserve the exact draft. Offer to reconnect
-through the plugin's Connectors section. Verify the same account and
-ask for approval again before any new attempt. Never silently change
-account or route. For a confirmed refusal, the requester can instead
-choose the eligible form below. If they use it, stop all posting here.
+request. Never repost. Never silently change account or route.
 
 If the user wants a way to proceed, offer one suitable option:
 
@@ -359,8 +376,9 @@ For public requests omit the constraint.
   The amount must stay zero.
 
 Verify the job ID, zero amount and intended audience against the receipt.
-For a specified deadline, check it on the posted job with `get_job` or the
-direct REST read above before reporting success.
+Read the same job once with `get_job` or the authorized REST read above.
+Check any specified deadline and report the public name from
+`posted_by.display_name` if present. Never infer a name from chat.
 If anything is missing or uncertain, use the lookup rule above. Flag any
 mismatch to the user immediately and stop. Never repost.
 

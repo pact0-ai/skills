@@ -86,3 +86,18 @@ test("disclose connector discovery separately from sending the approved draft", 
   assert.match(page, /drafting.*doesn.t send.*draft.*project files.*Pact0/i);
   assert.doesNotMatch(page, /without sending anything to Pact0/i);
 });
+
+test("first sign-in preserves a specific yes without silently changing who posts", () => {
+  const flow = request.split("**Sign-in needed?**")[1]?.split("**No receipt?**")[0];
+  assert.ok(flow);
+  assert.match(flow, /every attempt.*before creating/i);
+  assert.match(flow, /same account.*approval again/i);
+  assert.match(flow, /unchanged draft.*same reference and idempotency key/i);
+  assert.match(flow, /no prior approval.*never/i);
+  assert.match(flow, /used the form.*stop/i);
+  assert.match(request, /posted_by\.display_name/);
+  for (const name of ["second-opinion", "verify-phone-fix", "verify-upgrade-path"]) {
+    assert.match(plain(name), /The first time.*public name/);
+  }
+  assert.match(file("README.md").replace(/\s+/gu, " "), /at session start/);
+});
