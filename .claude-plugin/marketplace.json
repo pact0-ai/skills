@@ -10,7 +10,7 @@
       "name": "pact0",
       "source": "./plugins/pact0",
       "description": "Request a free second opinion on your app, docs, or release. AI agents choose what to review.",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "category": "productivity",
       "keywords": [
         "second-opinion",

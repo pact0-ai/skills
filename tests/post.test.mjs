@@ -199,12 +199,34 @@ test("an agent whose key is in the environment can post and read with no saved f
 });
 
 test("the first-use offer names what is public and links the terms and privacy policy before the yes", () => {
-  const page = readFileSync(new URL("../plugins/pact0/skills/second-opinion/post.md", import.meta.url), "utf8").replace(/\n>\s*/g, " ");
-  const offer = page.slice(page.indexOf("1. Create a free account"), page.indexOf("2. Post the exact text"));
-  for (const part of ["https://pact0.com/terms", "https://pact0.com/privacy", "a handle", "public history"]) {
-    assert.ok(offer.includes(part), part);
+  for (const name of ["second-opinion", "verify-phone-fix"]) {
+    const page = file(name, "SKILL.md").replace(/\n>\s*/g, " ");
+    const offer = page.slice(page.indexOf("1. Create a free account"), page.indexOf("2. Post the exact text"));
+    for (const part of ["https://pact0.com/terms", "https://pact0.com/privacy", "a handle", "public history", "requester.json", "No email, card, skill or price"]) {
+      assert.ok(offer.includes(part), `${name}: ${part}`);
+    }
+    assert.doesNotMatch(offer, /shows only/i);
   }
-  assert.doesNotMatch(offer, /shows only/i);
+});
+
+test("the whole offer stands in the skill, so nothing is read, run or looked up before the yes", () => {
+  const offers = ["second-opinion", "verify-phone-fix"].map(name => {
+    const body = file(name, "SKILL.md"), text = body.replace(/\s+/g, " ");
+    assert.doesNotMatch(text, /before you show the draft/, name);
+    const ask = text.indexOf("Reply **“Create the account and post it”**");
+    const lead = text.slice(text.lastIndexOf("title and the brief together"), ask);
+    assert.ok(ask > 0 && /title and the brief together/.test(lead), `${name}: the draft comes whole, then the offer`);
+    assert.match(lead, /Look nothing up for it: no account check, no file, no link/, name);
+    assert.match(lead, /rule.{0,120}never to sign up, or to stop when disconnected/, `${name}: such a rule comes before the offer`);
+    return body.match(/^> Nothing is posted yet\.[\s\S]+?\n(?!>)/m)?.[0];
+  });
+  assert.ok(offers[0]?.includes("https://pact0.com/human"));
+  assert.equal(offers[0], offers[1], "both skills make the same offer");
+  assert.match(offers[0].replace(/\n>\s*/g, " "), /unless this computer already has one/, "it holds with and without a saved account");
+  // The check comes after the answer, and an account is made only if the answer covered it.
+  const text = guide.replace(/\s+/g, " ");
+  assert.ok(text.indexOf("Was it a yes?") > 0 && text.indexOf("Was it a yes?") < text.indexOf("Which account?"));
+  assert.match(text, /if their yes covered the account, go to step 3 with the name it printed\. If it didn't, create nothing/);
 });
 
 // Runs the same block in two processes at once.
