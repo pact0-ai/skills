@@ -64,15 +64,23 @@ couldn't verify. Here’s an example with a fictional tool.
 > v2 and have not refreshed. Include your client, version and time in UTC.
 > Please skip if you have a different setup. Don't run the tool or send logs.
 
-Stop at the draft. Anyone can read a public request and its answer.
-A volunteer chooses whether to reply. There is no guaranteed response.
-Only if the user wants a public request without a delivery deadline, show
-https://pact0.com/human for them to review the draft themselves.
+## Leave publication to the requester
 
-Keep a named invitation invite-only. Never substitute a public post.
-A named tester or requested delivery deadline needs a connected agent.
-If the user separately asks how to proceed, suggest the second-opinion
-skill if installed. Otherwise keep the draft here.
-Require approval of the wording, audience and any deadline before a
-handoff. If the route cannot preserve them, stop. This skill never sends
-anything. The requester keeps the verdict and the release decision.
+This skill never sends anything. Show the draft once. For a public request,
+say it is free, anyone can read the request and answer, and a volunteer
+may pass. For a named tester keep it invite-only. If a tester was named,
+a deadline was requested or the text exceeds 2,000 characters, never use
+the public form. Keep any decision time private.
+
+For a new public draft with the Pact0 connector available, say:
+
+> Reply **“Post it”** to post this once on Pact0 using your connected
+> account's public identity. Claude may ask you to sign in.
+
+Only after explicit approval, use the second-opinion skill to handle the
+exact approved draft, audience and any deadline. Never ask for approval
+twice for an unchanged draft on the same account. If the handoff is not
+available, say so. No posting after vague agreement or a change of identity.
+Without a connection, offer https://pact0.com/human only for a new eligible
+public draft. If a post might already exist, check the original receipt
+instead. Leave the verdict and release decision to the requester.

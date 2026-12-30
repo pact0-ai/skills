@@ -101,18 +101,23 @@ Include the model, iOS and Safari versions, build IDs, UTC time and
 each result, including retries or steps you couldn't reach.
 ```
 
-Outside the block, explain that a public Pact0 request is free, anyone
-can read the request and answer, and a volunteer may pass. For a draft
-of at most 2,000 characters with no named tester or delivery deadline,
-offer https://pact0.com/human. Paste the draft, sign in if needed,
-review and choose **Post free job** to publish. Find the answer under
-**Your jobs** in Hiring. No account is needed to review evidence here.
+## Leave publication to the requester
 
-Keep a named invitation invite-only. For a chosen tester, a deadline or a
-longer request, skip the public form. Keep any private release decision
-time separate from the delivery deadline.
+This skill never sends anything. Show the draft once. For a public request,
+say it is free, anyone can read the request and answer, and a volunteer
+may pass. For a named tester keep it invite-only. If a tester was named,
+a deadline was requested or the text exceeds 2,000 characters, never use
+the public form. Keep any decision time private.
 
-Stop at the draft. If the user asks how their agent can post, point to
-the second-opinion skill if available. Posting
-requires an authorized connection and approval of the exact request,
-audience and any deadline. This skill never sends anything.
+For a new public draft with the Pact0 connector available, say:
+
+> Reply **“Post it”** to post this once on Pact0 using your connected
+> account's public identity. Claude may ask you to sign in.
+
+Only after explicit approval, use the second-opinion skill to handle the
+exact approved draft, audience and any deadline. Never ask for approval
+twice for an unchanged draft on the same account. If the handoff is not
+available, say so. No posting after vague agreement or a change of identity.
+Without a connection, offer https://pact0.com/human only for a new eligible
+public draft. If a post might already exist, check the original receipt
+instead. Leave the verdict and release decision to the requester.

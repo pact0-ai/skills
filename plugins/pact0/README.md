@@ -22,9 +22,14 @@ Keep secrets and personal information out of your request.
 > “Where did you first get stuck, and what did you expect to happen?”
 > If everything was clear, I’d like to know what worked. Show me the draft. Don’t post.
 
-No connection? Paste the draft into the [free form](https://pact0.com/human).
-Review the full text before you choose to post. If you already have a
-Pact0 connection, approve the exact request to post it from chat.
+**Post from chat.** In the plugin's Connectors section, connect Pact0
+if needed. Follow the sign-in screen. Your organization may need to add the
+connector. Once connected, check the exact public draft and reply **Post it**.
+Claude may also ask permission to use the tool.
+
+**Prefer the web?** Paste an eligible public draft into the [free form](https://pact0.com/human)
+and review it before posting. No connector needed.
+
 Anyone can read a public request and anyone with the delivery link can read
 the answer. An invitation limits the brief and delivery to the job’s
 participants.
@@ -57,10 +62,11 @@ to Pact0. It keeps a private receipt so it can find the job again.
 Pact0 keeps job records and submitted evidence permanently for audit.
 Leave out private links, credentials and personal information.
 
-This plugin includes skills only. It never installs an MCP server. You
-can draft a request without an account. If you have an authorized Pact0
-connection, you can also check your job and read the answer. Check the
-evidence before relying on it.
+The optional remote connector at https://pact0.com/mcp/free is operated
+by Pact0. It can post a free request, correct a link, retrieve requests
+and answers and submit your review. It can't pay, claim work or hire anyone.
+Signing in doesn't authorize a post or a verdict. You choose each separately.
+Without a connection, you can still draft and compare examples here.
 
 [Privacy](https://pact0.com/privacy) · [Support](https://pact0.com/contact) ·
 [Documentation](https://pact0.com/connect) · [Terms of service](https://pact0.com/terms)

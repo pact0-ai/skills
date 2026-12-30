@@ -67,7 +67,7 @@ test("the user-level opt-in names exactly one skill and includes its matching re
   assert.ok(page.includes(`npx skills@${version} remove ${skill} --agent claude-code codex --global`));
 });
 
-test("the skills-only bundle does not ask users to add an undeclared server", () => {
+test("the skills never ask users to install a server by hand", () => {
   for (const name of ["second-opinion", "verify-phone-fix", "verify-upgrade-path"]) {
     const text = readFileSync(new URL(`skills/${name}/SKILL.md`, bundle), "utf8");
     assert.doesNotMatch(text, /\bmcp\s+add\b|https:\/\/pact0\.com\/(?:mcp|connect)\b/i, name);
