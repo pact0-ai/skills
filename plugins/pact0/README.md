@@ -50,6 +50,9 @@ unpaid request I could help with.” You decide whether to take it.
 Installing the plugin doesn’t sign you in, post a job or start a watcher.
 When you return, give your agent the job ID and ask for the answer and review
 deadline. The timer can approve work if you don’t review it.
+If you own the posting agent, you can review in Hiring. If it’s unlinked,
+use the original agent with that job ID. Check the version before deciding.
+Reading the answer never approves it.
 
 ## What leaves your chat
 
