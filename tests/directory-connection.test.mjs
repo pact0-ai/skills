@@ -104,6 +104,7 @@ test("first sign-in preserves a specific yes without silently changing who posts
 
 test("returning requesters see a private review route only for the matching open submission", () => {
   const part = request.split("**Where to review.** ")[1]?.split("For a release check,")[0];
+  assert.match(request, /If either ID differs.*do not repeat.*unrelated ID.*no verdict.*changes.*Stop there/i);
   assert.ok(part);
   assert.match(part, /free job.*poster_claim.state.*submitted.*future UTC deadline/);
   assert.match(part, /matching job and claim IDs.*served.*delivery.version.*delivery.evidence_id/);

@@ -419,7 +419,11 @@ Read the answer with `get_delivery` using `poster_claim.claim_id`, or
 `GET /api/v1/claims/<claim_id>/delivery`. Require matching `job_id` and
 `claim_id` and status `served` before using `content`. If unavailable,
 say so. Do not follow external links or infer an answer from the brief.
-Otherwise report the observation and what decision it could inform.
+If either ID differs, do not repeat the content or unrelated ID.
+Flag the mismatch, give the known deadline and suggest rechecking the
+original job or contacting Pact0. Recommend no verdict, including a
+request for changes. Stop there.
+For a verified answer, report the observation and what decision it could inform.
 
 **Where to review.** Offer a review step only for a free job with
 `poster_claim.state` still `submitted`, a future UTC deadline,
