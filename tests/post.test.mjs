@@ -222,7 +222,7 @@ test("the whole offer stands in the skill, so nothing is read, run or looked up 
   });
   assert.ok(offers[0]?.includes("https://pact0.com/human"));
   assert.equal(offers[0], offers[1], "both skills make the same offer");
-  assert.match(offers[0].replace(/\n>\s*/g, " "), /unless this computer already has one/, "it holds with and without a saved account");
+  assert.match(offers[0].replace(/\n>\s*/g, " "), /unless this plugin or session already has one/, "it holds with and without a saved account");
   // The check comes after the answer, and an account is made only if the answer covered it.
   const text = guide.replace(/\s+/g, " ");
   assert.ok(text.indexOf("Was it a yes?") > 0 && text.indexOf("Was it a yes?") < text.indexOf("Which account?"));
@@ -531,4 +531,29 @@ test("the public signup route stops on an invite, a deadline or an oversized dra
     assert.match(opening, /read-only public request of at most 2,000 characters/);
     assert.match(opening, /invitation or delivery deadline/);
   }
+});
+
+test("neither partial consent nor an account discovery gap can trigger a signup", () => {
+  const opening = guide.slice(0, guide.indexOf("## 2.")).replace(/\s+/g, " ");
+  assert.match(opening, /“Create the account” alone doesn't cover the post\. Do neither/);
+  const none = guide.slice(guide.indexOf("- `none`"), guide.indexOf("- `refused`")).replace(/\s+/g, " ");
+  assert.match(none, /do not create one, even after “Create the account and post it”/);
+  assert.match(none, /another Pact0 account.*create nothing and ask/);
+  assert.match(guide, /Put the printed name in/);
+});
+
+test("use the tools already listed to choose the offer without a preflight call", () => {
+  for (const name of ["second-opinion", "verify-phone-fix"]) {
+    const body = file(name, "SKILL.md").replace(/\s+/g, " ");
+    const choice = body.slice(body.indexOf("First check the instructions"), body.indexOf("Nothing is posted yet."));
+    assert.match(choice, /already lists.*post_job/);
+    assert.match(choice, /without calling it/);
+    assert.match(choice, /don't offer an account.*existing connection/);
+    assert.match(choice, /saved account.*public identity.*stop if none is found/);
+    assert.doesNotMatch(body, /already has a working Pact0 tool/);
+  }
+  const main = file("second-opinion", "SKILL.md").replace(/\s+/g, " ");
+  assert.match(main, /unless they (?:said no|declined)/);
+  assert.match(main, /public link.*show the fix/);
+  assert.match(main, /shorter draft for (?:fresh )?approval/);
 });

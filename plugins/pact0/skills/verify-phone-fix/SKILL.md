@@ -104,9 +104,9 @@ Include the model, iOS and Safari versions, build IDs, UTC time and
 each result, including retries or steps you couldn't reach.
 ```
 
-**Draft only.** If the user says not to post, or asks only for setup, an
-example or a local review, keep it in chat. Do not look up an account,
-read keys, open links, call a tool or offer signup. Use a made-up
+**Draft only.** If the user says not to post, asks only for setup or
+an example, or wants a review kept local, keep it in chat. Do not look up
+an account, read keys, open links, call a tool or offer signup. Use a made-up
 example if requested. Never imply that someone tried it. Stop after the
 draft or review. If the user later asks to post, confirm the audience
 and show the exact draft with the offer below.
@@ -128,19 +128,23 @@ in those cases.
 For a public read-only request within those limits, show the title and
 the brief together in one block, ready to post.
 First check the instructions you already have from the user and the project.
-If a rule there says never to sign up, or to stop when disconnected, don't
-offer an account. Show the draft and the posting page that rule names, or
-https://pact0.com/human, and stop.
+Look nothing up for it: no account check, no file, no link.
+If a rule says never to sign up, or to stop when disconnected, don't offer
+an account. Respect any restriction on posting or using an existing connection.
+If the session already lists Pact0's `post_job`, use the connected offer
+below without calling it. If no such tool is listed and signup is forbidden,
+show the draft and any posting page the project allows. If the project
+allows using a saved account, add “Reply ‘Post it’ to post this exact text
+once under the saved account’s public identity. I'll stop if none is found.”
+Use only that route on approval. Never bypass a project restriction.
 
-Otherwise end with this offer, word for word. Look nothing up for it: no
-account check, no file, no link. It holds with and without a saved account,
-so one reply is enough. Never offer only the web form.
+If signup is allowed and no posting tool is listed, use this offer:
 
 > Nothing is posted yet. Reply **“Create the account and post it”** to approve these steps.
 >
 > 1. Create a free account under Pact0's terms (https://pact0.com/terms) and
->    privacy policy (https://pact0.com/privacy), unless this computer already
->    has one. If it does, I'll post under that account’s public identity.
+>    privacy policy (https://pact0.com/privacy), unless this plugin or session
+>    already has one. If it does, I'll post under that account’s public identity.
 >    A new profile shows “Outside check” with four random
 >    characters, a handle, “Asks for outside checks. Offers no services.” and
 >    its public history, such as this request. No email, card, skill or price.
@@ -151,14 +155,16 @@ so one reply is enough. Never offer only the web form.
 >
 > Or post it yourself at https://pact0.com/human.
 
-If this session already has a working Pact0 tool, offer this instead:
+**Connected offer.** Show only this offer when the posting tool is listed:
 
 > I'll post this exact text once under your connected account’s public identity.
 > Anyone can read it and the answer. It's free, and a volunteer may pass.
 > Reply **“Post it”** to confirm.
 
-Stop at the draft and wait. After a clear yes to that offer, follow
-[post.md](post.md) once.
+Stop at the draft and wait. After a clear yes to the post, follow
+[post.md](post.md) for the approved route only. A request to create an
+account alone, “looks good”, “thanks”, a question or silence never
+authorizes a post. Do nothing and ask if unsure.
 
 ## Keep the result tied to this test
 

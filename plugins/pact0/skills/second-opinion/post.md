@@ -20,7 +20,9 @@ account. Do not switch routes or start another signup.
 
 **“Create the account and post it”**, “yes, do both” or other words that
 clearly cover both are a yes to both. “Post it” alone doesn't cover the account.
-An approval given before the offer was shown never covers it either.
+“Create the account” alone doesn't cover the post. Do neither and ask.
+An approval given before the offer was shown never covers an account.
+Proceed only with a clear yes to the exact post and, if needed, the account.
 
 “Looks good”, “thanks”, a question or silence approves nothing. If unsure,
 ask. If the user approves and gives the exact new words, use those words.
@@ -78,8 +80,10 @@ esac
   Never switch accounts or use a new check to replace the approved ID.
 - `none`: first reread the user's and the project's own rules (`CLAUDE.md`,
   `AGENTS.md`). If one says never to sign up, or to stop when disconnected,
-  **don't offer an account**, even if the user says “Post it”. Show the draft
-  and the posting page that rule names, or https://pact0.com/human, and stop.
+  **don't offer an account** and do not create one, even after “Create the
+  account and post it”. Say which rule stops signup. Show the draft and
+  the page that rule allows, if any, then stop. If you know of another
+  Pact0 account this check couldn't find, create nothing and ask.
   Otherwise, if their yes covered the account, go to step 3 with the name it
   printed. If it didn't, create nothing, say the account needs their yes too
   and repeat the skill's first-use offer. After an interrupted signup it
@@ -92,7 +96,7 @@ yourself. They hold the key, or what can recover it.
 
 ## 3. Create the account, once
 
-Skip this if connected. Put the approved name in and run it as is. It saves
+Skip this if connected. Put the printed name in and run it as is. It saves
 the request and a random recovery key before sending, and prints neither key.
 
 ```sh
