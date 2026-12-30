@@ -131,7 +131,7 @@ test("the first example names an installed skill and a draft alone never checks 
   for (const name of [example[2], "verify-phone-fix"]) {
     const body = readFileSync(new URL(`skills/${name}/SKILL.md`, bundle), "utf8").replace(/\s+/g, " ");
     const local = body.indexOf("**Draft only.**");
-    assert.ok(local > 0 && local < body.indexOf("**before you show the draft**"));
+    assert.ok(local > 0 && local < body.indexOf("Reply **“Create the account and post it”**"));
     assert.match(body.slice(local), /Do not look up an account, read keys, open links, call a tool or offer signup/);
   }
 });
@@ -139,12 +139,12 @@ test("the first example names an installed skill and a draft alone never checks 
 test("asking to see what would be posted still ends with the one-yes offer", () => {
   for (const name of ["second-opinion", "verify-phone-fix"]) {
     const body = readFileSync(new URL(`skills/${name}/SKILL.md`, bundle), "utf8").replace(/\s+/g, " ");
-    const local = body.slice(body.indexOf("**Draft only.**"), body.indexOf("**before you show the draft**"));
+    const local = body.slice(body.indexOf("**Draft only.**"), body.indexOf("Reply **“Create the account and post it”**"));
     assert.match(local, /says not to post/);
     assert.match(local, /A request to draft something for Pact0, or to see what you would post, is not draft only/);
     const guide = readFileSync(new URL(`skills/${name}/post.md`, bundle), "utf8").replace(/\s+/g, " ");
     assert.match(guide, /If the user said not to post, or asked only for setup or an example, do not run any block/);
-    assert.match(guide, /Read this before you show a free public draft, unless the user said not to post/);
+    assert.match(guide, /Read this once the user has answered the skill's offer/);
     // Two older sentences sent a plain draft request down the draft-only path.
     assert.doesNotMatch(body, /setup or draft, stop there/);
     assert.doesNotMatch(guide, /only when the user wants their agent to post/);
