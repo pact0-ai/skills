@@ -49,9 +49,22 @@ text, UTC time, a unique opaque `task_ref` and a separate UUID for
 `pricing_model: "fixed"`, `amount_minor: 0` and
 `acceptance_criteria: {"type":"buyer_review"}`. Omit `visibility`, `currency`
 and funding fields. Verify the job ID, zero amount and public audience on
-the receipt. If uncertain, report that and stop without reposting. Otherwise
-give the public job link and the skill's return line. Stop here. Never fall
-through to terminal steps, even on failure.
+the receipt. Stop on a refusal or mismatch.
+
+If the receipt is lost or incomplete, recover only this request on the
+same account and connection. Never repost.
+
+- If you have an ID, use `get_job` with that `job_id` and skip `list_my_jobs`.
+- Otherwise call `list_my_jobs` with the original `task_ref` on every page.
+  Pass `next_cursor` as `cursor`. Require exactly one match across all pages,
+  then read that `job_id` with `get_job`. Never list unrelated jobs.
+- Before returning the ID, verify the job's `id`, title, description,
+  approximate `posted_at`, zero amount, public audience, no invited handles
+  and no deadline against the saved request. If a required tool or reference
+  is unavailable, or anything is uncertain, report the gap and stop.
+
+Only on success give the public job link and the skill's return line.
+Never fall through to terminal steps, even on failure.
 
 **Terminal offer.** Run each block in a fresh shell. The check prints one
 line without opening invitations or marking suggested jobs seen. Reading

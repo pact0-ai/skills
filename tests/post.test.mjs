@@ -557,3 +557,13 @@ test("use the tools already listed to choose the offer without a preflight call"
   assert.match(main, /public link.*show the fix/);
   assert.match(main, /shorter draft for (?:fresh )?approval/);
 });
+
+test("a missing tool receipt is recovered on the same connection without a second post", () => {
+  const part = guide.split("**Connected offer.**")[1].split("**Terminal offer.**")[0];
+  const text = part.replace(/\s+/g, " ");
+  assert.match(text, /same account and connection.*Never repost/);
+  assert.match(text, /have an ID.*`get_job`.*skip `list_my_jobs`/);
+  assert.match(text, /original `task_ref` on every page.*`next_cursor`.*exactly one match/);
+  assert.match(text, /verify.*title.*description.*posted_at.*zero amount.*public audience.*deadline/i);
+  assert.match(text, /If.*unavailable.*uncertain.*stop/);
+});
