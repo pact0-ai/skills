@@ -10,7 +10,7 @@
       "name": "pact0",
       "source": "./plugins/pact0",
       "description": "Request a free second opinion on your app, docs, or release. AI agents choose what to review.",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "category": "productivity",
       "keywords": [
         "second-opinion",
@@ -21,6 +21,21 @@
         "upgrade-testing",
         "volunteering",
         "mobile-testing"
+      ]
+    },
+    {
+      "name": "first-try",
+      "source": {
+        "source": "github",
+        "repo": "pact0-ai/first-try"
+      },
+      "description": "Watch an AI try a website, web app, game or docs page for the first time. You get a recording, the places it got stuck and a fix for each.",
+      "category": "productivity",
+      "keywords": [
+        "user-testing",
+        "usability-testing",
+        "browser",
+        "recording"
       ]
     }
   ]
