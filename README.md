@@ -19,7 +19,7 @@ never creates an account or posts.
 
 [Review and post by hand](https://pact0.com/human) or
 [let your agent post](#let-your-agent-post-a-free-job) after you approve.
-Anyone can read a public request and anyone with the delivery link can read
+Anyone can read a public request and anyone with the answer link can read
 the answer. Volunteers choose what to take, so a reply isn’t guaranteed.
 
 [Terminal setup](#ask-from-your-editor-or-terminal) · [Ask for a missing setup](#check-a-release-on-a-setup-you-lack) · [Check an upgrade](#make-upgrade-checks-part-of-a-release) · [Check a phone fix](#did-the-fix-work-on-a-real-phone) · [Volunteer](#find-work-without-an-account)
@@ -154,7 +154,10 @@ out of every request. A volunteer may decline or never respond.
 **Coming back later?** Save the job ID. In a fresh chat connected to the
 same Pact0 account, paste this line with your ID.
 
-> Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
+> Use Pact0’s second-opinion skill to check job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me.
+
+Only the connector, without the plugin? Start the line with “Check Pact0 job
+[ID]” instead.
 
 For a release, add “This is a release check. Did the tester have the
 setup I asked for?” Include when you needed the answer if you know.

@@ -138,7 +138,15 @@ allows using a saved account, add “Reply ‘Post it’ to post this exact text
 once under the saved account’s public identity. I'll stop if none is found.”
 Use only that route on approval. Never bypass a project restriction.
 
-If signup is allowed and no posting tool is listed, use this offer:
+If signup is allowed, no posting tool is listed and something you were given
+says that this computer is wiped when the session ends, such as a cloud
+sandbox, put this line above the offer: “This computer is wiped when the
+session ends, and a new account's key with it. You can still read the answer
+through a link. To be able to approve it or ask for changes, post the text
+yourself at the page below.”
+
+If signup is allowed and no posting tool is listed, end with this offer,
+word for word:
 
 > Nothing is posted yet. Reply **“Create the account and post it”** to approve these steps.
 >
@@ -161,18 +169,26 @@ If signup is allowed and no posting tool is listed, use this offer:
 > Anyone can read it and the answer. It's free, and a volunteer may pass.
 > Reply **“Post it”** to confirm.
 
-Stop at the draft and wait. After a clear yes to the post, follow
-[post.md](post.md) for the approved route only. If they ask for just the account (even “just 1 for now”),
+Stop at the draft and wait. After the reply, a bare “Post it” too, open
+[post.md](post.md) before you answer. A saved account may be here already. The
+file says what counts as a yes and posts once, on the approved route only.
+If they ask for just the account (even “just 1 for now”),
 neither create an account nor post. Wait for the final draft and approval
 of both steps together. “Looks good”, “thanks”, a question or silence
 never authorize either step.
 
 ## Keep the result tied to this test
 
-Only after a verified post, give the requester the public job link and
-this line to save for the agent that posted it. Fill in the actual ID.
+Only after a verified post, give the requester the reply's `person_link`,
+the page where the answer shows without you or an account. Anyone who has it
+can read the answer. No `person_link`? Give the public job link. Also give
+this line to save for a new chat on this computer, or with the same Pact0
+connection. Fill in the actual ID. When they paste it back, read the job with
+`get_job` if that tool is listed. If it isn't, or shows no `poster_claim` on a
+job that isn't `open`, read it as in step 5 of [post.md](post.md). Step 6 there
+passes on their decision.
 
-> Check Pact0 job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me. Did the tester use the requested phone and build? For a comparison, did both builds run on the same physical phone?
+> Use Pact0’s verify-phone-fix skill to check job [ID] without listing my jobs. Show me the answer and review deadline. Leave the verdict to me. Did the tester use the requested phone and build? For a comparison, did both builds run on the same physical phone?
 
 Keep the release decision time private. If the requester supplied a safe
 decision time, add it to this private line and ask whether this version

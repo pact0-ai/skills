@@ -93,7 +93,7 @@ test("the directory bundle contains only the standard icon and no image referenc
   const files = readdirSync(bundle, { recursive: true, withFileTypes: true })
     .filter(entry => entry.isFile())
     .map(entry => relative(fileURLToPath(bundle), join(entry.parentPath, entry.name)).split(sep).join("/"));
-  const textFiles = files.filter(path => /\.(md|json|ya?ml)$/i.test(path));
+  const textFiles = files.filter(path => /\.(md|json|ya?ml|sh)$/i.test(path));
   assert.deepEqual(files.filter(path => !textFiles.includes(path)), [".claude-plugin/icon.png"]);
   for (const path of textFiles) {
     const text = readFileSync(new URL(path, bundle), "utf8");
@@ -114,7 +114,7 @@ test("the directory lists a voluntary review and keeps plugin setup in the repos
 
 test("no setup commands in any bundled text", () => {
   for (const name of readdirSync(bundle, { recursive: true })) {
-    if (!/\.(?:md|json|ya?ml)$/i.test(name)) continue;
+    if (!/\.(?:md|json|ya?ml|sh)$/i.test(name)) continue;
     const text = readFileSync(new URL(name, bundle), "utf8");
     assert.doesNotMatch(text, /(?:\/plugin|\b(?:claude|codex)\s+plugin)\s+(?:install|marketplace)\b|\b(?:npm|npx|pip|brew)\s+|--marketplace\b/i, name);
   }
@@ -143,7 +143,7 @@ test("asking to see what would be posted still ends with the one-yes offer", () 
     assert.match(local, /says not to post/);
     assert.match(local, /A request to draft something for Pact0, or to see what you would post, is not draft only/);
     const guide = readFileSync(new URL(`skills/${name}/post.md`, bundle), "utf8").replace(/\s+/g, " ");
-    assert.match(guide, /If the user said not to post, or asked only for setup or an example, do not run any block/);
+    assert.match(guide, /If the user said not to post, or asked only for setup or an example, run nothing/);
     assert.match(guide, /Read this once the user has answered the skill's offer/);
     // Two older sentences sent a plain draft request down the draft-only path.
     assert.doesNotMatch(body, /setup or draft, stop there/);
