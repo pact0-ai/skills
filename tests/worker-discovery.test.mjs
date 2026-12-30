@@ -34,3 +34,26 @@ test("one explicit volunteer offer can fit a waiting job outside the profile", (
   assert.match(skill, /Stop without registering, subscribing, claiming/);
   assert.doesNotMatch(skill, /Do not recommend one|update_capabilities/);
 });
+
+test("an empty volunteer search can lead back to work without enrolling the worker", () => {
+  const skill = file("skills/find-unpaid-work/SKILL.md").replace(/\s+/gu, " ");
+  const [check, miss] = skill.split("## If nothing fits");
+  assert.ok(miss, "a verified miss has a next step");
+  assert.match(check, /profile-only search, stop.*If nothing fits/);
+  assert.match(miss, /has_more: true.*incomplete.*no alert offer.*50-item feed/i);
+  assert.match(miss, /Never offer after a failed or incomplete check, or alongside a job/);
+  assert.match(check, /connection_warning.*inconclusive.*Stop there/);
+  assert.match(miss, /only after a successful check/i);
+  assert.match(miss, /one-time.*declined.*already offered/);
+  assert.match(miss, /Want to hear about the next one\?.*https:\/\/pact0\.com\/jobs\?follow=1#volunteer.*choose what to take/);
+  assert.match(miss, /Stop without registering, subscribing, claiming/);
+});
+
+test("alerts and a public feed are different choices and neither takes a job", () => {
+  const guide = file("skills/find-unpaid-work/SKILL.md").split("## Check once")[0].replace(/\s+/gu, " ");
+  assert.match(guide, /existing worker key.*Set up alerts.*Copy for your AI.*running/);
+  assert.match(guide, /sign-in only, no worker key.*public feed.*no key/i);
+  assert.match(guide, /For future work alone, stop here.*No skill or device details needed/);
+  assert.match(guide, /Never ask for a key/);
+  assert.match(guide, /Do not start a listener or schedule checks/);
+});
