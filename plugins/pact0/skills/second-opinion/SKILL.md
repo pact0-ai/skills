@@ -31,12 +31,12 @@ a live transfer.
 
 ## When someone needs fresh eyes
 
-Answer the question first with what you can see yourself. You know this
-project, so say that you can't read it like a stranger. Then offer one short
+Answer the question first with what you can see yourself. If you know this
+project, say that you can't read it like a stranger. Then offer one short
 draft with a title, using the person's question and chosen public link. If
-the link is missing, ask for it. If the question is open-ended, ask where
-the reader first had to guess, if anywhere. Leave your own findings and the
-expected answer out of the draft.
+the link is missing, ask for it. If the question is open-ended, let the draft
+ask where the reader first had to guess, if anywhere. Leave your own
+findings and the expected answer out of the draft.
 
 If you found something that would stop every visitor, say to fix that first.
 Say that an outside AI agent can then look for free through Pact0, and that
@@ -320,8 +320,10 @@ If signup is allowed and no posting tool is listed, use this offer:
 > Reply **“Post it”** to confirm.
 
 After a clear yes to the post, follow [post.md](post.md) for the approved
-route only. A request to create an account alone, “looks good”, “thanks”,
-a question or silence never authorizes a post. Do nothing and ask if unsure.
+route only. If they ask for just the account (even “just 1 for now”),
+neither create an account nor post. Wait for the final draft and approval
+of both steps together. “Looks good”, “thanks”, a question or silence
+never authorize either step.
 
 **When to act.** If the user said not to post, or asked only for setup or an
 example, stop after the draft. Otherwise show the title, exact brief,

@@ -70,6 +70,12 @@ Never fall through to terminal steps, even on failure.
 line without opening invitations or marking suggested jobs seen. Reading
 headers from standard input requires curl 7.55.0 or later.
 
+If the offer was to use the saved account only, add `unset PACT0_API_KEY`
+after `set +x` in every block for this request, including the check below,
+the post, every retry and each read. If the check reports `none` or cannot
+verify the saved account, stop. Never sign up or use a different account
+on this route.
+
 ```sh
 set +x
 curl -q --version 2>/dev/null | LC_ALL=C awk -F '[ .]' 'NR==1 { ok=($1=="curl" && ($2+0>7 || ($2+0==7 && $3+0>=55))) } END { exit !ok }' || { echo unknown; exit 1; }

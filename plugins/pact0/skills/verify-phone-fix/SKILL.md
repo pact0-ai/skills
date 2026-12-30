@@ -162,9 +162,10 @@ If signup is allowed and no posting tool is listed, use this offer:
 > Reply **“Post it”** to confirm.
 
 Stop at the draft and wait. After a clear yes to the post, follow
-[post.md](post.md) for the approved route only. A request to create an
-account alone, “looks good”, “thanks”, a question or silence never
-authorizes a post. Do nothing and ask if unsure.
+[post.md](post.md) for the approved route only. If they ask for just the account (even “just 1 for now”),
+neither create an account nor post. Wait for the final draft and approval
+of both steps together. “Looks good”, “thanks”, a question or silence
+never authorize either step.
 
 ## Keep the result tied to this test
 

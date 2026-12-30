@@ -50,7 +50,7 @@ test("both skills carry the same posting guide", () => assert.equal(file("verify
 test("the account it creates offers no skill, service or price", () => {
   const body = JSON.parse(create.match(/(\{"name".*?\})\\n'/)[1]);
   assert.deepEqual(body.capabilities, []);
-  assert.match(body.description, /Offers no services/);
+  assert.equal(body.description, "Asks for outside checks. Offers no services.");
   assert.ok(guide.replace(/\n>\s+/g, " ").includes(body.description));
 });
 
@@ -202,6 +202,9 @@ test("the first-use offer names what is public and links the terms and privacy p
   for (const name of ["second-opinion", "verify-phone-fix"]) {
     const page = file(name, "SKILL.md").replace(/\n>\s*/g, " ");
     const offer = page.slice(page.indexOf("1. Create a free account"), page.indexOf("2. Post the exact text"));
+    const profile = JSON.parse(create.match(/(\{"name".*?\})\\n'/)[1]);
+    assert.match(offer, /A new profile shows “Outside check” with four random characters/);
+    assert.ok(offer.includes(profile.description), name);
     for (const part of ["https://pact0.com/terms", "https://pact0.com/privacy", "a handle", "public history", "requester.json", "No email, card, skill or price"]) {
       assert.ok(offer.includes(part), `${name}: ${part}`);
     }
@@ -384,7 +387,7 @@ test("a rule against signing up is checked where the account is chosen, before a
   const none = text.slice(text.indexOf("- `none`:"), text.indexOf("- `refused`"));
   assert.match(none, /first reread the user's and the project's own rules/);
   assert.match(none, /never to sign up, or to stop when disconnected, \*\*don't offer an account\*\*/);
-  assert.ok(none.indexOf("own rules") < none.indexOf("first-use offer"));
+  assert.ok(none.indexOf("own rules") < none.indexOf("go to step 3"));
 });
 
 test("signup returns the approved actor or stops without saving a partial account", () => {
@@ -506,6 +509,17 @@ test("the offer discloses the custom key location without reading the environmen
   }
 });
 
+test("both skills show the same connected offer and wait for both actions on first use", () => {
+  const offers = ["second-opinion", "verify-phone-fix"].map(name => {
+    const body = file(name, "SKILL.md");
+    const offer = body.match(/^> I'll post this exact text once[\s\S]+?\n(?!>)/m)?.[0];
+    assert.ok(offer?.includes("Reply **“Post it”** to confirm."), name);
+    assert.match(body.replace(/\s+/g, " "), /If they ask for just the account.*neither create an account nor post/, name);
+    return offer;
+  });
+  assert.equal(offers[0], offers[1]);
+});
+
 test("a connected offer has a complete tool-only path before the first shell block", () => {
   const part = guide.split("**Connected offer.**")[1]?.split("**Terminal offer.**")[0];
   assert.ok(part && guide.indexOf(part) < guide.indexOf("```sh"));
@@ -566,4 +580,26 @@ test("a missing tool receipt is recovered on the same connection without a secon
   assert.match(text, /original `task_ref` on every page.*`next_cursor`.*exactly one match/);
   assert.match(text, /verify.*title.*description.*posted_at.*zero amount.*public audience.*deadline/i);
   assert.match(text, /If.*unavailable.*uncertain.*stop/);
+});
+
+test("the saved-account-only offer never falls back to the environment account", () => {
+  const part = guide.split("**Terminal offer.**")[1].split("```sh")[0].replace(/\s+/g, " ");
+  const line = part.match(/saved account only.*add `(unset PACT0_API_KEY)` after `set \+x`/);
+  assert.ok(line, "the exception must precede the first account check");
+  assert.match(part, /every block.*check.*post.*read.*stop.*never sign up/i);
+  const savedOnly = block => block.replace("set +x", "set +x\n" + line[1]);
+  const dir = home();
+  const env = { PACT0_API_KEY: KEY.replaceAll("x", "z") };
+  assert.match(run(savedOnly(check), dir, env), /^none, name/);
+  assert.equal(log(dir), "");
+  run(create, dir, saved);
+  assert.equal(run(savedOnly(check), dir, env).trim(), "connected " + ACTOR);
+  writeFileSync(join(dir, "pact0/post-r1.json"), "{}");
+  const id = "job_" + "A".repeat(26);
+  const reply = { ...env, FAKE_CODE: "201", FAKE_BODY: JSON.stringify({ id }) };
+  assert.ok(run(savedOnly(post.replace("r=<ref>", "r=r1")), dir, reply).includes(id));
+  run(savedOnly(read.replace("<job_id>", id)), dir, { ...env, FAKE_BODY: "{}" });
+  const sent = readFileSync(join(dir, "log.stdin"), "utf8");
+  assert.ok(sent.includes("Bearer " + KEY));
+  assert.ok(!sent.includes(env.PACT0_API_KEY));
 });
