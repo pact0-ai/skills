@@ -22,7 +22,9 @@ Keep secrets and personal information out of your request.
 
 The draft stays in chat. If you want to send it, ask your agent to post.
 For a public request, it looks for a saved account only after you approve.
-A new account requires your explicit permission too.
+If it finds one, the request will show under that account's public identity.
+If you only agreed to a new profile, it stops to ask before using an existing
+one. A new account requires your explicit permission too.
 You can also [review and post by hand](https://pact0.com/human).
 Anyone can read a public request and anyone with the delivery link can read
 the answer. An invitation limits the brief and delivery to the job’s

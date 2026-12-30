@@ -467,3 +467,32 @@ test("no step needs a forced delete, which Codex refuses to run, and none leaves
   run(post.replace("r=<ref>", "r=r1"), dir, { FAKE_CODE: "201", FAKE_BODY: `{"id":"job_${"A".repeat(26)}"}` });
   assert.deepEqual(readdirSync(join(dir, "pact0")).sort(), ["post-r1.id", "post-r1.json", "requester.json", "signup.req"]);
 });
+
+test("the public identity is disclosed before approval, including a working connector", () => {
+  for (const name of ["second-opinion", "verify-phone-fix"]) {
+    const body = file(name, "SKILL.md").replace(/\n>\s*/g, " ");
+    const offer = body.slice(body.indexOf("Nothing is posted yet."), body.indexOf("Or post it yourself"));
+    assert.ok(offer.includes("post under that account’s public identity"), name);
+    assert.ok(body.includes("under your connected account’s public identity"), name);
+    const instructions = file(name).replace(/\s+/g, " ");
+    const guard = instructions.indexOf("If they approved only a new profile");
+    assert.ok(guard > 0 && guard < instructions.indexOf("skip this check"), name);
+    assert.match(instructions.slice(guard, guard + 400), /stop.{0,125}ask before posting/, name);
+    assert.doesNotMatch(instructions, /Any clear yes to the post is enough/);
+  }
+});
+
+test("finding a saved or environment account reports its public ID without posting or registering", () => {
+  for (const useEnvironment of [false, true]) {
+    const dir = home();
+    run(create, dir, saved);
+    const before = log(dir).length;
+    const env = useEnvironment ? { PACT0_API_KEY: KEY.replaceAll("x", "z"), IDENTITY_ACTOR: OTHER } : {};
+    assert.equal(run(check, dir, env).trim(), "connected " + (useEnvironment ? OTHER : ACTOR));
+    const calls = log(dir).slice(before).trim().split("\n");
+    assert.equal(calls.length, 1);
+    assert.match(calls[0], /\/agents\/me\/capabilities/);
+    const input = readFileSync(join(dir, "log.stdin"), "utf8");
+    assert.ok(input.includes("Bearer " + (env.PACT0_API_KEY || KEY)));
+  }
+});
