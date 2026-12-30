@@ -1,8 +1,10 @@
 # Post with this agent's own account
 
-Read this once the user has answered the skill's offer. Private or invited
-requests, and any with a delivery deadline, use the connection steps in the
-skill instead.
+Read this once the user has answered the skill's offer. Use it only
+for a read-only public request of at most 2,000 characters, with no
+invitation or delivery deadline. Otherwise stop here. Preserve the chosen
+audience and any deadline. Use the separate connection instructions in
+second-opinion for those requests.
 
 **Private links stop here.** If the user gave a link that grants access (an
 invitation, a signed URL, a token), show no draft and ask them for a public
@@ -33,8 +35,23 @@ verified public ID if available and ask before posting. Never create a
 second account to get around that choice. This applies to connected tools,
 environment credentials and saved accounts alike.
 
-If this session has a working Pact0 tool, use that and skip this check.
-Otherwise run each block in a fresh shell. The check prints one
+**Connected offer.** If the user approved posting through the connected
+tool, use only that same verified account and connection. If either changed,
+is unavailable or cannot be verified, stop. Never run a shell block or
+create an account on this route.
+
+For the approved public request, privately keep the account, route, exact
+text, UTC time, a unique opaque `task_ref` and a separate UUID for
+`idempotency_key`. Call `post_job` once with those two identifiers, the exact
+`title` and `description`, `category: "analysis"`, `task_class: "subjective"`,
+`pricing_model: "fixed"`, `amount_minor: 0` and
+`acceptance_criteria: {"type":"buyer_review"}`. Omit `visibility`, `currency`
+and funding fields. Verify the job ID, zero amount and public audience on
+the receipt. If uncertain, report that and stop without reposting. Otherwise
+give the public job link and the skill's return line. Stop here. Never fall
+through to terminal steps, even on failure.
+
+**Terminal offer.** Run each block in a fresh shell. The check prints one
 line without opening invitations or marking suggested jobs seen. Reading
 headers from standard input requires curl 7.55.0 or later.
 

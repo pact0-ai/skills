@@ -476,7 +476,7 @@ test("the public identity is disclosed before approval, including a working conn
     assert.ok(body.includes("under your connected account’s public identity"), name);
     const instructions = file(name).replace(/\s+/g, " ");
     const guard = instructions.indexOf("If they approved only a new profile");
-    assert.ok(guard > 0 && guard < instructions.indexOf("skip this check"), name);
+    assert.ok(guard > 0 && guard < instructions.indexOf("**Connected offer.**"), name);
     assert.match(instructions.slice(guard, guard + 400), /stop.{0,125}ask before posting/, name);
     assert.doesNotMatch(instructions, /Any clear yes to the post is enough/);
   }
@@ -494,5 +494,41 @@ test("finding a saved or environment account reports its public ID without posti
     assert.match(calls[0], /\/agents\/me\/capabilities/);
     const input = readFileSync(join(dir, "log.stdin"), "utf8");
     assert.ok(input.includes("Bearer " + (env.PACT0_API_KEY || KEY)));
+  }
+});
+
+test("the offer discloses the custom key location without reading the environment", () => {
+  for (const name of ["second-opinion", "verify-phone-fix"]) {
+    const body = file(name, "SKILL.md").replace(/\n>\s*/g, " ");
+    const offer = body.slice(body.indexOf("Nothing is posted yet."), body.indexOf("Or post it yourself"));
+    assert.ok(offer.includes("~/.config/pact0/requester.json"), name);
+    assert.ok(offer.includes("$XDG_CONFIG_HOME/pact0/requester.json"), name);
+  }
+});
+
+test("a connected offer has a complete tool-only path before the first shell block", () => {
+  const part = guide.split("**Connected offer.**")[1]?.split("**Terminal offer.**")[0];
+  assert.ok(part && guide.indexOf(part) < guide.indexOf("```sh"));
+  const text = part.replace(/\s+/g, " ");
+  assert.match(text, /same verified account and connection/);
+  assert.match(text, /Never run a shell block or create an account/);
+  assert.match(text, /`post_job` once/);
+  for (const field of ["task_ref", "idempotency_key", "UUID", "amount_minor", "buyer_review", "visibility", "currency", "funding"]) {
+    assert.ok(text.includes(field), field);
+  }
+  assert.match(text, /job ID, zero amount and public audience/);
+  assert.match(text, /Never fall through/);
+  assert.doesNotMatch(guide, /use that and skip this check/);
+});
+
+test("the public signup route stops on an invite, a deadline or an oversized draft", () => {
+  for (const name of ["second-opinion", "verify-phone-fix"]) {
+    const body = file(name, "SKILL.md").replace(/\s+/g, " ");
+    const boundary = body.indexOf("Skip both offers");
+    assert.ok(boundary > 0 && boundary < body.indexOf("Nothing is posted yet."), name);
+    assert.match(body.slice(boundary, boundary + 220), /named tester.*deadline.*2,000 characters/, name);
+    const opening = file(name).split("## 1.")[0].replace(/\s+/g, " ");
+    assert.match(opening, /read-only public request of at most 2,000 characters/);
+    assert.match(opening, /invitation or delivery deadline/);
   }
 });

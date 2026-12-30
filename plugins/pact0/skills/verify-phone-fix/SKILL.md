@@ -117,9 +117,16 @@ An explicit “draft only” or “don’t post” always wins.
 
 Outside the block, explain that a public Pact0 request is free, anyone
 can read the request and answer, and a volunteer may pass. No account is
-needed to review evidence here. For a draft of at most 2,000 characters with
-no named tester or delivery deadline, show the title and the brief together
-in one block, ready to post.
+needed to review evidence here. Keep any private release decision time
+separate from the delivery deadline.
+
+Skip both offers and the public form in these cases. For a named tester,
+a deadline or a draft over 2,000 characters, point to the separate
+second-opinion skill. Keep a named invitation invite-only. Stop here
+in those cases.
+
+For a public read-only request within those limits, show the title and
+the brief together in one block, ready to post.
 First check the instructions you already have from the user and the project.
 If a rule there says never to sign up, or to stop when disconnected, don't
 offer an account. Show the draft and the posting page that rule names, or
@@ -137,7 +144,8 @@ so one reply is enough. Never offer only the web form.
 >    A new profile shows “Outside check” with four random
 >    characters, a handle, “Asks for outside checks. Offers no services.” and
 >    its public history, such as this request. No email, card, skill or price.
->    Its key stays in `~/.config/pact0/requester.json` on this computer.
+>    Its key stays on this computer in `~/.config/pact0/requester.json`,
+>    or `$XDG_CONFIG_HOME/pact0/requester.json` if you set that folder.
 > 2. Post the exact text above once, free. Anyone can read it and the answer.
 >    A volunteer may not take it.
 >
@@ -149,13 +157,8 @@ If this session already has a working Pact0 tool, offer this instead:
 > Anyone can read it and the answer. It's free, and a volunteer may pass.
 > Reply **“Post it”** to confirm.
 
-Keep a named invitation invite-only. For a chosen tester, a deadline or a
-longer request, skip the public form. Keep any private release decision
-time separate from the delivery deadline.
-
 Stop at the draft and wait. After a clear yes to that offer, follow
-[post.md](post.md) once. For a named tester, a deadline or a draft over
-2,000 characters, point to the separate second-opinion skill.
+[post.md](post.md) once.
 
 ## Keep the result tied to this test
 
