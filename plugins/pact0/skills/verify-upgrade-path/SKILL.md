@@ -72,7 +72,13 @@ may pass. For a named tester keep it invite-only. If a tester was named,
 a deadline was requested or the text exceeds 2,000 characters, never use
 the public form. Keep any decision time private.
 
-For a new public draft with the Pact0 connector available, say:
+For a new public draft, offer one next step.
+- If the connector is present but signed out, point to Pact0 under
+  Connectors. Keep the draft and wait for sign-in before requesting
+  approval.
+- With no posting tool, offer the free form at https://pact0.com/human
+  only for an eligible read-only draft. Never post it from chat as well.
+- With a posting tool and no known sign-in issue, say:
 
 > Reply **“Post it”** to post this once on Pact0 using your connected
 > account's public identity. Claude may ask you to sign in.
@@ -81,6 +87,5 @@ Only after explicit approval, use the second-opinion skill to handle the
 exact approved draft, audience and any deadline. Never ask for approval
 twice for an unchanged draft on the same account. If the handoff is not
 available, say so. No posting after vague agreement or a change of identity.
-Without a connection, offer https://pact0.com/human only for a new eligible
-public draft. If a post might already exist, check the original receipt
-instead. Leave the verdict and release decision to the requester.
+If a post might already exist, check the original receipt instead of
+offering another route. Leave the verdict and release decision to the requester.

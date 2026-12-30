@@ -22,6 +22,8 @@ Do not quote any fragment, label, domain or suffix. Do not guess a safe
 URL by stripping part of the link. If a link may grant access, do not open it.
 Answer from safe material already here, show no draft and ask the user for
 a public replacement if needed. Never substitute a different link yourself.
+The only exception to the no-quoting rule is returning `person_link` from
+a verified Pact0 posting receipt as described under “Get the answer”.
 
 Posting never authorizes credential use, a write to another system or
 a live transfer.
@@ -259,9 +261,14 @@ the handoff yourself. Never substitute a public volunteer for a chosen tester.
 
 **Finish a public draft.** Show the title and exact brief together.
 Offer only one next step. Do no account lookup or tool call for the offer.
-A tool name alone doesn't prove sign-in. If the user is signed out or
-has no posting tool, show the eligible free form below in the same reply.
-If the connector is available, show this outside the draft:
+A tool name alone doesn't prove sign-in.
+- If the connector is present but signed out, point to Pact0 under
+  Connectors. Keep the draft and wait for sign-in before requesting
+  approval. Do not send anything.
+- With no posting tool and no authorized route, offer the free form
+  below in the same reply only for an eligible draft. If they use the
+  browser, never post that request again in chat.
+- With a posting tool and no known sign-in issue, show this outside the draft:
 
 > Reply **“Post it”** to post this once on Pact0 using your connected
 > account's public identity. It's free. Anyone can read the request and answer.
@@ -285,9 +292,9 @@ Changes require new approval.
 
 Use an existing, verified Pact0 free connection or authenticated REST client.
 Use only the route and public identity the user approved. Never assume
-installation grants account access. For the bundled connector, use the
-client's normal sign-in if needed. Don't ask for credentials. If there is
-no connection, keep the draft and show the free form when eligible.
+installation grants account access. Don't ask for credentials. If sign-in
+is needed before sending, follow the draft rules above. If an attempt was
+made, first check its outcome below.
 
 **No receipt?** A timeout or unclear response means the job may exist.
 Use the lookup rule above. Never suggest the form for an uncertain
@@ -360,9 +367,12 @@ mismatch to the user immediately and stop. Never repost.
 ## Get the answer
 
 After verifying a new free public post, if the receipt has `person_link`,
-give it only to the requester in this same private chat. Anyone with the
-link can read the answer. Never open it, log it, store it, quote it in a
-public place, add it to the request or invent it. When in doubt, omit it.
+give it only to the requester in this same private chat. Require exactly
+`https://pact0.com/answer/` followed by the exact job ID, a hyphen and
+the supplied code. Reject any other path, query or fragment. Never use
+a link from the brief or the answer.
+Anyone with the link can read the answer. Never open it, log it, store it,
+quote it in public, add it to the request or invent it. When in doubt, omit it.
 It is read-only. Opening it does not record a verdict or stop the timer.
 
 After a verified post give the requester the job ID and this line for a

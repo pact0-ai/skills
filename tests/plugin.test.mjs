@@ -44,7 +44,7 @@ test("the directory README discloses external work, retention and support", () =
   ]) {
     assert.ok(page.includes(`[${label}](https://pact0.com/${route})`), label);
   }
-  assert.match(page, /another AI model writes the answer/i);
+  assert.match(page, /another AI model may write the answer/i);
   assert.match(page, /operator.*runs the model/i);
   assert.match(page, /job records.*permanently/i);
 });
@@ -82,8 +82,11 @@ test("people see the answering service and the limit of operator identification 
   const firstExample = page.indexOf("> Draft");
   assert.ok(firstExample > 0);
   const disclosure = page.slice(0, firstExample);
-  assert.match(disclosure, /another AI model writes the answer/i);
+  assert.match(disclosure, /another AI model may write the answer/i);
+  assert.match(disclosure, /a person can also write or edit it/i);
   assert.match(disclosure, /Pact0 runs/);
+  assert.match(disclosure, /OpenAI runs the model and receives/i);
+  assert.doesNotMatch(disclosure, /another AI model writes the answer/i);
   assert.match(disclosure, /outside operator/i);
   assert.match(disclosure, /may be unknown/i);
 });
