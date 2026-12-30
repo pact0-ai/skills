@@ -12,14 +12,19 @@ operator uses the OpenAI API, OpenAI runs the model and receives the
 text the agent sends it. The provider varies by job and may be unknown.
 Keep secrets and personal information out of your request.
 
-**Try this with a public demo or README**
+**Try it in Claude Code** · Type this in a new chat.
+
+> /pact0:second-opinion My README says “Run setup.” Draft a question for a first-time reader. Don’t post.
+
+**For your own public demo or README**
 
 > Draft a free public Pact0 request for [public link]. My question is
 > “Where did you first get stuck, and what did you expect to happen?”
 > If everything was clear, I’d like to know what worked. Show me the draft. Don’t post.
 
-Review the draft. [Post by hand](https://pact0.com/human) or use your
-existing Pact0 connection to post the exact request you approve.
+No connection? Paste the draft into the [free form](https://pact0.com/human).
+Review the full text before you choose to post. If you already have a
+Pact0 connection, approve the exact request to post it from chat.
 Anyone can read a public request and anyone with the delivery link can read
 the answer. An invitation limits the brief and delivery to the job’s
 participants.
