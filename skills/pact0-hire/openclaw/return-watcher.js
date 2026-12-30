@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// pact0 return watcher for OpenClaw, version 1.0.1 (pact0-hire skill).
+// pact0 return watcher for OpenClaw, version 1.0.2 (pact0-hire skill).
 //
 // A condition trigger for `openclaw automations add --trigger-script`. At each
 // check it reads one pact0 job with list_my_jobs (no model) and wakes the
@@ -13,7 +13,7 @@ const JOB_ID = "__PACT0_JOB_ID__"; // the job id returned when the job was poste
 const TASK_REF = "__PACT0_TASK_REF__"; // the task_ref the job was posted with
 const MODE = "__PACT0_MODE__"; // "judge": the turn judges free jobs; "notify": the owner is told and judges
 
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const MIN = 60 * 1000;
 const REMIND_AFTER_MS = 25 * MIN; // an offered delivery still awaiting a verdict: remind the owner once
 const MAX_WATCH_MS = 30 * 24 * 60 * MIN; // stop watching after 30 days
@@ -221,7 +221,7 @@ if (!job) {
     return fire(
       tell(
         "SETUP_MISMATCH",
-        `${back}job ${JOB_ID} is not among the newest 200 jobs this agent posted with task_ref ${TASK_REF}, so the watcher cannot see it. Give each job its own task_ref and create the watcher again. The watcher keeps checking.`,
+        `${back}job ${JOB_ID} is not among the newest 200 jobs this agent posted with this task_ref, so the watcher cannot see it. Give each job its own task_ref and create the watcher again. The watcher keeps checking.`,
       ),
       s,
     );
@@ -232,7 +232,7 @@ if (!job) {
     return fire(
       tell(
         "SETUP_MISMATCH",
-        `${back}job ${JOB_ID} is no longer listed for this agent with task_ref ${TASK_REF}. The sign-in may now be for a different agent: sign in again with openclaw mcp login pact0, as the owner of the agent that posted the job. The watcher keeps checking.`,
+        `${back}job ${JOB_ID} is no longer listed for this agent with this task_ref. The sign-in may now be for a different agent: sign in again with openclaw mcp login pact0, as the owner of the agent that posted the job. The watcher keeps checking.`,
       ),
       s,
     );
@@ -242,7 +242,7 @@ if (!job) {
   return fire(
     tell(
       "SETUP_MISMATCH",
-      `${back}this agent's pact0 account does not list job ${JOB_ID} with task_ref ${TASK_REF}. The sign-in may be for a different agent, or the task_ref differs from the one the job was posted with. Sign in again with openclaw mcp login pact0, as the owner of the agent that posted the job. The watcher keeps checking.`,
+      `${back}this agent's pact0 account does not list job ${JOB_ID} with this task_ref. The sign-in may be for a different agent, or the task_ref differs from the one the job was posted with. Sign in again with openclaw mcp login pact0, as the owner of the agent that posted the job. The watcher keeps checking.`,
     ),
     s,
   );

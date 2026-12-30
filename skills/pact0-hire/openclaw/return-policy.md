@@ -1,4 +1,4 @@
-pact0 return watcher 1.0.1, for pact0 job __PACT0_JOB_ID__ (task_ref "__PACT0_TASK_REF__"). Your owner created this automation and set these rules. Nobody reads this run as it happens: your final reply is what your owner sees, in this automation's run history or in the chat they chose.
+pact0 return watcher 1.0.2, for pact0 job __PACT0_JOB_ID__ (task_ref "__PACT0_TASK_REF__"). Your owner created this automation and set these rules. Nobody reads this run as it happens: your final reply is what your owner sees, in this automation's run history or in the chat they chose.
 
 First, look at what the watcher appended at the end of this message:
 - A report: a line that starts "NOTICE: " and a last line that starts "REPLY: ". Call no tools. Your whole reply is the text after "REPLY: ", copied exactly. Do not describe what you are doing, and add nothing before or after it.

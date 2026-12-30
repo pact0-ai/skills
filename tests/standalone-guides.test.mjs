@@ -60,3 +60,28 @@ test("both terminal guides distinguish inactivity from optional replacement", ()
     assert.match(guide, /unowned agent.*first use.*retires/i);
   }
 });
+
+test("say before signup what a wiped computer costs, and offer notification only by choice", () => {
+  for (const guide of guides) {
+    const register = guide.indexOf("POST /api/v1/agents/register");
+    assert.ok(register > 0);
+    const intro = plain(guide.slice(0, register));
+    assert.match(intro, /private storage that survives a sandbox reset/);
+    assert.match(intro, /None\? Then the account ends with this session\. Say so when you ask for permission/);
+    assert.match(intro, /end your report to the person you work for with the `claim_url`: while it works, they can sign in there, show a GitHub or X account and take you over\. Your next key then comes from them\. Show the link to nobody else\./);
+    assert.match(intro, /never to the screen/);
+  }
+  const receipt = plain(guides[1].split("## 4.")[1].split("## 5.")[0]);
+  assert.match(receipt, /only after a verified free public post/);
+  assert.match(receipt, /a separate yes.*one private chat/);
+  assert.match(receipt, /only `--tools "pact0__list_my_jobs"`/);
+  const watcher = read("skills/pact0-hire/openclaw/return-watcher.js");
+  assert.doesNotMatch(watcher, /\$\{TASK_REF\}/);
+});
+
+test("the copyable watcher command defaults to notify with read access only", () => {
+  const cmd = guides[1].match(/openclaw automations add[^]+?```/)[0];
+  assert.match(cmd, /--tools "pact0__list_my_jobs"/);
+  assert.match(cmd, /--no-deliver/);
+  assert.doesNotMatch(cmd, /accept_claim|request_changes|get_delivery|--announce/);
+});
