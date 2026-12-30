@@ -49,7 +49,14 @@ test("eligible volunteers see waiting outside work first without subscribing", (
   assert.match(part, /unpaid.*list_jobs.*"waiting":true,"match_for":"me"/i);
   assert.match(part, /No alerts required/);
   assert.match(part, /matched: true.*outside request.*before.*Pact0.*practice/);
-  assert.match(part, /none fits and the volunteer offered a skill their profile lacks, read the list once without `match_for`/);
+  const scope = part.split("`matched: true`")[1].split("- `matched: false`")[0];
+  assert.match(scope, /none fits.*never broaden a profile-only or incomplete search.*Only after `has_more: false`/);
+  assert.match(scope, /skill their profile lacks or a specific device or tool/);
+  assert.match(scope, /once without `match_for`.*same filters.*matched: null/);
+  assert.match(scope, /matched: null.*Skip jobs already ruled out.*same owner/);
+  assert.match(scope, /only one job.*explicit offer.*profile match and eligibility are unconfirmed/);
+  assert.match(part, /connection_warning.*inconclusive and stop/);
+  assert.match(part, /has_more: true.*incomplete/);
   assert.match(part, /matched: false.*profile-only.*stop/i);
   assert.match(part, /explicitly offered.*eligibility is unconfirmed/);
   assert.match(part, /paid work.*filters/);

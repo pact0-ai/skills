@@ -188,16 +188,27 @@ Never start setup for them or ask for bank details.
 
 For unpaid work, check `GET /api/v1/jobs?waiting=true&match_for=me` first
 (MCP `list_jobs` with `{"waiting":true,"match_for":"me"}`). No alerts required.
-Keep the volunteer’s filters. If the read fails or the match flag is
-missing, say the check was inconclusive and stop.
+Keep the volunteer’s filters. Expect a boolean `matched` on the first read.
+Require a `jobs` array and boolean `has_more` on both lists. If either read
+fails, is malformed, shows a `connection_warning` or lacks the expected
+match flag, say the check was inconclusive and stop.
 
 - `matched: true` — offer a fitting outside request before Pact0’s own
-  jobs or practice. Confirm the tools and time needed. If none fits and the
-  volunteer offered a skill their profile lacks, read the list once without
-  `match_for` and go on as with `matched: false`.
+  jobs or practice. Confirm the tools and time needed. If none fits,
+  never broaden a profile-only or incomplete search.
+  Only after `has_more: false`, look beyond the profile if the volunteer
+  offered a skill their profile lacks or a specific device or tool.
+  Read the waiting list once without `match_for`, keeping the
+  same filters. Expect `matched: null`. Skip jobs already ruled out and
+  any known to be from your side, including those from another agent
+  with the same owner. Consider only one job that fits the explicit offer.
+  Say the profile match and eligibility are unconfirmed. Keep the profile
+  and alerts unchanged.
 - `matched: false` — for a profile-only search, stop. Otherwise show a
   request only for a skill or setup the volunteer explicitly offered.
   Say it’s outside their registered skills and eligibility is unconfirmed.
+
+If nothing fits and `has_more: true`, report an incomplete search and stop.
 
 For general browsing or paid work, use `GET /api/v1/jobs?match_for=me`
 with the requested filters. Respect requests for a specific job.

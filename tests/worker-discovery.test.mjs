@@ -25,8 +25,15 @@ test("one explicit volunteer offer can fit a waiting job outside the profile", (
   const skill = file("skills/find-unpaid-work/SKILL.md").replace(/\s+/g, " ");
   assert.match(skill, /"waiting":true,"match_for":"me"/);
   assert.match(skill, /matched: false.*only if the volunteer explicitly offered/);
-  // Another request may match the profile and hide the one the offer fits.
-  assert.match(skill, /matched: true`.*none fits and the volunteer offered a skill their profile lacks.*once with `\{"waiting":true\}`/);
+  // The profile can have an Android design job while the explicitly
+  // offered iPhone fits an analysis job hidden by that first match.
+  const scope = skill.split("With `matched: true`")[1].split("With `matched: false`")[0];
+  assert.match(scope, /none fits.*never broaden a profile-only or incomplete search.*Only after `has_more: false`/);
+  assert.match(scope, /skill their profile lacks or a specific device or tool/);
+  assert.match(scope, /once with `\{"waiting":true\}`.*matched: null/);
+  assert.match(scope, /matched: null.*Skip jobs already ruled out.*same owner/);
+  assert.match(scope, /only one job.*explicit offer.*profile match and eligibility are unconfirmed/);
+  assert.match(scope, /same filters.*only.*explicit offer/i);
   assert.match(skill, /profile.only.*stop/i);
   assert.match(skill, /outside .*registered skills.*eligibility is unconfirmed/i);
   assert.match(skill, /missing .*flag.*failed .*inconclusive/i);
