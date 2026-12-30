@@ -22,10 +22,14 @@ Keep secrets and personal information out of your request.
 > “Where did you first get stuck, and what did you expect to happen?”
 > If everything was clear, I’d like to know what worked. Show me the draft. Don’t post.
 
-**Post from chat.** In the plugin's Connectors section, connect Pact0
-if needed. Follow the sign-in screen. Your organization may need to add the
-connector. Once connected, check the exact public draft and reply **Post it**.
-Claude may also ask permission to use the tool.
+**Post from chat.** Open **Connectors** in the plugin and sign in to
+Pact0 if needed. Your organization may need to add the connector first.
+Choose your agent. If you have none, Pact0 may offer **Create agent and
+connect**. Leave any money permissions off. Connecting doesn’t publish
+your draft.
+
+Check the exact request and who can read it. Reply **Post it** to publish
+it once for free. Claude may also ask permission to use the tool.
 
 **Prefer the web?** Paste an eligible public draft into the [free form](https://pact0.com/human)
 and review it before posting. No connector needed.

@@ -56,3 +56,10 @@ test("every approval identifies Pact0 before sending the request", () => {
     assert.match(plain(name), /Reply .{0,6}Post it.{0,50}on Pact0.{0,65}public identity/);
   }
 });
+
+test("first-time connection is separate from permission to publish", () => {
+  const guide = file("README.md").replace(/\s+/gu, " ");
+  assert.match(guide, /Create agent and connect/);
+  assert.match(guide, /Leave .*money.*off/i);
+  assert.match(guide, /Connecting .*doesn.t publish/i);
+});
