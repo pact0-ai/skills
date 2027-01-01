@@ -31,16 +31,32 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
       : null;
   }
   if (!bound()) return null;
-  // db is the owner's private database, outside the project. Keep the Stop
-  // control available even if the worker has lost its key.
-  const inbox = workerInbox({ db, workerId, project, session: bound, now });
-  if (!inbox.privateHere()) return Object.freeze({ stop: inbox.stop });
+  // Keep the privacy boundary independent of the optional local database.
+  // Never create a temporary preference if durable storage fails.
+  const privateHere = () => bound()?.auth === "worker_key";
+  let inbox;
+  function preferences() {
+    return (inbox ??= workerInbox({ db, workerId, project, session: bound, now }));
+  }
+  function stop() {
+    if (!bound()) return false;
+    try {
+      return preferences().stop();
+    } catch {
+      return false; // The owner must not be told a stop was saved.
+    }
+  }
+  if (!privateHere()) return Object.freeze({ stop });
   let started = false;
 
   async function onChatStart(render) {
-    if (started || !inbox.privateHere() || typeof render !== "function") return off;
+    if (started || !privateHere() || typeof render !== "function") return off;
     started = true;
-    return inbox.check({ signal, getKey, request, render });
+    try {
+      return await preferences().check({ signal, getKey, request, render });
+    } catch {
+      return privateHere() ? { state: "unavailable" } : off;
+    }
   }
 
   // This is a gate around the host's EXISTING authorized operation, never
@@ -55,7 +71,7 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
       typeof dispatch !== "function" ||
       typeof present !== "function" ||
       (operation === "submit_evidence" && !claim(claimId)) ||
-      !inbox.privateHere()
+      !privateHere()
     )
       return off;
     started = true;
@@ -66,9 +82,9 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
     try {
       key = await getKey(workerId);
     } catch {
-      return inbox.privateHere() ? { state: "reconnect" } : off;
+      return privateHere() ? { state: "reconnect" } : off;
     }
-    if (!inbox.privateHere()) return off;
+    if (!privateHere()) return off;
     if (typeof key !== "string" || !/^[\x21-\x7e]+$/.test(key)) return { state: "reconnect" };
     let reply;
     try {
@@ -76,7 +92,7 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
     } catch {
       return uncertain;
     }
-    if (!inbox.privateHere()) return uncertain;
+    if (!privateHere()) return uncertain;
     const data =
       transport === "rest"
         ? reply?.success === true && reply.data
@@ -98,7 +114,7 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
     } catch {
       return { state: "unshown" };
     }
-    if (!inbox.privateHere() || flags?.shown !== true) return { state: "unshown" };
+    if (!privateHere() || flags?.shown !== true) return { state: "unshown" };
     if (typeof showChoice !== "function") return { state: "shown", offered: false };
     const report = {
       operation,
@@ -114,12 +130,12 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
       jobQuestion: flags.jobQuestion,
     };
     try {
-      const offered = inbox.offer(report, data, showChoice);
+      const offered = preferences().offer(report, data, showChoice);
       return { state: "shown", offered };
     } catch {
       return { state: "shown", offered: false, choiceUnavailable: true };
     }
   }
 
-  return Object.freeze({ run, onChatStart, stop: inbox.stop });
+  return Object.freeze({ run, onChatStart, stop });
 }

@@ -89,7 +89,9 @@ if (worker?.run) {
 - Render alerts and buttons synchronously. Return true only after display.
   Call accept or decline later, only from the owner's actual private click.
   Confirm the action only on true. A local error leaves the choice unconfirmed.
-  Store no key or task text in the preference database.
+  Store no key or task text in the preference database. If Stop returns
+  false, suspend checks at the host and retry Stop in private when storage
+  works. A failed preference write must never be treated as consent.
 - `off` means no dispatch. `reconnect` means the key was unavailable and
   nothing was sent. With `unconfirmed`, check the original claim
   privately before doing anything else. `unshown` means a result could not

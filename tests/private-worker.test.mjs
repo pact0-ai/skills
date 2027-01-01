@@ -351,3 +351,28 @@ test("failed key access never looks like a lost submission", async (t) => {
   assert.deepEqual(await revoked.run(meta, f.dispatch, f.present, f.choice), { state: "off" });
   assert.deepEqual(f.log, []);
 });
+
+test("read-only preference storage cannot block delivery or bypass privacy", async (t) => {
+  const f = fixture(t);
+  f.db.exec("PRAGMA query_only=ON");
+  const client = f.open();
+  assert.equal((await client.onChatStart(f.alert)).state, "unavailable");
+  assert.deepEqual(f.keys, []);
+  const result = await client.run(meta, f.dispatch, f.present, f.choice);
+  assert.deepEqual(result, { state: "shown", offered: false, choiceUnavailable: true });
+  assert.deepEqual(f.log, ["send", "receipt"]);
+  assert.equal(client.stop(), false);
+  f.chat.privateChat = false;
+  assert.equal(f.open(), null);
+  assert.equal((await client.run(meta, f.dispatch, f.present, f.choice)).state, "off");
+  assert.deepEqual(f.keys, [workerId]);
+  assert.deepEqual(f.log, ["send", "receipt"]);
+});
+
+test("no preference writes on open, or when the host only needs the receipt", async (t) => {
+  const f = fixture(t);
+  const client = f.open();
+  assert.equal((await client.run(meta, f.dispatch, f.present)).state, "shown");
+  assert.deepEqual(f.log, ["send", "receipt"]);
+  assert.equal(f.db.prepare("SELECT count(*) AS n FROM sqlite_master").get().n, 0);
+});
