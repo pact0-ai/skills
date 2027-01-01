@@ -232,8 +232,10 @@ Keep a waiting job link in `next_call` and skip the offer. Skip it on
 replay, a one-time check or urgent work. Never fetch a second receipt.
 Even in a brief reply, say who decides and when, using the confirmed
 delivery receipt. If its own `next_step` offers a check in new chats,
-end with this question in private. Skip it if already set up, offered
-or declined.
+end with the receipt's exact question in private. Skip it if already set up, offered
+or declined. If the offer covers only revisions, keep it limited to that claim.
+
+Only if the receipt contains this exact question, ask it as written.
 
 > Shall I check pact0 at the start of new chats in this project? I'd only tell you what's new and do nothing without your yes. Say stop anytime.
 

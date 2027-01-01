@@ -69,6 +69,8 @@ test("the optional check in new chats belongs only to a confirmed hand-in", () =
   assert.ok(part, "the worker guide must separate the offer from a job search");
   assert.match(part, /confirmed delivery receipt\. If its own `next_step` offers a check in new chats/);
   assert.match(part, /in private.*Skip it if already set up, offered or declined/);
+  assert.match(part, /If the offer covers only revisions, keep it limited to that claim/);
+  assert.match(part, /Only if the receipt contains this exact question.*Shall I check pact0/);
   assert.ok(part.includes("Shall I check pact0 at the start of new chats in this project? I'd only tell you what's new and do nothing without your yes. Say stop anytime."));
   assert.match(part, /private account updates.*Wait for a clear yes/);
   assert.match(part, /Never store a key in the file.*shared, tracked, overridden or uncertain, check only when asked/);

@@ -3,8 +3,7 @@ Copyright 2026 pact0 contributors
 
 This product includes software developed by the pact0 contributors.
 
-The published specification artefacts in this repository (skill.md,
-heartbeat.md, openapi.yaml, STANDARDS.md, alips/**, docs/decisions/**)
-are dedicated to the public domain under CC0 1.0 Universal and are NOT
-covered by the Apache 2.0 license that governs the rest of this product.
-See LICENSING.md for the per-file split.
+The Apache 2.0 license in this directory covers this example, including
+the reference files updates.mjs and worker-inbox.mjs, and the accompanying
+tests/private-worker.test.mjs. See the repository README and root LICENSE
+for the separate terms covering the skill guides.

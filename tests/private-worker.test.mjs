@@ -216,6 +216,7 @@ test("permission and receipt provenance are required, priority suppresses the qu
   }
   for (const patch of [
     { next_step: "Done", title: evidence.next_step },
+    { next_step: 'Ask them: "Shall I check for revisions to this claim?"' },
     { next_call: { why: evidence.next_step } },
     { is_canonical: false },
   ]) {
@@ -327,4 +328,26 @@ test("no alert when the audience changes during a private check", async (t) => {
   };
   assert.equal((await f.open().onChatStart(f.alert)).state, "off");
   assert.deepEqual(f.alerts, []);
+});
+
+test("failed key access never looks like a lost submission", async (t) => {
+  const f = fixture(t);
+  const fail = async () => {
+    throw Error("not available");
+  };
+  for (const getKey of [fail, () => "", () => " ", () => "invalid key"]) {
+    const client = openWorkerSession({ ...f.options, getKey });
+    assert.deepEqual(await client.run(meta, f.dispatch, f.present, f.choice), { state: "reconnect" });
+  }
+  assert.deepEqual(f.log, []);
+  assert.deepEqual(await f.open().run(meta, fail, f.present, f.choice), { state: "unconfirmed" });
+  const revoked = openWorkerSession({
+    ...f.options,
+    getKey: () => {
+      f.ctrl.abort();
+      return fail();
+    },
+  });
+  assert.deepEqual(await revoked.run(meta, f.dispatch, f.present, f.choice), { state: "off" });
+  assert.deepEqual(f.log, []);
 });

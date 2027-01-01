@@ -62,11 +62,16 @@ export function openWorkerSession({ current, db, signal, getKey, request, now })
     // Once dispatched the operation might have committed. Surface uncertainty
     // to the host without forwarding exceptions, credentials or retry advice.
     const uncertain = { state: "unconfirmed" };
+    let key;
+    try {
+      key = await getKey(workerId);
+    } catch {
+      return inbox.privateHere() ? { state: "reconnect" } : off;
+    }
+    if (!inbox.privateHere()) return off;
+    if (typeof key !== "string" || !/^[\x21-\x7e]+$/.test(key)) return { state: "reconnect" };
     let reply;
     try {
-      const key = await getKey(workerId);
-      if (!inbox.privateHere()) return off;
-      if (!valid(key)) return { state: "reconnect" };
       reply = await dispatch({ operation, claimId, key, signal });
     } catch {
       return uncertain;

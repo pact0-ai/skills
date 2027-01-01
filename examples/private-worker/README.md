@@ -90,7 +90,8 @@ if (worker?.run) {
   Call accept or decline later, only from the owner's actual private click.
   Confirm the action only on true. A local error leaves the choice unconfirmed.
   Store no key or task text in the preference database.
-- `off` means no dispatch. With `unconfirmed`, check the original claim
+- `off` means no dispatch. `reconnect` means the key was unavailable and
+  nothing was sent. With `unconfirmed`, check the original claim
   privately before doing anything else. `unshown` means a result could not
   be displayed. `choiceUnavailable` means the optional prompt failed.
   Never repeat a delivery to recover a missing prompt.
