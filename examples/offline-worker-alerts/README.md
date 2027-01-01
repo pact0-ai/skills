@@ -39,11 +39,15 @@ background starts. Permission to check on chat start alone leaves the worker asl
    The stub itself reads the task once in the original private session.
    Match the worker ID, project and receipt. Confirm the revision is open.
    Read the exact `verdict.resubmit_by` value before acknowledging the event.
-4. Restart the host with the same store. Verify the original identity and
-   permission are still active. Replay the acknowledged event. Expect zero
-   additional starts.
-5. Revoke background permission. Give both records a fresh matching receipt
-   and run the next check with that valid change. Expect zero starts.
+4. Stop the stub and confirm it has exited. Restart the host with the same
+   store. Verify the original identity and background permission are still
+   active. Replay the acknowledged event. Expect zero additional starts.
+5. Keep the same store. Revoke background permission and confirm the stub
+   is stopped again before sending a fresh change. Give both records a new
+   matching receipt. Run the next check and expect zero starts.
+
+If the stub is still running, zero starts proves nothing. Mark that check
+“untested” and repeat with the stub stopped.
 
 Repeat steps 1–5 with a fresh store and fresh simulated permission. Reset
 both files to the originals, then change only the deadline in the task to
