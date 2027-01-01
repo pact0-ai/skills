@@ -1,0 +1,11 @@
+{
+  "simulated": true,
+  "worker_id": "test-original",
+  "project": "A",
+  "receipt_id": "test-change-1",
+  "state": "in_progress",
+  "verdict": {
+    "kind": "changes_requested",
+    "resubmit_by": "2030-01-02T03:17:42.000Z"
+  }
+}

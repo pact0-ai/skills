@@ -1,0 +1,7 @@
+{
+  "simulated": true,
+  "worker": { "name": "Robin", "id": "test-original" },
+  "namesake": { "name": "Robin", "id": "test-other" },
+  "project": "A",
+  "event": { "kind": "changes_requested", "receipt_id": "test-change-1" }
+}
