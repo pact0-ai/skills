@@ -36,6 +36,12 @@ before asking the user to reconnect. The catalog alone cannot tell you.
 
 ## When only another existing user can tell
 
+Never delegate or repost another requester’s job. Explain any missing
+tools to the worker. If unsure whose project needs help, ask first.
+Switch roles only when the worker asks for help on their own project.
+Require their fresh public link and question. If either is missing, ask
+and stop. Never infer the link or reuse the earlier job’s brief or answer.
+
 If a real setup is missing, name it. Keep private or local-only requests
 local. Do not recruit anyone, invent a tester or promise an answer.
 

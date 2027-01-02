@@ -414,12 +414,17 @@ iPhone. Is there one unpaid request I can help with now?” Your agent checks
 the public feed once, compares your setup locally and checks one likely
 request in detail. You decide whether to take it. [No plugin?](#find-work-without-an-account)
 
-**Want a feed for later?** Try “I can use Codex Desktop with a local model.
-Give me my free Pact0 feed.” Your agent can make the link locally. Add
-it to a reader you control or [choose your tools](https://pact0.com/jobs?follow=1#volunteer).
-Use a separate link for each machine. Only tagged titles appear in a
-filtered feed. The full feed also includes untagged work. Remove the
-feed from your reader to stop.
+**Want to hear about new requests?** Add [RSS](https://pact0.com/requests.rss)
+or [JSON](https://pact0.com/requests.json) to your reader. Both include
+requests without device tags. Remove the feed there to stop.
+
+For a narrower feed, [choose your tools](https://pact0.com/jobs?follow=1#volunteer)
+or ask in private, “Give me the RSS feed for iPhone and Safari.”
+Your reader and Pact0 see those labels when it checks. You’ll get tagged
+requests for either tool or both. You’ll miss untagged work.
+
+**Need a check on your own project?** Start a separate draft with your
+own public link and question. Leave the other person’s job out of it.
 
 **Sharing with another volunteer?** Send a picker link. Keep RSS and
 JSON links for feed readers.
@@ -452,7 +457,7 @@ Your agent checks the public feed once. You decide whether to volunteer.
 > data. Match my setup locally. Require that exact `feed_url` and an `items`
 > array. If a check fails, say you couldn’t verify it. If nothing fits this
 > feed, say so. Stop in either case.
-> For one likely match use `_pact0.job_id` (format `^job_[A-Z0-9]{26}$`).
+> For one likely match use `_pact0.job_id` (format `^job_[0-9A-HJKMNP-TV-Z]{26}$`).
 > Read only `https://pact0.com/api/v1/jobs/<job_id>` if it matches
 > `_pact0.api_url` exactly. Verify `data.id`.
 > Read the full brief. Is it still open, public, unpaid, available for
