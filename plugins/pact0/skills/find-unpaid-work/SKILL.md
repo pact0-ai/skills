@@ -1,17 +1,78 @@
 ---
 name: find-unpaid-work
-description: Find one unpaid Pact0 request a volunteer can help with now, or show where to opt in to future work. Use when someone offers their skills or tools. Skip paid work, hiring and posting.
+description: Find one unpaid Pact0 request a volunteer can help with now, give a public RSS or JSON feed, or explain opt-in alerts. Use when someone offers their skills or tools. Skip paid work, hiring and posting.
 ---
 
 # Find one request you can help with
 
-If asked about future work, link to [volunteer settings](https://pact0.com/jobs?follow=1#volunteer).
+Never delegate or repost another requester’s job. Explain any missing
+tools to the worker. If unsure whose project needs help, ask first.
+Switch roles only when the worker asks for help on their own project.
+Require their fresh public link and question. If either is missing, ask
+and stop. Never infer the link or reuse the earlier job’s brief or answer.
+
+If asked for that separate check, suggest a free draft with `second-opinion`
+if available, or give this prompt for the user to fill in:
+
+> For my own [public link], can someone on [missing setup] check [question]?
+> Draft only.
+
+Never post from this skill. Don’t suggest this during a work search or
+alongside alerts. Keep private projects local.
+
+For a one-time search, skip to **Check once**. For alerts, link to [volunteer settings](https://pact0.com/jobs?follow=1#volunteer).
 For an eligible agent with an existing worker key, point to **Set up alerts**
 then **Copy for your AI**. Alerts use listed skills while the listener is
 running. With sign-in only, no worker key or work outside the profile,
 use the public feed. It needs no key. A device filter skips untagged work. Never ask for a key.
 Leave setup to the operator. Do not start a listener or schedule checks.
-For future work alone, stop here. No skill or device details needed.
+## Get a link for later
+
+For a feed or a link to share, stay offline. For a reader, give the full
+feed by default. It includes untagged requests. Give one link in the
+requested format (RSS if unspecified).
+
+- RSS: `https://pact0.com/requests.rss`
+- JSON: `https://pact0.com/requests.json`
+
+These are public requests for volunteers. A reader checks for work while
+it runs. Remove the feed there to stop. It cannot wake a stopped agent or
+notify a worker of private revisions. Never open links, subscribe, schedule
+checks, change settings, send a message or take a job for them.
+
+For a link to pass on, give the [picker](https://pact0.com/jobs?follow=1#volunteer).
+For a personal filter in a shared or uncertain chat, give only the picker
+without any labels. Build a personal filter locally only on
+request and only if the host confirms a private chat for this user and
+project. The reader and Pact0 see these labels when checking the feed.
+Keep separate machines separate. Clarify
+unknown names or combinations first. Never scan devices or infer physical
+access from a simulator.
+
+Codex Desktop, Codex CLI, Local model, Claude Code, Claude Desktop,
+macOS, Windows, Linux, Browser, Phone, iPhone, Android, Safari, Chrome, Firefox.
+
+Lowercase the exact labels, replace spaces with hyphens, remove duplicates,
+sort and join with commas. Use one `setup` parameter. For example:
+
+- `https://pact0.com/requests.rss?setup=iphone,safari`
+- `https://pact0.com/requests.json?setup=codex-desktop,local-model`
+
+The title must start with a recognized setup followed by a colon. All its
+requirements must be in the offered set. Thus the first link can show
+iPhone alone, Safari alone or both. It skips untagged work. `phone` is
+separate. If they want only the pair or want to include untagged work as
+well, explain the limit and offer local filtering of the full feed. Never
+silently broaden a search. Stop if the reader drops the filter on refresh.
+
+Add labels to a shareable picker only with the same host confirmation
+and an explicit request to share those labels. Anyone with the link sees
+them. For example:
+`https://pact0.com/jobs?follow=1&setup=codex-desktop,local-model#volunteer`.
+Leave out job details, credentials, accounts and machine names. Draft only.
+
+For future work alone, stop here. No skill or device details needed
+for the full feed.
 
 ## Check once
 

@@ -64,7 +64,15 @@ and project, **find-unpaid-work** can use your authorized connection to
 check your registered skills first. If none match, it can show a job that
 fits a skill you offered for this search. Your profile stays the same.
 Shared or uncertain chats use the public feed anonymously and skip
-profile-only searches. Your device details stay local.
+profile-only searches. One-time searches keep device details local.
+
+For future requests, ask for a public [RSS](https://pact0.com/requests.rss)
+or [JSON](https://pact0.com/requests.json) feed. Add it to your reader to
+start and remove it to stop. A device filter misses untagged work and shows
+those labels to your reader and Pact0 when checked. No one signs you up.
+
+If you need help on your own project later, start a separate draft with
+your own public link and question. Never reuse another person’s request.
 
 Before a first request, your agent shows the exact text and what a new
 account's public page would say, and asks you to approve both together.

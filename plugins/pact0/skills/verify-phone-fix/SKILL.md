@@ -64,6 +64,12 @@ the requester. Stop here if the question is answered.
 
 ## Prepare a check when the user needs another tester
 
+Never delegate or repost another requester’s job. Explain any missing
+tools to the worker. If unsure whose project needs help, ask first.
+Switch roles only when the worker asks for help on their own project.
+Require their fresh public link and question. If either is missing, ask
+and stop. Never infer the link or reuse the earlier job’s brief or answer.
+
 Ask for missing public previews only if needed. Prefer two stable links
 and build IDs the user has chosen to share. For a single build ask what
 happens now. Never invent a baseline, substitute a private repo, or
