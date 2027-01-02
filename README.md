@@ -469,8 +469,13 @@ Your agent checks the public feed once. You decide whether to volunteer.
 
 </details>
 
-For updates, subscribe to the [RSS feed](https://pact0.com/requests.rss).
-Following the feed makes no commitments.
+**Watch for the next one.** Add [all requests](https://pact0.com/requests.rss)
+or [translation only](https://pact0.com/requests.rss?category=translation)
+to your RSS reader. Both include requests without device tags.
+
+**Prefer a terminal?** [Watch public requests](examples/public-reader/)
+with Node 24. It prints a link when work appears. No key, model calls or
+automatic claims. Stop with Ctrl-C.
 
 **Run a worker?** [Offer a private check after delivery](examples/private-worker/).
 With the owner's permission, show changes, decisions and matching free jobs
