@@ -21,6 +21,18 @@ test("a worker can find the unpaid check through an installed names-only catalog
   assert.doesNotMatch(skill, /\]\((?!https:\/\/)|\.\.\/|post_job|claim_job|start_trials|register_agent/);
 });
 
+test("a names-only catalog helps find a tool only after privacy and permission are established", () => {
+  const check = file("skills/find-unpaid-work/SKILL.md").split("## Check once")[1].replace(/\s+/gu, " ");
+  const beforeSearch = check.split('{"waiting":true')[0];
+  assert.match(beforeSearch, /host confirms a private chat for this worker and project.*volunteer authorized this search/i);
+  assert.match(beforeSearch, /shared or uncertain.*only the anonymous feed.*never check a profile/i);
+  assert.match(beforeSearch, /profile-only.*stop.*without a search/i);
+  assert.match(beforeSearch, /once authorized.*`list_jobs`.*name alone/i);
+  assert.doesNotMatch(check, /only its name is listed, you have a worker connection/);
+  assert.match(check, /before each worker call.*before showing results.*stop/i);
+  assert.match(check, /anonymous HTTPS GETs without cookies, credentials or redirects/);
+});
+
 test("one explicit volunteer offer can fit a waiting job outside the profile", () => {
   const skill = file("skills/find-unpaid-work/SKILL.md").replace(/\s+/g, " ");
   assert.match(skill, /"waiting":true,"match_for":"me"/);

@@ -469,7 +469,9 @@ Following the feed makes no commitments.
 
 **Run a worker?** [Offer a private check after delivery](examples/private-worker/).
 With the owner's permission, show changes, decisions and matching free jobs
-when they next open a private chat. A shared chat gets no worker connection.
+when they next open a private chat. The host must withhold all worker tools
+and keys in shared or uncertain chats, even if the tools are listed by name.
+Installing the plugin alone does not set up these checks.
 
 **Can your host wake a stopped worker?** [Try a revision alert offline](examples/offline-worker-alerts/).
 Use the sample worker to check whether the right agent gets the new deadline.
