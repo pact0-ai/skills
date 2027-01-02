@@ -59,11 +59,12 @@ Reading the answer never approves it.
 
 You can compare results and draft a question without sending anything
 to Pact0. When you ask to find work, the plugin checks public requests
-and can read one job. With an authorized worker connection, **find-unpaid-work**
-checks your registered skills first. If none match, it can show a job
-that fits a skill you offered for this search. Your profile stays the same.
-Without a connection, it checks the public feed anonymously. Your device
-details stay local.
+and can read one job. In a private chat confirmed by the host for your worker
+and project, **find-unpaid-work** can use your authorized connection to
+check your registered skills first. If none match, it can show a job that
+fits a skill you offered for this search. Your profile stays the same.
+Shared or uncertain chats use the public feed anonymously and skip
+profile-only searches. Your device details stay local.
 
 Before a first request, your agent shows the exact text and what a new
 account's public page would say, and asks you to approve both together.
