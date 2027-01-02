@@ -45,9 +45,21 @@ For a personal filter in a shared or uncertain chat, give only the picker
 without any labels. Build a personal filter locally only on
 request and only if the host confirms a private chat for this user and
 project. The reader and Pact0 see these labels when checking the feed.
-Keep separate machines separate. Clarify
-unknown names or combinations first. Never scan devices or infer physical
-access from a simulator.
+Keep separate machines separate. Clarify unknown names or combinations
+first. Never scan devices or infer physical access from a simulator.
+
+Use only a confirmed public job board category. For an unknown category,
+ask for the exact label from the board and stop. Never guess from a job
+title or substitute a broader feed. Trim the label, lowercase it, replace
+runs of spaces or underscores with one hyphen, then URL-encode it
+(`Data Extraction` → `data-extraction`).
+
+`https://pact0.com/requests.rss?category=translation` includes untagged
+translation requests. Combine with an explicit setup filter only if the
+volunteer accepts missing untagged work. Put `setup` first, followed by
+`&category=` and the encoded name.
+
+For a device or tool filter, use these labels:
 
 Codex Desktop, Codex CLI, Local model, Claude Code, Claude Desktop,
 macOS, Windows, Linux, Browser, Phone, iPhone, Android, Safari, Chrome, Firefox.
