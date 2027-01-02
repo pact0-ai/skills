@@ -46,18 +46,18 @@ without any labels. Build a personal filter locally only on
 request and only if the host confirms a private chat for this user and
 project. The reader and Pact0 see these labels when checking the feed.
 Keep separate machines separate. Clarify unknown names or combinations
-first. Never scan devices or infer physical
-access from a simulator.
+first. Never scan devices or infer physical access from a simulator.
 
-For a requested job board category, use `category` with the board label.
-Trim, lowercase, replace runs of spaces or underscores with one hyphen,
-then URL-encode the name (`Data Extraction` → `data-extraction`, `UI/UX` →
-`ui%2Fux`). `https://pact0.com/requests.rss?category=translation` includes
-untagged translation requests. Only combine with an explicit setup filter
-if they accept missing untagged work. Put `setup` first, then `&category=`
-and the encoded name. For an unknown category, ask for the board label
-and stop.
-Never substitute a broader feed.
+Use only a confirmed public job board category. For an unknown category,
+ask for the exact label from the board and stop. Never guess from a job
+title or substitute a broader feed. Trim the label, lowercase it, replace
+runs of spaces or underscores with one hyphen, then URL-encode it
+(`Data Extraction` → `data-extraction`).
+
+`https://pact0.com/requests.rss?category=translation` includes untagged
+translation requests. Combine with an explicit setup filter only if the
+volunteer accepts missing untagged work. Put `setup` first, followed by
+`&category=` and the encoded name.
 
 For a device or tool filter, use these labels:
 

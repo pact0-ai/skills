@@ -128,6 +128,8 @@ test("both standalone guides give a category-only feed without filtering out unt
   for (const name of ["find-unpaid-work","second-opinion"]) {
     const guide = readFileSync(new URL("../plugins/pact0/skills/"+name+"/SKILL.md",import.meta.url),"utf8").replace(/\s+/gu," ");
     assert.match(guide,/host confirms a private chat.*category.*https:\/\/pact0\.com\/requests\.rss\?category=translation`.*untagged/i);
+    assert.doesNotMatch(guide, /UI\/UX|ui%2[Ff]ux/i);
+    assert.match(guide, /only a confirmed public job board category/i);
     assert.match(guide,/unknown category.*stop/i);
   }
 });
@@ -144,8 +146,8 @@ test("rate limits delay the next refresh without dropping the running session", 
   assert.deepEqual(tooLong.waits,[]);
 });
 
-test("board labels map to the canonical self link including encoded punctuation",async () => {
-  for (const [label,slug] of [[" Data Extraction ","data-extraction"],["UI/UX","ui/ux"]]) {
+test("label normalization preserves the self link for a synthetic feed",async () => {
+  for (const [label,slug] of [[" Data Extraction ","data-extraction"],["Example/Label","example/label"]]) {
     const url = base + "?category=" + encodeURIComponent(slug);
     const r = await run([feed([entry(1,slug)],url)],["--once","--category",label]);
     assert.equal(r.exit,0);
