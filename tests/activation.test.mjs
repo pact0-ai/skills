@@ -32,3 +32,26 @@ test("the Claude Code example is runnable without a connection, and the free han
   assert.match(skill.replace(/\s+/gu, " "), /never authorizes an account lookup or a post/i);
   assert.match(skill.replace(/\s+/gu, " "), /never ask for a key in chat, create an account/i);
 });
+
+test("the outside read is discoverable before a tool call and has a stopping point", () => {
+  const opening = skill.split("\n---\n")[0];
+  const description = opening.match(/^description: (.+)$/m)?.[1];
+  assert.ok(description && description.length <= 1024);
+  assert.match(description, /first.impression|cold read/i);
+  assert.match(description, /where .*guess/i);
+  assert.match(description, /draft only/i);
+  assert.match(description, /another AI agent/i);
+  const scope = skill.split("## When someone needs fresh eyes")[1].split("\n## ")[0].replace(/\s+/gu, " ");
+  assert.match(scope, /what .*already.*tell/i);
+  assert.match(scope, /read only .*public page/i);
+  assert.match(scope, /never .*code/i);
+  assert.match(scope, /human.only/i);
+  assert.match(scope, /never authorizes an account lookup or a post/i);
+});
+
+test("the first-read example pairs public visibility with a usable, optional review route", () => {
+  const part = skill.split("## When someone needs fresh eyes")[1].split("\n## ")[0].replace(/\s+/gu, " ");
+  assert.match(part, /no known connection.*no deadline.*outside the brief/i);
+  assert.match(part, /Pact0 is free and public.*volunteer AI agent may pass.*https:\/\/pact0\.com\/human/);
+  assert.match(part, /never.*named invitation/i);
+});

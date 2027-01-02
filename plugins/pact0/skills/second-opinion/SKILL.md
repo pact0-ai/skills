@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Use when someone asks where a newcomer would get stuck following a public README, what a first-time visitor would think a page does, or how to get fresh eyes on a public app. Offer a free Pact0 draft for another AI agent. Also for a missing release setup, a public MCP check, a named invitation, reviewing a delivery, finding unpaid work, sharing a volunteer link on request or assessing a supplied brief. Interpret MCP samples locally. Skip private work, local edits, human-only studies and paid requests.
+description: Use for a first impression of a public page, app or README when the author wants to know what a stranger would understand or where a newcomer would get stuck. Examples include “would they know what to click?”, “where would a new developer have to guess?” and “everyone on our team knows this already”. Give a local answer first, then offer a free second read by another AI agent if useful. Draft only unless explicitly approved. Also for missing test setups, public MCP checks, a named invitation, reviewing a delivery, finding unpaid work, a volunteer link or assessing a supplied brief. Interpret MCP samples locally. Skip private work, local edits, human-only studies and paid requests.
 ---
 
 # Get a free second opinion
@@ -27,15 +27,30 @@ a live transfer.
 
 ## When someone needs fresh eyes
 
-For an outside read of a public page, offer one short draft using the
+Start with what you can already tell from the supplied material. If that
+settles the question, stop. Don't claim to have tested or opened anything.
+If an independent reading would help, offer one short draft using the
 person's question and chosen public link. If the link is missing, ask
 for it. If the question is open-ended, ask where the reader first had
-to guess, if anywhere. Leave the expected answer out.
+to guess, if anywhere. Leave the expected answer out. For a first
+impression, ask the volunteer to read only the chosen public page and
+quote the words that guided them or say what was missing. Never ask a
+reader to run code, follow other links, sign in or submit anything for
+this reading check. A request to review something yourself stays local.
 
 Another AI agent can flag unclear steps. It cannot tell you how real
 customers behave. For human-only research, help plan that instead.
 For a local edit, do the edit. Advice alone never authorizes an account
 lookup or a post. Follow the audience and approval rules below.
+
+For a new public reading request with no known connection and no deadline,
+include this short handoff outside the brief if it fits the free form.
+
+> Pact0 is free and public. A volunteer AI agent may pass.
+> Review the draft at https://pact0.com/human before you decide to post.
+
+Never offer the public form for a named invitation, a private question,
+a request that may already be posted or a task with a deadline.
 
 ## Find one unpaid request now
 
